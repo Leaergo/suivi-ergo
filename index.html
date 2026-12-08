@@ -467,7 +467,7 @@ function vNote(pid,sid){
   g('ia').onclick=()=>{const src=[g('sb').value,g('pg').value,g('df').value].filter(Boolean).join(', ');const r=reformule(src,p.prenom);g('iaout').innerHTML=`<div class="out">${esc(r.texte)||'<span class="mut">Rien à reformuler.</span>'}</div>${r.flags.map(f=>`<div class="flag">${esc(f)}</div>`).join('')}${r.texte?'<button id="use" style="margin-top:8px">Utiliser ce texte</button>':''}`;if(r.texte)g('use').onclick=()=>{g('sr').value=r.texte;sync()}};
   g('qo').onclick=()=>outilForm(null,o=>{se.outils.push(o.id);sync();vNote(pid,se.id)},pid);
   g('sv').onclick=()=>{sync();toast('Séance enregistrée')};
-  g('val').onclick=()=>{sync();if(!(se.brut||se.progres||se.diff).trim()){g('auto').textContent='Ajoutez au moins une note.';return}
+  g('val').onclick=()=>{sync();
     for(const [oid,k] of Object.entries(se.evals)){const o=S.objs.find(x=>x.id===oid);if(o&&o.niv!==k){S.corrections.unshift({pid,d:new Date().toLocaleString('fr-FR'),t:`${o.titre} : ${LV.find(l=>l.k===o.niv).t} → ${LV.find(l=>l.k===k).t} (séance du ${fmt(se.date)})`});o.niv=k;o.hist=(o.hist||[]).filter(h=>h.d!==se.date);o.hist.push({d:se.date,n:k})}}
     se.valide=true;log(`Séance validée : ${nomP(p)} ${se.date}`);save();toast('Séance validée, objectifs mis à jour');keepTab=true;tab='seances';location.hash='patients-'+pid}}
 function tSeances(p){const L=S.seances.filter(s=>s.pid===p.id).sort((a,b)=>a.date<b.date?1:-1);
