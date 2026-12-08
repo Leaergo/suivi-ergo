@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Suivi ergothérapie</title>
+<meta name="claude:search" content="Prototype d'application de suivi en ergothérapie avec données fictives : dossiers patients, objectifs thérapeutiques avec progression pondérée, notes de séance, bilans, courriers, prescriptions, messagerie et espace famille. Interface sobre en sarcelle et corail, menu latéral, onglets par patient. Ressemble à un logiciel de cabinet paramédical.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Suivi ergo">
+<meta name="theme-color" content="#134e4a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calme, clinique, bienveillant ; outil de travail quotidien
+   IDEA: le classeur de suivi du cabinet, onglets intercalaires par patient
+   PICTURE: l'outil lui-même ; barres de progression pondérées des objectifs
+   COLOUR and TYPE: sarcelle profond #134e4a, fond blanc cassé froid, corail #e0674a pour ce qui demande action ; Figtree
+   LAYOUT: menu latéral + zone de travail ; sur mobile, menu en barre défilante */
+:root{color-scheme:light dark;--bg:light-dark(#f4f7f6,#0e1716);--card:light-dark(#fff,#162321);--ink:light-dark(#14201f,#e6efed);--mut:light-dark(#5b6b68,#93a5a1);--line:light-dark(#dde6e4,#263634);--teal:light-dark(#134e4a,#5fc4b8);--tealbg:light-dark(#e3f1ef,#17332f);--cor:light-dark(#c4502f,#f08a6c);--corbg:light-dark(#fdebe5,#3a221b);--ok:light-dark(#2f7d4f,#6fcf97);--okbg:light-dark(#e5f4ea,#18301f);--side:light-dark(#134e4a,#0a1312)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1{font-size:30px;line-height:1.1;margin:0 0 4px;text-wrap:balance}h2{font-size:20px;margin:0 0 10px}h3{font-size:16px;margin:0 0 6px}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{min-height:40px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+button.p{background:var(--teal);color:light-dark(#fff,#0e1716);border-color:var(--teal);font-weight:600}
+button.w{background:var(--corbg);color:var(--cor);border-color:transparent;font-weight:600}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--cor);outline-offset:2px}
+input,select,textarea{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+textarea{min-height:110px;resize:vertical}
+label{display:block;font-size:14px;color:var(--mut);margin:10px 0 4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
+.mut{color:var(--mut);font-size:14px}
+.tag{display:inline-block;font-size:13px;padding:2px 9px;border-radius:99px;background:var(--tealbg);color:var(--teal);font-weight:600;white-space:nowrap}
+.tag.w{background:var(--corbg);color:var(--cor)}.tag.ok{background:var(--okbg);color:var(--ok)}.tag.g{background:var(--bg);color:var(--mut)}
+.sim{font-size:13px;color:var(--cor);font-weight:600}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.app{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:100vh}
+nav{background:var(--side);color:#e8f3f1;padding:20px 12px;position:sticky;top:0;height:100vh;overflow:auto}
+nav .brand{font-weight:800;font-size:18px;padding:0 10px 4px}nav .who{font-size:13px;opacity:.75;padding:0 10px 16px}
+nav a{display:flex;justify-content:space-between;align-items:center;gap:8px;color:inherit;text-decoration:none;padding:10px;border-radius:10px;font-weight:500}
+nav a:hover{background:#ffffff14}nav a.on{background:#ffffff26;font-weight:700}
+nav .n{background:var(--cor);color:#fff;border-radius:99px;font-size:12px;padding:1px 8px;font-weight:700}
+nav .sep{border-top:1px solid #ffffff22;margin:12px 6px}
+main{padding:clamp(18px,3vw,36px);max-width:1180px;width:100%}
+.banner{background:var(--corbg);color:var(--cor);font-size:14px;padding:8px 14px;border-radius:10px;margin-bottom:18px;font-weight:600}
+@media(max-width:800px){.app{grid-template-columns:1fr}nav{position:static;height:auto;display:flex;overflow-x:auto;gap:4px;padding:10px}nav .brand,nav .who,nav .sep{display:none}nav a{flex:none;white-space:nowrap}}
+</style>
+<div class="app">
+<nav id="nav" aria-label="Navigation principale"></nav>
+<main>
+<div class="banner">Prototype — données entièrement fictives. Assistant IA en simulation (aucune IA réelle, aucun envoi).</div>
+<div id="view"><h1>Chargement…</h1></div>
+</main>
+</div>
+<style>
+.tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line);margin:16px 0}
+.tabs button{border:0;border-radius:10px 10px 0 0;background:none;white-space:nowrap;color:var(--mut)}
+.tabs button.on{background:var(--card);color:var(--teal);font-weight:700;border:1px solid var(--line);border-bottom-color:var(--card);margin-bottom:-1px}
+.list>div{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.list>div:last-child{border-bottom:0}
+.bar{height:10px;background:var(--bg);border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+.bar i{display:block;height:100%;background:var(--teal);border-radius:99px;transition:width .4s}
+.obj{border-left:4px solid var(--teal);padding:12px 14px;margin:10px 0;background:var(--card);border-radius:0 12px 12px 0;border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.obj.m{border-left-color:#7aa6a0}.obj.l{border-left-color:var(--cor)}
+.comp{display:grid;grid-template-columns:minmax(0,1fr) 190px 90px;gap:8px;align-items:center;padding:6px 0;border-top:1px dashed var(--line)}
+@media(max-width:600px){.comp{grid-template-columns:1fr 1fr}.comp>span:first-child{grid-column:1/-1}}
+.big{font-size:34px;font-weight:800;color:var(--teal);line-height:1}
+.dash{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}
+.dash .card{cursor:pointer}.dash .card:hover{border-color:var(--teal)}
+.out{white-space:pre-wrap;background:var(--tealbg);border-radius:12px;padding:14px;margin-top:10px}
+.flag{background:var(--corbg);color:var(--cor);border-radius:10px;padding:8px 12px;margin-top:8px;font-size:14px}
+.msg{max-width:80%;padding:10px 14px;border-radius:14px;margin:6px 0;background:var(--bg)}
+.msg.me{margin-left:auto;background:var(--tealbg)}
+.chk{display:flex;gap:8px;align-items:center;padding:4px 0}.chk input{width:20px;height:20px}
+.modal{position:fixed;inset:0;background:#0008;display:grid;place-items:center;padding:16px;z-index:9}
+.modal .card{max-width:520px;width:100%;max-height:90vh;overflow:auto}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--teal);color:light-dark(#fff,#0e1716);padding:10px 18px;border-radius:12px;font-weight:600;z-index:10}
+</style>
+<div id="pop"></div>
+<script>
+{
+const TODAY=new Date(2026,11,8);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=d=>d?new Date(d+'T12:00').toLocaleDateString('fr-FR'):'—';
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const age=b=>{const d=new Date(b+'T12:00');let a=TODAY.getFullYear()-d.getFullYear();if(TODAY<new Date(TODAY.getFullYear(),d.getMonth(),d.getDate()))a--;return a};
+const uid=()=>Math.random().toString(36).slice(2,9);
+const LV=[{k:'ne',t:'Non évalué',v:null},{k:'na',t:'Non acquis',v:0},{k:'ec',t:"En cours d'acquisition",v:33},{k:'pa',t:'Partiellement acquis',v:67},{k:'ac',t:'Acquis',v:100}];
+
+function seed(){return{
+patients:[
+{id:'p1',nom:'Martin',prenom:'Tom',naiss:'2017-03-14',classe:'CM1',ecole:'École des Tilleuls',statut:'suivi',debut:'2026-09-15',adresse:'12 rue des Lilas, Rennes',refs:'Claire Martin (mère) — 06 00 00 00 01',diag:'Trouble de la coordination (renseigné par Léa)',diff:'Écriture lente et fatigante',obs:'Très motivé'},
+{id:'p2',nom:'Leroy',prenom:'Inès',naiss:'2019-07-02',classe:'CP',ecole:'École Jean-Macé',statut:'suivi',debut:'2026-10-01',adresse:'3 place du Marché, Vannes',refs:'Paul Leroy (père) — 06 00 00 00 02',diag:'',diff:'Motricité fine, habillage',obs:''},
+{id:'p3',nom:'Garnier',prenom:'Michel',naiss:'1958-11-20',classe:'',ecole:'',statut:'suivi',debut:'2026-06-10',adresse:'8 allée des Pins, Lorient',refs:'Lui-même',diag:'Suite AVC (renseigné par Léa)',diff:'Autonomie au quotidien',obs:''},
+{id:'p4',nom:'Bernard',prenom:'Lou',naiss:'2016-01-09',classe:'CM2',ecole:'École du Port',statut:'attente',debut:'',adresse:'',refs:'Sophie Bernard (mère)',diag:'',diff:'',obs:''},
+{id:'p5',nom:'Petit',prenom:'Hugo',naiss:'2015-05-30',classe:'6e',ecole:'Collège Anne-de-Bretagne',statut:'termine',debut:'2025-01-12',adresse:'',refs:'',diag:'',diff:'',obs:''}],
+presc:[
+{id:uid(),pid:'p1',medecin:'Dr Morel',date:'2026-01-05',ech:'2026-12-20',fichier:'ordonnance_tom.pdf'},
+{id:uid(),pid:'p2',medecin:'Dr Le Gall',date:'2026-09-20',ech:'',fichier:'scan_ines.jpg'},
+{id:uid(),pid:'p3',medecin:'Dr Morel',date:'2025-12-01',ech:'2026-11-30',fichier:'ordonnance_michel.pdf'},
+{id:uid(),pid:'p1',medecin:'Dr Morel',date:'2025-01-03',ech:'2026-01-03',fichier:'ancienne_ordonnance.pdf',remplacee:true}],
+outils:[
+{id:'o1',titre:'Repérage clavier coloré',cat:'Informatique',consignes:'Retrouver les lettres dictées sur le clavier.',variantes:'Avec ou sans gommettes'},
+{id:'o2',titre:'Parcours souris',cat:'Informatique',consignes:'Suivre un chemin à l’écran avec la souris.',variantes:'3 niveaux'},
+{id:'o3',titre:'Pâte à modeler – pinces',cat:'Motricité fine',consignes:'Attraper des perles cachées dans la pâte.',variantes:''},
+{id:'o4',titre:'Lettres en boucles',cat:'Graphisme',consignes:'Enchaîner des boucles sur une ligne.',variantes:'Grand / petit format'},
+{id:'o5',titre:'Boutonnage sur cadre',cat:'Autonomie',consignes:'Boutonner puis déboutonner 5 boutons.',variantes:''},
+{id:'o6',titre:'Raccourcis Ctrl+C / Ctrl+V',cat:'Informatique',consignes:'Copier-coller une phrase.',variantes:''}],
+// objectifs : type c=court m=moyen l=long ; comps (court) ; liens (m/l) -> ids objectifs + poids
+objs:[
+{id:'a1',pid:'p1',type:'c',titre:'Repérer les touches',poids:2,niv:'ac',outils:['o1'],hist:[{d:'2026-10-06',n:'ec'},{d:'2026-11-17',n:'ac'}]},
+{id:'a2',pid:'p1',type:'c',titre:'Utiliser la souris',poids:1,niv:'ac',outils:['o2'],hist:[{d:'2026-10-06',n:'pa'},{d:'2026-11-03',n:'ac'}]},
+{id:'a3',pid:'p1',type:'c',titre:'Frappe des mots courants',poids:3,niv:'pa',outils:['o1'],hist:[{d:'2026-10-20',n:'ec'},{d:'2026-12-01',n:'pa'}]},
+{id:'a4',pid:'p1',type:'c',titre:'Maîtriser les raccourcis',poids:1,niv:'ec',outils:['o6'],hist:[{d:'2026-12-01',n:'ec'}]},
+{id:'a5',pid:'p1',type:'c',titre:'Enregistrer un fichier',poids:2,niv:'ne',outils:[],hist:[]},
+{id:'b1',pid:'p1',type:'m',titre:'Saisir un texte au traitement de texte',liens:[{id:'a1',p:2},{id:'a2',p:1},{id:'a3',p:3},{id:'a4',p:1}],auto:true},
+{id:'b2',pid:'p1',type:'m',titre:'Enregistrer et retrouver un fichier',liens:[{id:'a2',p:1},{id:'a5',p:3}],auto:true},
+{id:'c1',pid:'p1',type:'l',titre:'Utiliser l’ordinateur en classe en autonomie',liens:[{id:'b1',p:3},{id:'b2',p:1}],auto:true},
+{id:'a6',pid:'p2',type:'c',titre:'Pince pouce-index',poids:2,niv:'ec',outils:['o3'],hist:[{d:'2026-11-10',n:'ec'}]},
+{id:'a7',pid:'p2',type:'c',titre:'Boutonner seule',poids:1,niv:'na',outils:['o5'],hist:[{d:'2026-11-10',n:'na'}]},
+{id:'b3',pid:'p2',type:'m',titre:'S’habiller seule le matin',liens:[{id:'a6',p:1},{id:'a7',p:2}],auto:true}],
+corrections:[],acquis:{},
+seances:[
+{id:uid(),pid:'p1',date:'2026-12-01',objs:['a3','a4'],outils:['o1','o6'],brut:'frappe + rapide, raccourcis en cours, fatigue fin de séance',resume:'La vitesse de frappe progresse. Les raccourcis clavier sont en cours d’apprentissage. Une fatigabilité apparaît en fin de séance.',prive:'Penser à proposer un pupitre incliné.',valide:true,partage:true},
+{id:uid(),pid:'p2',date:'2026-12-03',objs:['a6'],outils:['o3'],brut:'pince meilleure main droite, refuse boutons',resume:'',prive:'',valide:false,partage:false}],
+exos:[
+{id:uid(),pid:'p1',titre:'Repérage clavier – 10 lettres',consignes:'Retrouver 10 lettres dictées par un parent.',freq:'3 fois / semaine',duree:'10 min',ech:'2026-12-20',faits:[{d:'2026-12-04',note:'Plus rapide qu’avant !'}]},
+{id:uid(),pid:'p1',titre:'Boucles sur ardoise',consignes:'Une ligne de boucles, grand format.',freq:'Chaque jour',duree:'5 min',ech:'',faits:[]},
+{id:uid(),pid:'p2',titre:'Perles dans la pâte',consignes:'Retrouver 6 perles avec la pince pouce-index.',freq:'2 fois / semaine',duree:'10 min',ech:'',faits:[]}],
+docs:[
+{id:uid(),pid:'p1',titre:'Bilan initial — septembre 2026',type:'Bilan',statut:'valide',partage:true,date:'2026-09-15',contenu:'Bilan initial validé (fictif).'},
+{id:uid(),pid:'p1',titre:'Notes cliniques privées',type:'Note privée',statut:'valide',partage:false,date:'2026-09-15',contenu:'Toujours privé.',toujoursPrive:true},
+{id:uid(),pid:'p2',titre:'Bilan initial — brouillon',type:'Bilan',statut:'brouillon',partage:false,date:'2026-10-01',contenu:''},
+{id:uid(),pid:'p1',titre:'Courrier école — aménagements',type:'Courrier',statut:'brouillon',partage:false,date:'2026-12-02',contenu:''}],
+msgs:[
+{id:uid(),pid:'p1',de:'famille',auteur:'Claire Martin',d:'2026-12-07 19:42',t:'Bonsoir, Tom a eu mal à la main après les devoirs, faut-il réduire l’exercice ?',lu:false},
+{id:uid(),pid:'p1',de:'lea',auteur:'Léa',d:'2026-12-02 12:10',t:'Merci pour votre retour, on en parle à la prochaine séance.',lu:true},
+{id:uid(),pid:'p2',de:'famille',auteur:'Paul Leroy',d:'2026-12-06 08:15',t:'Inès a réussi 3 boutons ce matin !',lu:false}],
+slots:[
+{id:uid(),d:'2026-12-15',h:'10:00',duree:45,statut:'dispo'},
+{id:uid(),d:'2026-12-15',h:'11:00',duree:45,statut:'attente',demande:{enfant:'Nina Roux',demandeur:'Julie Roux',tel:'06 00 00 00 09',motif:'Difficultés d’écriture'}},
+{id:uid(),d:'2026-12-18',h:'14:00',duree:60,statut:'dispo'},
+{id:uid(),d:'2026-12-22',h:'09:30',duree:45,statut:'confirme',demande:{enfant:'Sacha Morin',demandeur:'Marc Morin',tel:'06 00 00 00 08',motif:'Bilan graphisme'}}],
+attente:[{id:uid(),nom:'Emma Faure',contact:'06 00 00 00 07',dispo:'Mercredi après-midi',date:'2026-11-28'},{id:uid(),nom:'Léon Robin',contact:'06 00 00 00 06',dispo:'Avant 9 h',date:'2026-12-02'}],
+rappels:[{id:uid(),t:'Récupérer le PAP de Tom auprès de l’école',fait:false},{id:uid(),t:'Bilan intermédiaire Michel en janvier',fait:false}],
+reglages:{reservation:'validation',horaires:'Lun–Ven 9 h – 18 h',horsHoraires:'Merci pour votre message. Je vous répondrai sur mes horaires de travail. Ce canal n’est pas destiné aux urgences.'},
+journal:[]
+}}
+let S;try{S=JSON.parse(localStorage.getItem('lea-proto-v1'))}catch(e){}
+if(!S||!S.patients)S=seed();
+const save=()=>{try{localStorage.setItem('lea-proto-v1',JSON.stringify(S))}catch(e){}};
+const log=t=>{S.journal.unshift({d:new Date().toLocaleString('fr-FR'),t});S.journal=S.journal.slice(0,80)};
+const toast=t=>{const p=document.getElementById('pop');const el=document.createElement('div');el.className='toast';el.textContent=t;p.appendChild(el);setTimeout(()=>el.remove(),2200)};
+const P=id=>S.patients.find(p=>p.id===id);
+const nomP=p=>p?`${p.prenom} ${p.nom}`:'';
+
+/* ---------- Progression pondérée ---------- */
+const lvVal=k=>LV.find(l=>l.k===k)?.v;
+function prog(o,seen=new Set()){ // retourne {v, cov}
+  if(o.type==='c'){const v=lvVal(o.niv);return{v,cov:v==null?0:1}}
+  if(seen.has(o.id))return{v:null,cov:0};seen.add(o.id);
+  if(o.auto===false&&o.manuel!=null)return{v:o.manuel,cov:1,man:true};
+  let sw=0,s=0,tw=0;
+  for(const l of o.liens||[]){const t=S.objs.find(x=>x.id===l.id);if(!t)continue;tw+=l.p;const r=prog(t,new Set(seen));if(r.v!=null){s+=r.v*l.p;sw+=l.p}}
+  return{v:sw?Math.round(s/sw):null,cov:tw?sw/tw:0}
+}
+function wouldCycle(from,to){ // from dépend de to ; cycle si to dépend (indirectement) de from
+  const st=[to],vis=new Set();while(st.length){const x=st.pop();if(x===from)return true;if(vis.has(x))continue;vis.add(x);const o=S.objs.find(y=>y.id===x);(o?.liens||[]).forEach(l=>st.push(l.id))}return false}
+
+/* ---------- IA simulée ---------- */
+const DICO=[[/fatigue\s*(à l'|l')?écriture/i,'une fatigabilité lors des activités d’écriture manuscrite'],[/douleurs?\s*main/i,'des douleurs rapportées au niveau de la main'],[/clavier\s*repère\s*lettres/i,'un repérage des lettres au clavier satisfaisant'],[/lent/i,'une vitesse d’exécution encore limitée'],[/motivée?/i,'une bonne motivation'],[/fatigue fin de séance/i,'une fatigabilité en fin de séance'],[/frappe\s*\+\s*rapide/i,'une vitesse de frappe en progression'],[/raccourcis en cours/i,'des raccourcis clavier en cours d’acquisition'],[/pince meilleure/i,'une pince pouce-index plus efficace'],[/refuse/i,'un refus de l’activité proposée']];
+function reformule(brut,qui){
+  const parts=brut.split(/[,;\n]+/).map(s=>s.trim()).filter(Boolean);const flags=[];const out=[];
+  for(const p of parts){
+    if(/\?|peut-être|à revoir|\bou\b/i.test(p)){flags.push(`« ${p} » est ambigu : à préciser par Léa.`);continue}
+    let r=null;for(const [re,t] of DICO)if(re.test(p)){r=t;break}
+    if(/^(CP|CE1|CE2|CM1|CM2|6e|5e)$/i.test(p)){out.push(`${qui} est scolarisé·e en ${p.toUpperCase()}.`);continue}
+    if(r)out.push(`${qui} présente ${r}.`);else if(p.split(' ').length<3){flags.push(`« ${p} » est trop bref pour être reformulé sans interprétation.`)}else out.push(p.charAt(0).toUpperCase()+p.slice(1)+'.');
+  }
+  return{texte:out.join(' '),flags}
+}
+const RUBRIQUES=[{t:'Anamnèse et contexte',re:/classe|école|CP|CE|CM|6e|plainte|demande|famille|naissance/i},{t:'Observations cliniques',re:/fatigue|douleur|motiv|observ|lent|posture|pince|attention/i},{t:'Résultats des épreuves',re:/score|test|\/\d|percentile|écart|résultat|vitesse/i},{t:'Conclusion et axes de travail',re:/conclu|axe|propos|objectif|préconis|aménag/i}];
+
+/* ---------- Mode / routage ---------- */
+let mode='lea',famille='p1',tab='infos';
+const NAV=[['accueil','Accueil'],['patients','Patients'],['seances','Séances'],['bilans','Bilans'],['biblio','Bibliothèque'],['courriers','Courriers'],['messages','Messagerie'],['dispo','Disponibilités'],['alertes','Alertes'],['reglages','Paramètres']];
+function presAlert(){const out=[];const byP={};
+  for(const r of S.presc.filter(x=>!x.remplacee)){
+    if(!r.ech){out.push({r,etat:'verifier',t:'Date d’échéance à vérifier'});continue}
+    const e=new Date(r.ech+'T12:00');const rap=new Date(e);rap.setMonth(rap.getMonth()-1);
+    if(e<TODAY)out.push({r,etat:'expiree',t:`Expirée le ${fmt(r.ech)}`});else if(rap<=TODAY)out.push({r,etat:'bientot',t:`Échéance le ${fmt(r.ech)} (rappel depuis le ${fmt(iso(rap))})`});
+  }return out}
+const unread=()=>S.msgs.filter(m=>m.de==='famille'&&!m.lu).length;
+function counts(){return{messages:unread(),alertes:presAlert().length,dispo:S.slots.filter(s=>s.statut==='attente').length,seances:S.seances.filter(s=>!s.valide).length}}
+function renderNav(){
+  const c=counts();const r=(location.hash.slice(1)||'accueil').split('-')[0];
+  if(mode==='famille'){const p=P(famille);document.getElementById('nav').innerHTML=`<div class="brand">Espace famille</div><div class="who">Compte fictif : ${esc(p.refs.split('—')[0])}</div><a href="#accueil" class="on">${esc(p.prenom)}</a><div class="sep"></div><a href="#" id="toLea">Revenir à la vue de Léa</a>`;document.getElementById('toLea').onclick=e=>{e.preventDefault();mode='lea';go()};return}
+  document.getElementById('nav').innerHTML=`<div class="brand">Cabinet de Léa</div><div class="who">Ergothérapeute · compte professionnel</div>`+NAV.map(([k,t])=>`<a href="#${k}" class="${r===k?'on':''}">${t}${c[k]?`<span class="n">${c[k]}</span>`:''}</a>`).join('')+`<div class="sep"></div><a href="#" id="toFam">Aperçu côté famille</a>`;
+  document.getElementById('toFam').onclick=e=>{e.preventDefault();famillePick()};
+}
+function famillePick(){modal(`<h2>Aperçu côté famille</h2><p class="mut">Choisir un compte fictif. Il ne voit que le dossier auquel il est associé, et seulement les éléments partagés.</p><select id="fp">${S.patients.filter(p=>p.statut==='suivi').map(p=>`<option value="${p.id}">${esc(p.refs.split('—')[0])} → ${esc(nomP(p))}</option>`).join('')}</select><div class="row" style="margin-top:14px"><button class="p" id="fgo">Ouvrir</button><button data-close>Annuler</button></div>`,m=>{m.querySelector('#fgo').onclick=()=>{famille=m.querySelector('#fp').value;mode='famille';closeM();go()}})}
+function modal(html,bind){const p=document.getElementById('pop');p.innerHTML=`<div class="modal"><div class="card" role="dialog">${html}</div></div>`;p.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeM);p.querySelector('.modal').onclick=e=>{if(e.target.classList.contains('modal'))closeM()};bind&&bind(p)}
+const closeM=()=>document.getElementById('pop').innerHTML='';
+const V=h=>document.getElementById('view').innerHTML=h;
+
+function go(){save();renderNav();if(mode==='famille')return vFamille();
+  const [r,arg]=(location.hash.slice(1)||'accueil').split('-');
+  ({accueil:vAccueil,patients:()=>arg?vFiche(arg):vPatients(),seances:vSeances,bilans:vBilans,biblio:vBiblio,courriers:vCourriers,messages:vMessages,dispo:vDispo,alertes:vAlertes,reglages:vReglages}[r]||vAccueil)();window.scrollTo(0,0)}
+window.addEventListener('hashchange',()=>{tab='infos';go()});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(a){location.hash=a.dataset.go}});
+
+/* ---------- Accueil ---------- */
+function vAccueil(){
+  const al=presAlert(),c=counts();const br=S.docs.filter(d=>d.statut==='brouillon');
+  V(`<h1>Bonjour Léa</h1><p class="mut">${TODAY.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'})} · l’agenda habituel reste dans votre logiciel de rendez-vous.</p>
+  <div class="row" style="margin:16px 0"><input id="q" placeholder="Rechercher un patient…" style="max-width:340px"><button class="p" data-go="seances">+ Séance</button><button class="p" data-go="bilans">+ Bilan</button><button class="p" data-go="courriers">+ Courrier</button></div>
+  <div class="dash">
+   <div class="card" data-go="seances"><div class="big">${c.seances}</div>notes de séance à terminer</div>
+   <div class="card" data-go="bilans"><div class="big">${br.length}</div>bilans et courriers en brouillon</div>
+   <div class="card" data-go="messages"><div class="big">${c.messages}</div>messages non lus</div>
+   <div class="card" data-go="alertes"><div class="big" style="color:var(--cor)">${al.length}</div>prescriptions à surveiller</div>
+   <div class="card" data-go="dispo"><div class="big">${c.dispo}</div>demandes de premier rendez-vous</div>
+   <div class="card" data-go="dispo"><div class="big">${S.attente.length}</div>personnes en liste d’attente</div>
+  </div>
+  <div class="card" style="margin-top:16px"><h2>Rappels</h2><div class="list">${S.rappels.map(r=>`<div><label class="chk" style="margin:0;color:var(--ink)"><input type="checkbox" data-rp="${r.id}" ${r.fait?'checked':''}> <span style="${r.fait?'text-decoration:line-through;opacity:.6':''}">${esc(r.t)}</span></label></div>`).join('')}</div>
+  <div class="row" style="margin-top:10px"><input id="nr" placeholder="Nouveau rappel (document manquant, bilan…)" style="flex:1"><button id="addr">Ajouter</button></div></div>`);
+  document.getElementById('q').onkeydown=e=>{if(e.key==='Enter'){qFilter=e.target.value;location.hash='patients'}};
+  document.querySelectorAll('[data-rp]').forEach(i=>i.onchange=()=>{S.rappels.find(r=>r.id===i.dataset.rp).fait=i.checked;go()});
+  document.getElementById('addr').onclick=()=>{const v=document.getElementById('nr').value.trim();if(v){S.rappels.push({id:uid(),t:v,fait:false});go()}};
+}
+/* ---------- Patients ---------- */
+let qFilter='',sFilter='';
+const STAT={attente:['En attente','g'],suivi:['Suivi en cours',''],termine:['Terminé / archivé','g']};
+function vPatients(){
+  V(`<div class="row" style="justify-content:space-between"><h1>Patients</h1><button class="p" id="np">+ Nouveau patient</button></div>
+  <div class="row" style="margin:14px 0"><input id="q" placeholder="Nom ou prénom" value="${esc(qFilter)}" style="max-width:300px"><select id="sf" style="max-width:220px"><option value="">Tous les statuts</option>${Object.entries(STAT).map(([k,v])=>`<option value="${k}" ${sFilter===k?'selected':''}>${v[0]}</option>`).join('')}</select></div>
+  <div class="card list" id="pl"></div>`);
+  const draw=()=>{const q=qFilter.toLowerCase();document.getElementById('pl').innerHTML=S.patients.filter(p=>(!sFilter||p.statut===sFilter)&&(nomP(p)+' '+p.nom).toLowerCase().includes(q)).map(p=>`<div style="cursor:pointer" data-go="patients-${p.id}"><div><b>${esc(nomP(p))}</b> <span class="mut">· ${age(p.naiss)} ans${p.classe?' · '+esc(p.classe):''}</span></div><span class="tag ${STAT[p.statut][1]}">${STAT[p.statut][0]}</span></div>`).join('')||'<p class="mut">Aucun patient ne correspond.</p>'};
+  draw();document.getElementById('q').oninput=e=>{qFilter=e.target.value;draw()};document.getElementById('sf').onchange=e=>{sFilter=e.target.value;draw()};
+  document.getElementById('np').onclick=()=>newPatient();
+}
+function newPatient(pre={}){
+  modal(`<h2>Nouveau patient</h2><label>Prénom</label><input id="f1" value="${esc(pre.prenom||'')}"><label>Nom</label><input id="f2" value="${esc(pre.nom||'')}"><label>Date de naissance</label><input id="f3" type="date"><label>Personne de référence</label><input id="f4" value="${esc(pre.refs||'')}"><div class="row" style="margin-top:14px"><button class="p" id="ok">Créer</button><button data-close>Annuler</button></div><p class="mut" id="dbl"></p>`,m=>{
+    m.querySelector('#ok').onclick=()=>{const pr=m.querySelector('#f1').value.trim(),no=m.querySelector('#f2').value.trim(),na=m.querySelector('#f3').value;if(!pr||!no||!na){m.querySelector('#dbl').textContent='Prénom, nom et date de naissance requis.';return}
+      const dup=S.patients.find(p=>p.nom.toLowerCase()===no.toLowerCase()&&p.prenom.toLowerCase()===pr.toLowerCase());if(dup&&!m.dataset.force){m.dataset.force=1;m.querySelector('#dbl').textContent=`Doublon possible : ${nomP(dup)} existe déjà. Cliquer de nouveau sur Créer pour confirmer.`;return}
+      const p={id:'p'+uid(),prenom:pr,nom:no,naiss:na,refs:m.querySelector('#f4').value,statut:'attente',classe:'',ecole:'',debut:'',adresse:'',diag:'',diff:'',obs:''};S.patients.push(p);log(`Patient créé : ${nomP(p)}`);pre.onDone&&pre.onDone();closeM();location.hash='patients-'+p.id;go()}})}
+const TABS=[['infos','Informations'],['presc','Prescriptions'],['bilans','Bilans & documents'],['objs','Objectifs'],['seances','Séances'],['exos','Exercices à domicile'],['msgs','Échanges']];
+function vFiche(id){const p=P(id);if(!p)return V('<p>Patient introuvable.</p>');
+  V(`<a href="#patients" class="mut">← Patients</a><div class="row" style="justify-content:space-between;margin-top:6px"><div><h1>${esc(nomP(p))}</h1><span class="mut">${age(p.naiss)} ans · né·e le ${fmt(p.naiss)}${p.classe?` · ${esc(p.classe)}, ${esc(p.ecole)}`:''}</span></div><span class="tag ${STAT[p.statut][1]}">${STAT[p.statut][0]}</span></div>
+  <div class="tabs" role="tablist">${TABS.map(([k,t])=>`<button data-tab="${k}" class="${tab===k?'on':''}">${t}</button>`).join('')}</div><div id="tc"></div>`);
+  document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;vFiche(id)});
+  ({infos:tInfos,presc:tPresc,bilans:tDocs,objs:tObjs,seances:tSeances,exos:tExos,msgs:tMsgs}[tab])(p);
+}
+const T=h=>document.getElementById('tc').innerHTML=h;
+function tInfos(p){const enfant=age(p.naiss)<18;const F=[['prenom','Prénom'],['nom','Nom'],['naiss','Date de naissance','date'],['adresse','Adresse'],['refs','Personne(s) de référence / responsables légaux'],...(enfant?[['classe','Classe'],['ecole','Établissement scolaire']]:[]),['debut','Début de prise en charge','date'],['diag','Pathologies / diagnostics (renseignés par Léa)'],['diff','Difficultés'],['obs','Observations']];
+  T(`<div class="card"><div class="grid">${F.map(([k,t,ty])=>`<div><label>${t}</label><input data-f="${k}" type="${ty||'text'}" value="${esc(p[k])}"></div>`).join('')}<div><label>Statut</label><select data-f="statut">${Object.entries(STAT).map(([k,v])=>`<option value="${k}" ${p.statut===k?'selected':''}>${v[0]}</option>`).join('')}</select></div></div><p class="mut" style="margin-top:12px">Enregistrement automatique. L’archivage passe par le statut « Terminé / archivé » : rien n’est supprimé.</p></div>`);
+  document.querySelectorAll('[data-f]').forEach(i=>i.onchange=()=>{p[i.dataset.f]=i.value;log(`Fiche modifiée : ${nomP(p)} (${i.dataset.f})`);save();toast('Enregistré');if(i.dataset.f==='naiss'||i.dataset.f==='statut')vFiche(p.id)})}
+function tPresc(p){const L=S.presc.filter(r=>r.pid===p.id);const al=presAlert();
+  T(`<div class="card"><div class="row" style="justify-content:space-between"><h2>Prescriptions</h2><button class="p" id="ap">+ Ordonnance</button></div><div class="list">${L.map(r=>{const a=al.find(x=>x.r===r);return`<div><div><b>${esc(r.medecin)}</b> · prescrite le ${fmt(r.date)}<br><span class="mut">${esc(r.fichier)} · échéance ${r.ech?fmt(r.ech):'non renseignée'}</span></div><span>${r.remplacee?'<span class="tag g">Renouvelée</span>':a?`<span class="tag w">${a.etat==='verifier'?'À vérifier':a.etat==='expiree'?'Expirée':'À renouveler'}</span>`:'<span class="tag ok">Valide</span>'} ${r.remplacee?'':`<button data-ren="${r.id}">Renouveler</button>`}</span></div>`}).join('')||'<p class="mut">Aucune ordonnance.</p>'}</div><p class="mut">Rappel automatique un mois avant l’échéance saisie par Léa. Sans date, la prescription est signalée « à vérifier ».</p></div>`);
+  const form=(old)=>modal(`<h2>${old?'Renouvellement':'Nouvelle ordonnance'}</h2><label>Médecin prescripteur</label><input id="m1" value="${esc(old?.medecin||'')}"><label>Date de prescription</label><input id="m2" type="date"><label>Date d’échéance (confirmée par Léa, si applicable)</label><input id="m3" type="date"><label>Document (PDF, scan, photo)</label><input id="m4" type="file"><div class="row" style="margin-top:14px"><button class="p" id="ok">Enregistrer</button><button data-close>Annuler</button></div>`,m=>m.querySelector('#ok').onclick=()=>{const f=m.querySelector('#m4').files[0];if(old)old.remplacee=true;S.presc.push({id:uid(),pid:p.id,medecin:m.querySelector('#m1').value,date:m.querySelector('#m2').value,ech:m.querySelector('#m3').value,fichier:f?f.name:'document.pdf'});log(`Ordonnance ${old?'renouvelée':'ajoutée'} : ${nomP(p)}`);closeM();go()});
+  document.getElementById('ap').onclick=()=>form();document.querySelectorAll('[data-ren]').forEach(b=>b.onclick=()=>form(S.presc.find(r=>r.id===b.dataset.ren)))}
+function shareTag(d){return d.toujoursPrive?'<span class="tag g">Toujours privé</span>':d.partage?'<span class="tag ok">Partagé</span>':'<span class="tag g">Privé</span>'}
+function tDocs(p){const L=S.docs.filter(d=>d.pid===p.id);
+  T(`<div class="card"><h2>Bilans, documents et courriers</h2><div class="list">${L.map(d=>`<div><div><b>${esc(d.titre)}</b><br><span class="mut">${esc(d.type)} · ${fmt(d.date)} · ${d.statut==='valide'?'validé':'brouillon'}</span></div><span class="row">${shareTag(d)}${d.toujoursPrive?'':d.statut!=='valide'?'<span class="mut">Validation requise avant partage</span>':`<button data-sh="${d.id}">${d.partage?'Révoquer le partage':'Partager'}</button>`}</span></div>`).join('')}</div>
+  <div class="row" style="margin-top:12px"><label class="chk" style="margin:0"><input type="file" id="up" style="width:auto"></label></div><p class="mut">Tout document est privé par défaut. La famille ne voit jamais les notes cliniques.</p></div>`);
+  document.querySelectorAll('[data-sh]').forEach(b=>b.onclick=()=>{const d=S.docs.find(x=>x.id===b.dataset.sh);d.partage=!d.partage;log(`${d.partage?'Partage':'Révocation'} : ${d.titre}`);go()});
+  document.getElementById('up').onchange=e=>{const f=e.target.files[0];if(f){S.docs.push({id:uid(),pid:p.id,titre:f.name,type:'Document',statut:'valide',partage:false,date:iso(TODAY)});go()}}}
+
+/* Objectifs */
+function lvSel(o){return`<select data-lv="${o.id}" aria-label="Niveau">${LV.map(l=>`<option value="${l.k}" ${o.niv===l.k?'selected':''}>${l.t}</option>`).join('')}</select>`}
+function barre(r){return r.v==null?'<span class="mut">Aucun score : rien n’est évalué</span>':`<div class="row" style="flex-wrap:nowrap"><div class="bar" style="flex:1"><i style="width:${r.v}%"></i></div><b style="width:48px;text-align:right">${r.v} %</b></div><span class="mut">Couverture d’évaluation : ${Math.round(r.cov*100)} %${r.man?' · valeur saisie manuellement':''}</span>`}
+function tObjs(p){const O=S.objs.filter(o=>o.pid===p.id);const C=O.filter(o=>o.type==='c'),M=O.filter(o=>o.type==='m'),Lg=O.filter(o=>o.type==='l');
+  const sup=o=>{const r=prog(o);const ac=S.acquis[o.id];return`<div class="obj ${o.type}"><div class="row" style="justify-content:space-between"><h3>${esc(o.titre)}</h3><span class="row">${ac?`<span class="tag ok">Acquis — validé par Léa le ${fmt(ac)}</span>`:''}<button data-ed="${o.id}">Liens et poids</button></span></div>${barre(r)}
+   <div class="mut" style="margin-top:6px">Contributions : ${(o.liens||[]).map(l=>{const t=S.objs.find(x=>x.id===l.id);return t?`${esc(t.titre)} (poids ${l.p})`:''}).join(' · ')||'aucune'}</div>
+   <div class="row" style="margin-top:8px"><label class="chk" style="margin:0;color:var(--ink)"><input type="checkbox" data-auto="${o.id}" ${o.auto!==false?'checked':''}> Calcul automatique</label>${o.auto===false?`<input type="number" min="0" max="100" data-man="${o.id}" value="${o.manuel??''}" style="width:100px" aria-label="Valeur manuelle"> %`:''}${ac?`<button data-unac="${o.id}">Annuler l’acquisition</button>`:`<button class="${r.v===100?'p':''}" data-ac="${o.id}">Valider l’acquisition</button>`}</div></div>`};
+  T(`<div class="card"><div class="row" style="justify-content:space-between"><h2>Parcours d’objectifs</h2><span class="row"><button id="tpl">Appliquer un modèle</button><button class="p" id="no">+ Objectif</button></span></div>
+  <p class="mut">Calcul indicatif : somme (score × poids) ÷ somme des poids évalués. Valeurs : non acquis 0, en cours 33, partiellement 67, acquis 100 (réglables). L’acquisition reste une décision explicite de Léa, même à 100 %.</p>
+  <h3 style="margin-top:14px">Court terme — compétences</h3>${C.map(o=>`<div class="obj c"><div class="comp"><span><b>${esc(o.titre)}</b><br><span class="mut">Outils : ${(o.outils||[]).map(i=>esc(S.outils.find(x=>x.id===i)?.titre)).join(', ')||'—'}</span></span>${lvSel(o)}<label style="margin:0">Poids <select data-pw="${o.id}">${[1,2,3].map(n=>`<option ${o.poids===n?'selected':''}>${n}</option>`).join('')}</select></label></div><div class="mut">Historique : ${(o.hist||[]).map(h=>`${fmt(h.d)} ${LV.find(l=>l.k===h.n).t.toLowerCase()}`).join(' → ')||'aucune évaluation'}</div></div>`).join('')||'<p class="mut">Aucune compétence.</p>'}
+  <h3 style="margin-top:18px">Moyen terme</h3>${M.map(sup).join('')||'<p class="mut">—</p>'}
+  <h3 style="margin-top:18px">Long terme</h3>${Lg.map(sup).join('')||'<p class="mut">—</p>'}
+  </div><div class="card" style="margin-top:14px"><h2>Évolution et progrès</h2><svg id="evo" viewBox="0 0 600 200" style="width:100%;height:auto" role="img" aria-label="Historique des évaluations"></svg><h3 style="margin-top:12px">Trace des corrections</h3><div class="mut">${S.corrections.filter(c=>c.pid===p.id).map(c=>`<div>${esc(c.d)} — ${esc(c.t)}</div>`).join('')||'Aucune correction.'}</div></div>`);
+  drawEvo(C);
+  const trace=(t)=>S.corrections.unshift({pid:p.id,d:new Date().toLocaleString('fr-FR'),t});
+  document.querySelectorAll('[data-lv]').forEach(s=>s.onchange=()=>{const o=S.objs.find(x=>x.id===s.dataset.lv);trace(`${o.titre} : ${LV.find(l=>l.k===o.niv).t} → ${LV.find(l=>l.k===s.value).t}`);o.niv=s.value;o.hist=(o.hist||[]).filter(h=>h.d!==iso(TODAY));o.hist.push({d:iso(TODAY),n:s.value});save();tObjs(p);toast('Objectifs liés recalculés')});
+  document.querySelectorAll('[data-pw]').forEach(s=>s.onchange=()=>{const o=S.objs.find(x=>x.id===s.dataset.pw);trace(`${o.titre} : poids ${o.poids} → ${s.value}`);o.poids=+s.value;S.objs.forEach(x=>(x.liens||[]).forEach(l=>{if(l.id===o.id)l.p=+s.value}));save();tObjs(p)});
+  document.querySelectorAll('[data-auto]').forEach(c=>c.onchange=()=>{const o=S.objs.find(x=>x.id===c.dataset.auto);o.auto=c.checked;if(!c.checked)o.manuel=prog({...o,auto:true}).v;trace(`${o.titre} : calcul automatique ${c.checked?'réactivé':'désactivé'}`);save();tObjs(p)});
+  document.querySelectorAll('[data-man]').forEach(i=>i.onchange=()=>{const o=S.objs.find(x=>x.id===i.dataset.man);trace(`${o.titre} : correction manuelle ${o.manuel??'—'} % → ${i.value} %`);o.manuel=Math.max(0,Math.min(100,+i.value));save();tObjs(p)});
+  document.querySelectorAll('[data-ac]').forEach(b=>b.onclick=()=>{const o=S.objs.find(x=>x.id===b.dataset.ac);S.acquis[o.id]=iso(TODAY);trace(`${o.titre} : acquisition validée par Léa`);save();tObjs(p)});
+  document.querySelectorAll('[data-unac]').forEach(b=>b.onclick=()=>{const o=S.objs.find(x=>x.id===b.dataset.unac);delete S.acquis[o.id];trace(`${o.titre} : acquisition annulée`);save();tObjs(p)});
+  document.querySelectorAll('[data-ed]').forEach(b=>b.onclick=()=>editLinks(p,S.objs.find(x=>x.id===b.dataset.ed)));
+  document.getElementById('no').onclick=()=>modal(`<h2>Nouvel objectif</h2><label>Intitulé</label><input id="t"><label>Terme</label><select id="ty"><option value="c">Court terme (compétence évaluée)</option><option value="m">Moyen terme</option><option value="l">Long terme</option></select><label>Outils associés</label>${S.outils.map(o=>`<label class="chk" style="color:var(--ink);margin:0"><input type="checkbox" value="${o.id}"> ${esc(o.titre)}</label>`).join('')}<div class="row" style="margin-top:14px"><button class="p" id="ok">Créer</button><button data-close>Annuler</button></div>`,m=>m.querySelector('#ok').onclick=()=>{const t=m.querySelector('#t').value.trim();if(!t)return;const ty=m.querySelector('#ty').value;S.objs.push(ty==='c'?{id:uid(),pid:p.id,type:'c',titre:t,poids:1,niv:'ne',outils:[...m.querySelectorAll('input[type=checkbox]:checked')].map(i=>i.value),hist:[]}:{id:uid(),pid:p.id,type:ty,titre:t,liens:[],auto:true});closeM();save();tObjs(p)});
+  document.getElementById('tpl').onclick=()=>modal(`<h2>Modèle « Apprentissage de l’ordinateur »</h2><p class="mut">Duplique le parcours type (3 compétences, 1 objectif moyen terme, 1 long terme). La copie est ensuite indépendante et modifiable pour ce patient.</p><div class="row"><button class="p" id="ok">Dupliquer pour ${esc(p.prenom)}</button><button data-close>Annuler</button></div>`,m=>m.querySelector('#ok').onclick=()=>{const a=uid(),b=uid(),c=uid(),d=uid(),e=uid();S.objs.push({id:a,pid:p.id,type:'c',titre:'Repérer les touches',poids:2,niv:'ne',outils:['o1'],hist:[]},{id:b,pid:p.id,type:'c',titre:'Utiliser la souris',poids:1,niv:'ne',outils:['o2'],hist:[]},{id:c,pid:p.id,type:'c',titre:'Maîtriser les raccourcis',poids:1,niv:'ne',outils:['o6'],hist:[]},{id:d,pid:p.id,type:'m',titre:'Saisir un texte',liens:[{id:a,p:2},{id:b,p:1},{id:c,p:1}],auto:true},{id:e,pid:p.id,type:'l',titre:'Utiliser l’ordinateur en classe en autonomie',liens:[{id:d,p:1}],auto:true});closeM();save();tObjs(p)});
+}
+function editLinks(p,o){const cand=S.objs.filter(x=>x.pid===p.id&&x.id!==o.id);
+  modal(`<h2>${esc(o.titre)}</h2><p class="mut">Cocher les objectifs qui contribuent réellement à celui-ci. Les liens qui créeraient une boucle sont bloqués.</p>${cand.map(x=>{const l=(o.liens||[]).find(y=>y.id===x.id);const cyc=wouldCycle(o.id,x.id);return`<div class="row" style="padding:4px 0"><label class="chk" style="margin:0;color:var(--ink);flex:1"><input type="checkbox" data-l="${x.id}" ${l?'checked':''} ${cyc?'disabled':''}> ${esc(x.titre)} <span class="mut">(${{c:'court',m:'moyen',l:'long'}[x.type]})${cyc?' — boucle':''}</span></label><select data-p="${x.id}" style="width:90px" aria-label="Poids">${[1,2,3].map(n=>`<option ${l&&l.p===n?'selected':''}>${n}</option>`).join('')}</select></div>`}).join('')}<div class="row" style="margin-top:14px"><button class="p" id="ok">Enregistrer</button><button data-close>Annuler</button></div>`,m=>m.querySelector('#ok').onclick=()=>{const before=(o.liens||[]).map(l=>l.id+':'+l.p).join(',');o.liens=[...m.querySelectorAll('[data-l]:checked')].map(i=>({id:i.dataset.l,p:+m.querySelector(`[data-p="${i.dataset.l}"]`).value}));S.corrections.unshift({pid:p.id,d:new Date().toLocaleString('fr-FR'),t:`${o.titre} : liens modifiés (avant : ${before||'aucun'})`});closeM();save();tObjs(p)})}
+function drawEvo(C){const s=document.getElementById('evo');const pts=[];C.forEach(o=>(o.hist||[]).forEach(h=>pts.push(h.d)));const ds=[...new Set(pts)].sort();if(!ds.length){s.innerHTML='<text x="10" y="100" fill="currentColor" font-size="14">Pas encore d’évaluation datée.</text>';return}
+  const W=600,H=200,x=d=>40+(ds.length<2?260:(ds.indexOf(d)/(ds.length-1))*540),y=v=>H-24-v*1.5;const col=['#134e4a','#e0674a','#7aa6a0','#c49a2f','#5b6b68'];
+  let h=[0,50,100].map(v=>`<line x1="40" x2="590" y1="${y(v)}" y2="${y(v)}" stroke="currentColor" opacity=".15"/><text x="4" y="${y(v)+4}" font-size="11" fill="currentColor" opacity=".6">${v}%</text>`).join('');
+  C.forEach((o,i)=>{const hs=(o.hist||[]).slice().sort((a,b)=>a.d<b.d?-1:1);if(!hs.length)return;h+=`<polyline fill="none" stroke="${col[i%5]}" stroke-width="2.5" points="${hs.map(q=>`${x(q.d)},${y(lvVal(q.n)??0)}`).join(' ')}"/>`+hs.map(q=>`<circle cx="${x(q.d)}" cy="${y(lvVal(q.n)??0)}" r="4" fill="${col[i%5]}"><title>${esc(o.titre)} — ${fmt(q.d)}</title></circle>`).join('')});
+  ds.forEach(d=>h+=`<text x="${x(d)}" y="${H-6}" font-size="11" text-anchor="middle" fill="currentColor" opacity=".6">${fmt(d).slice(0,5)}</text>`);s.innerHTML=h;
+  s.insertAdjacentHTML('afterend',`<div class="row mut" style="margin-top:6px">${C.filter(o=>o.hist?.length).map((o,i)=>`<span><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${col[C.indexOf(o)%5]}"></span> ${esc(o.titre)}</span>`).join('')}</div>`)}
+
+/* Séances */
+function seanceForm(p,se){se=se||{id:uid(),pid:p.id,date:iso(TODAY),objs:[],outils:[],brut:'',resume:'',prive:'',valide:false,partage:false,_new:true};
+  const C=S.objs.filter(o=>o.pid===p.id&&o.type==='c');
+  return{html:`<div class="card"><h2>Séance du <input type="date" id="sd" value="${se.date}" style="width:auto;display:inline-block"></h2>
+  <div class="grid"><div><label>Objectifs travaillés</label>${C.map(o=>`<div class="row" style="justify-content:space-between"><label class="chk" style="margin:0;color:var(--ink)"><input type="checkbox" data-so="${o.id}" ${se.objs.includes(o.id)?'checked':''}> ${esc(o.titre)}</label></div>`).join('')||'<p class="mut">Aucun objectif.</p>'}</div>
+  <div><label>Outils utilisés</label>${S.outils.map(o=>`<label class="chk" style="margin:0;color:var(--ink)"><input type="checkbox" data-st="${o.id}" ${se.outils.includes(o.id)?'checked':''}> ${esc(o.titre)}</label>`).join('')}<button id="qo" style="margin-top:6px">+ Outil inédit</button></div></div>
+  <label>Notes brutes (en vrac)</label><textarea id="sb" placeholder="ex. frappe + rapide, raccourcis en cours, fatigue fin de séance">${esc(se.brut)}</textarea>
+  <div class="row" style="margin-top:8px"><button id="ia">Proposer une reformulation</button><span class="sim">Simulation — IA réelle désactivée</span></div><div id="iaout"></div>
+  <label>Résumé (relu et corrigé par Léa)</label><textarea id="sr">${esc(se.resume)}</textarea>
+  <label>Notes cliniques privées (jamais partagées)</label><textarea id="sp" style="min-height:70px">${esc(se.prive)}</textarea>
+  <div class="row" style="margin-top:12px"><label class="chk" style="margin:0;color:var(--ink)"><input type="checkbox" id="ss" ${se.partage?'checked':''}> Partager le résumé avec la famille</label></div>
+  <div class="row" style="margin-top:12px"><button id="sv">Enregistrer le brouillon</button><button class="p" id="val">Valider la séance</button></div><p class="mut" id="auto">Brouillon enregistré automatiquement.</p></div>`,
+  bind(after){const g=id=>document.getElementById(id);
+    const sync=()=>{if(!g('sd'))return;se.date=g('sd').value;se.objs=[...document.querySelectorAll('[data-so]:checked')].map(i=>i.dataset.so);se.outils=[...document.querySelectorAll('[data-st]:checked')].map(i=>i.dataset.st);se.brut=g('sb').value;se.resume=g('sr').value;se.prive=g('sp').value;se.partage=g('ss').checked;if(se._new){delete se._new;S.seances.push(se)}save()};
+    ['sb','sr','sp'].forEach(i=>g(i).oninput=()=>{clearTimeout(g(i)._t);g(i)._t=setTimeout(()=>{sync();if(g('auto'))g('auto').textContent='Brouillon enregistré à '+new Date().toLocaleTimeString('fr-FR').slice(0,5)},600)});
+    g('ia').onclick=()=>{const r=reformule(g('sb').value,p.prenom);g('iaout').innerHTML=`<div class="out">${esc(r.texte)||'<span class="mut">Rien à reformuler.</span>'}</div>${r.flags.map(f=>`<div class="flag">${esc(f)}</div>`).join('')}<button id="use" style="margin-top:8px">Reprendre dans le résumé</button>`;g('use').onclick=()=>{g('sr').value=r.texte;sync()}};
+    g('qo').onclick=()=>modal(`<h2>Outil inédit</h2><label>Titre</label><input id="t"><label>Catégorie</label><input id="c" value="Informatique"><label class="chk" style="color:var(--ink)"><input type="checkbox" id="b" checked> Ajouter aussi à la bibliothèque générale</label><div class="row"><button class="p" id="ok">Créer</button><button data-close>Annuler</button></div>`,m=>m.querySelector('#ok').onclick=()=>{const t=m.querySelector('#t').value.trim();if(!t)return;const o={id:uid(),titre:t,cat:m.querySelector('#c').value,consignes:'',variantes:'',pid:m.querySelector('#b').checked?null:p.id};S.outils.push(o);sync();se.outils.push(o.id);closeM();after()});
+    g('sv').onclick=()=>{sync();toast('Brouillon enregistré');after()};
+    g('val').onclick=()=>{sync();if(!se.resume.trim()){g('auto').textContent='Le résumé est vide : relire et compléter avant validation.';return}se.valide=true;log(`Séance validée : ${nomP(p)} ${se.date}`);save();toast('Séance validée');after(true)}}}}
+function tSeances(p){const L=S.seances.filter(s=>s.pid===p.id).sort((a,b)=>a.date<b.date?1:-1);
+  T(`<div class="row" style="justify-content:space-between"><h2>Séances</h2><button class="p" id="ns">+ Nouvelle séance</button></div><div id="sf"></div><div class="card list" style="margin-top:12px">${L.map(s=>`<div><div><b>${fmt(s.date)}</b> ${s.valide?'<span class="tag ok">Validée</span>':'<span class="tag w">À compléter</span>'} ${s.partage?'<span class="tag">Partagée</span>':'<span class="tag g">Privée</span>'}<br><span class="mut">${esc(s.resume||s.brut).slice(0,140)}</span></div><button data-os="${s.id}">Ouvrir</button></div>`).join('')||'<p class="mut">Aucune séance.</p>'}</div>`);
+  const open=se=>{const f=seanceForm(p,se);document.getElementById('sf').innerHTML=f.html;f.bind(()=>tSeances(p));document.getElementById('sf').scrollIntoView({behavior:'smooth'})};
+  document.getElementById('ns').onclick=()=>open();document.querySelectorAll('[data-os]').forEach(b=>b.onclick=()=>open(S.seances.find(s=>s.id===b.dataset.os)))}
+function tExos(p){const L=S.exos.filter(e=>e.pid===p.id);
+  T(`<div class="card"><div class="row" style="justify-content:space-between"><h2>Exercices à domicile</h2><button class="p" id="ne">+ Attribuer</button></div><div class="list">${L.map(e=>`<div><div><b>${esc(e.titre)}</b> · <span class="mut">${esc(e.freq)}, ${esc(e.duree)}${e.ech?' · jusqu’au '+fmt(e.ech):''}</span><br><span class="mut">${esc(e.consignes)}</span>${e.faits.map(f=>`<div class="mut">✓ Réalisé le ${fmt(f.d)}${f.note?` — « ${esc(f.note)} »`:''}</div>`).join('')}</div><span class="tag">${e.faits.length} réalisé${e.faits.length>1?'s':''}</span></div>`).join('')||'<p class="mut">Aucun exercice.</p>'}</div><p class="mut">Un exercice réalisé ne valide jamais une compétence : seule Léa évalue les progrès.</p></div>`);
+  document.getElementById('ne').onclick=()=>modal(`<h2>Attribuer un exercice</h2><label>Depuis la bibliothèque</label><select id="b"><option value="">— Exercice sur mesure —</option>${S.outils.map(o=>`<option value="${o.id}">${esc(o.titre)}</option>`).join('')}</select><label>Titre</label><input id="t"><label>Consignes</label><textarea id="c" style="min-height:70px"></textarea><div class="grid"><div><label>Fréquence</label><input id="f" value="2 fois / semaine"></div><div><label>Durée</label><input id="d" value="10 min"></div><div><label>Échéance (facultatif)</label><input id="e" type="date"></div></div><div class="row" style="margin-top:14px"><button class="p" id="ok">Attribuer</button><button data-close>Annuler</button></div>`,m=>{m.querySelector('#b').onchange=e=>{const o=S.outils.find(x=>x.id===e.target.value);if(o){m.querySelector('#t').value=o.titre;m.querySelector('#c').value=o.consignes}};m.querySelector('#ok').onclick=()=>{const t=m.querySelector('#t').value.trim();if(!t)return;S.exos.push({id:uid(),pid:p.id,titre:t,consignes:m.querySelector('#c').value,freq:m.querySelector('#f').value,duree:m.querySelector('#d').value,ech:m.querySelector('#e').value,faits:[]});closeM();save();tExos(p)}})}
+function thread(pid,me){const L=S.msgs.filter(m=>m.pid===pid).sort((a,b)=>a.d<b.d?-1:1);return L.map(m=>`<div class="msg ${m.de===me?'me':''}"><div class="mut">${esc(m.auteur)} · ${esc(m.d)}</div>${esc(m.t)}</div>`).join('')||'<p class="mut">Aucun message.</p>'}
+function tMsgs(p){S.msgs.filter(m=>m.pid===p.id&&m.de==='famille').forEach(m=>m.lu=true);save();renderNav();
+  T(`<div class="card"><h2>Échanges avec ${esc(p.refs.split('—')[0]||'la famille')}</h2>${thread(p.id,'lea')}
+  <label>Réponse</label><select id="rt" style="margin-bottom:8px"><option value="">Réponses types…</option><option>Merci pour votre message, j’en prends note pour la prochaine séance.</option><option>Pensez à réduire l’exercice si une douleur apparaît, et on en reparle en séance.</option></select><textarea id="rx" style="min-height:80px"></textarea>
+  <div class="row" style="margin-top:8px"><button id="rf">Reformuler</button><span class="sim">Simulation</span><button class="p" id="se">Valider et envoyer</button></div></div>`);
+  const g=id=>document.getElementById(id);g('rt').onchange=e=>{if(e.target.value)g('rx').value=e.target.value};
+  g('rf').onclick=()=>{let t=g('rx').value.trim();if(!t)return;t=t.charAt(0).toUpperCase()+t.slice(1);if(!/^bonjour/i.test(t))t='Bonjour,\n\n'+t;if(!/[.!?]$/.test(t))t+='.';g('rx').value=t+'\n\nBien à vous,\nLéa'};
+  g('se').onclick=()=>{const t=g('rx').value.trim();if(!t)return;S.msgs.push({id:uid(),pid:p.id,de:'lea',auteur:'Léa',d:new Date().toLocaleString('fr-FR').slice(0,16),t,lu:true});save();tMsgs(p);toast('Message envoyé (fictif)')}}
+
+/* ---------- Vues transverses ---------- */
+function vSeances(){const L=S.seances.slice().sort((a,b)=>a.date<b.date?1:-1);
+  V(`<h1>Séances</h1><p class="mut">Ouvrir un dossier → cocher les activités → notes en vrac → reformulation → validation → partage facultatif.</p><div class="row" style="margin:14px 0"><select id="pp" style="max-width:300px">${S.patients.filter(p=>p.statut==='suivi').map(p=>`<option value="${p.id}">${esc(nomP(p))}</option>`).join('')}</select><button class="p" id="go">Nouvelle séance pour ce patient</button></div>
+  <div class="card list">${L.map(s=>`<div style="cursor:pointer" data-sp="${s.pid}"><div><b>${esc(nomP(P(s.pid)))}</b> · ${fmt(s.date)}<br><span class="mut">${esc(s.resume||s.brut).slice(0,120)}</span></div>${s.valide?'<span class="tag ok">Validée</span>':'<span class="tag w">À compléter</span>'}</div>`).join('')}</div>`);
+  document.getElementById('go').onclick=()=>{tab='seances';location.hash='patients-'+document.getElementById('pp').value};
+  document.querySelectorAll('[data-sp]').forEach(d=>d.onclick=()=>{tab='seances';location.hash='patients-'+d.dataset.sp})}
+function vBilans(){
+  V(`<h1>Bilans</h1><div class="flag">Trame provisoire : les rubriques ci-dessous servent seulement à tester le tri. Elles seront remplacées par la trame Word réelle de Léa (rubriques, ordre et tableaux de cotation identiques).</div>
+  <div class="card" style="margin-top:14px"><div class="grid"><div><label>Patient</label><select id="bp">${S.patients.map(p=>`<option value="${p.id}">${esc(nomP(p))}</option>`).join('')}</select></div><div><label>Type</label><select id="bt"><option>Bilan initial</option><option>Bilan intermédiaire</option><option>Bilan final</option></select></div></div>
+  <label>Notes en vrac (observations, résultats, difficultés, conclusions)</label><textarea id="bn" style="min-height:140px">CM1, fatigue écriture, douleurs main rapportées, clavier repère lettres mais lent, motivé</textarea>
+  <div class="row" style="margin-top:8px"><button class="p" id="tri">Trier et reformuler</button><span class="sim">Simulation — IA réelle désactivée</span></div><div id="bo"></div></div>`);
+  document.getElementById('tri').onclick=()=>{const p=P(document.getElementById('bp').value);const parts=document.getElementById('bn').value.split(/[,;\n]+/).map(s=>s.trim()).filter(Boolean);
+    const R=RUBRIQUES.map(r=>({t:r.t,items:[]}));const orphan=[];parts.forEach(x=>{const i=RUBRIQUES.findIndex(r=>r.re.test(x));i<0?orphan.push(x):R[i].items.push(x)});
+    let flags=[];const html=R.map(r=>{const f=reformule(r.items.join(', '),p.prenom);flags=flags.concat(f.flags);return`<h3 style="margin-top:14px">${r.t}</h3>${r.items.length?`<textarea class="rb">${esc(f.texte)}</textarea>`:'<div class="flag">Rubrique vide : aucune information dans les notes. Rien n’a été inventé.</div>'}`}).join('');
+    document.getElementById('bo').innerHTML=`<div style="margin-top:16px">${html}${orphan.map(o=>`<div class="flag">« ${esc(o)} » n’a pas pu être classé : à placer manuellement.</div>`).join('')}${flags.map(f=>`<div class="flag">${esc(f)}</div>`).join('')}<details style="margin-top:12px"><summary class="mut">Notes sources conservées</summary><div class="out">${esc(parts.join(', '))}</div></details><div class="row" style="margin-top:14px"><button id="bd">Enregistrer en brouillon</button><button class="p" id="bv">Valider le bilan</button><button id="bx">Copier le texte</button></div><p class="mut">Export Word et PDF prévus une fois la trame réelle intégrée. Privé par défaut.</p></div>`;
+    const store=st=>{const txt=[...document.querySelectorAll('.rb')].map(t=>t.value).join('\n\n');S.docs.push({id:uid(),pid:p.id,titre:`${document.getElementById('bt').value} — ${TODAY.toLocaleDateString('fr-FR',{month:'long',year:'numeric'})}`,type:'Bilan',statut:st,partage:false,date:iso(TODAY),contenu:txt,source:parts.join(', ')});log(`Bilan ${st} : ${nomP(p)}`);save();toast(st==='valide'?'Bilan validé et rangé dans le dossier':'Brouillon enregistré')};
+    document.getElementById('bd').onclick=()=>store('brouillon');document.getElementById('bv').onclick=()=>store('valide');
+    document.getElementById('bx').onclick=()=>{navigator.clipboard?.writeText([...document.querySelectorAll('.rb')].map(t=>t.value).join('\n\n')).then(()=>toast('Copié'),()=>toast('Copie refusée par le navigateur'))}}}
+function vBiblio(){let cat='';
+  const draw=()=>{const cats=[...new Set(S.outils.map(o=>o.cat))];const q=(document.getElementById('bq')?.value||'').toLowerCase();
+  document.getElementById('bl').innerHTML=`<div class="row" style="margin-bottom:10px"><button class="${!cat?'p':''}" data-c="">Toutes</button>${cats.map(c=>`<button class="${cat===c?'p':''}" data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div><div class="grid">${S.outils.filter(o=>!o.archive&&!o.pid&&(!cat||o.cat===cat)&&o.titre.toLowerCase().includes(q)).map(o=>`<div class="card"><span class="tag">${esc(o.cat)}</span><h3 style="margin-top:8px">${esc(o.titre)}</h3><p class="mut">${esc(o.consignes)}${o.variantes?'<br>Variantes : '+esc(o.variantes):''}</p><button data-ar="${o.id}">Archiver</button></div>`).join('')}</div>`;
+  document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{cat=b.dataset.c;draw()});document.querySelectorAll('[data-ar]').forEach(b=>b.onclick=()=>{S.outils.find(o=>o.id===b.dataset.ar).archive=true;save();draw();toast('Outil archivé')})};
+  V(`<div class="row" style="justify-content:space-between"><h1>Bibliothèque d’outils</h1><button class="p" id="no">+ Outil</button></div><input id="bq" placeholder="Rechercher un outil" style="max-width:320px;margin:14px 0"><div id="bl"></div>`);draw();
+  document.getElementById('bq').oninput=draw;
+  document.getElementById('no').onclick=()=>modal(`<h2>Nouvel outil</h2><label>Titre</label><input id="t"><label>Catégorie</label><input id="c" list="cl"><datalist id="cl">${[...new Set(S.outils.map(o=>o.cat))].map(c=>`<option>${esc(c)}</option>`).join('')}</datalist><label>Consignes</label><textarea id="k" style="min-height:70px"></textarea><label>Variantes</label><input id="v"><div class="row" style="margin-top:14px"><button class="p" id="ok">Créer</button><button data-close>Annuler</button></div>`,m=>m.querySelector('#ok').onclick=()=>{const t=m.querySelector('#t').value.trim();if(!t)return;S.outils.push({id:uid(),titre:t,cat:m.querySelector('#c').value||'Autre',consignes:m.querySelector('#k').value,variantes:m.querySelector('#v').value});closeM();save();draw()})}
+const MODELES={'École — aménagements':(p)=>`Madame, Monsieur,\n\nJe suis ${p.prenom} ${p.nom}, scolarisé·e en ${p.classe||'…'} à ${p.ecole||'…'}, en ergothérapie depuis le ${fmt(p.debut)}.\n\n[CORPS]\n\nJe reste disponible pour échanger.\n\nLéa, ergothérapeute`,'Médecin — compte rendu':(p)=>`Cher confrère,\n\nVous trouverez ci-dessous un point sur la prise en charge de ${p.prenom} ${p.nom} (${age(p.naiss)} ans).\n\n[CORPS]\n\nBien confraternellement,\nLéa, ergothérapeute`,'MDPH':(p)=>`Objet : ${p.prenom} ${p.nom}, né·e le ${fmt(p.naiss)}\n\n[CORPS]\n\nLéa, ergothérapeute`,'Famille':(p)=>`Bonjour,\n\n[CORPS]\n\nBien à vous,\nLéa`};
+function vCourriers(){V(`<h1>Courriers</h1><div class="card"><div class="grid"><div><label>Patient</label><select id="cp">${S.patients.map(p=>`<option value="${p.id}">${esc(nomP(p))}</option>`).join('')}</select></div><div><label>Modèle</label><select id="cm">${Object.keys(MODELES).map(k=>`<option>${k}</option>`).join('')}</select></div></div>
+ <label>Notes en vrac</label><textarea id="cn">fatigue écriture, clavier repère lettres mais lent, motivé</textarea><div class="row" style="margin-top:8px"><button class="p" id="cg">Préparer le courrier</button><span class="sim">Simulation</span></div><label>Courrier (à relire)</label><textarea id="ct" style="min-height:240px"></textarea><div id="cf"></div><div class="row" style="margin-top:10px"><button id="cs">Enregistrer en brouillon</button><button class="p" id="cv">Valider</button><button id="cc">Copier</button></div><p class="mut">Aucun envoi automatique. Export Word / PDF prévu en phase 2.</p></div>`);
+ const g=id=>document.getElementById(id);g('cg').onclick=()=>{const p=P(g('cp').value);const r=reformule(g('cn').value,p.prenom);g('ct').value=MODELES[g('cm').value](p).replace('[CORPS]',r.texte);g('cf').innerHTML=r.flags.map(f=>`<div class="flag">${esc(f)}</div>`).join('')};
+ const st=s=>{const p=P(g('cp').value);S.docs.push({id:uid(),pid:p.id,titre:`Courrier ${g('cm').value}`,type:'Courrier',statut:s,partage:false,date:iso(TODAY),contenu:g('ct').value});save();toast(s==='valide'?'Courrier validé et rangé':'Brouillon enregistré')};
+ g('cs').onclick=()=>st('brouillon');g('cv').onclick=()=>{if(g('ct').value.trim())st('valide')};g('cc').onclick=()=>navigator.clipboard?.writeText(g('ct').value).then(()=>toast('Copié'),()=>{})}
+function vMessages(){const ids=[...new Set(S.msgs.map(m=>m.pid))];
+ V(`<h1>Messagerie</h1><p class="mut">Horaires affichés aux familles : ${esc(S.reglages.horaires)}. Ce n’est pas un canal d’urgence. Les notifications externes ne contiennent aucune donnée médicale.</p><div class="card list" style="margin-top:12px">${ids.map(id=>{const L=S.msgs.filter(m=>m.pid===id);const n=L.filter(m=>m.de==='famille'&&!m.lu).length;const last=L.sort((a,b)=>a.d<b.d?1:-1)[0];return`<div style="cursor:pointer" data-mp="${id}"><div><b>${esc(nomP(P(id)))}</b><br><span class="mut">${esc(last.t).slice(0,90)}</span></div>${n?`<span class="tag w">${n} non lu${n>1?'s':''}</span>`:'<span class="tag g">Lu</span>'}</div>`}).join('')}</div>`);
+ document.querySelectorAll('[data-mp]').forEach(d=>d.onclick=()=>{tab='msgs';location.hash='patients-'+d.dataset.mp})}
+const SL={dispo:['Disponible','ok'],attente:['En attente','w'],confirme:['Confirmé',''],annule:['Annulé','g']};
+function vDispo(){const L=S.slots.slice().sort((a,b)=>(a.d+a.h)<(b.d+b.h)?-1:1);
+ V(`<h1>Disponibilités nouveaux patients</h1><p class="mut">Indépendant de l’agenda habituel. Les familles ne voient que les créneaux ouverts, jamais les noms. Mode : ${S.reglages.reservation==='validation'?'demande soumise à validation':'réservation immédiate'}.</p>
+ <div class="card" style="margin-top:12px"><h2>Ouvrir des créneaux</h2><div class="grid"><div><label>Date</label><input type="date" id="dd"></div><div><label>Heure</label><input type="time" id="dh" value="10:00"></div><div><label>Durée (min)</label><input type="number" id="du" value="45"></div><div><label>Répéter</label><select id="dr"><option value="1">Ponctuel</option><option value="4">Chaque semaine × 4</option></select></div></div><button class="p" id="da" style="margin-top:12px">Ouvrir</button></div>
+ <div class="card list" style="margin-top:14px">${L.map(s=>`<div><div><b>${fmt(s.d)} · ${s.h}</b> <span class="mut">(${s.duree} min)</span>${s.demande?`<br><span class="mut">${esc(s.demande.enfant)} — demandé par ${esc(s.demande.demandeur)}, ${esc(s.demande.tel)} · ${esc(s.demande.motif)}</span>`:''}</div><span class="row"><span class="tag ${SL[s.statut][1]}">${SL[s.statut][0]}</span>${s.statut==='attente'?`<button class="p" data-ok="${s.id}">Accepter</button><button data-no="${s.id}">Refuser</button>`:''}${s.statut==='confirme'?`<button data-fp="${s.id}">Créer la fiche</button><button data-no="${s.id}">Annuler</button>`:''}${s.statut==='dispo'?`<button data-rm="${s.id}">Retirer</button>`:''}${s.statut==='annule'?`<button data-re="${s.id}">Remettre à disposition</button>`:''}</span></div>`).join('')}</div>
+ <div class="card" style="margin-top:14px"><h2>Liste d’attente</h2><div class="list">${S.attente.map(a=>`<div><div><b>${esc(a.nom)}</b> · <span class="mut">${esc(a.contact)} · ${esc(a.dispo)} · inscrit le ${fmt(a.date)}</span></div><span class="row"><button data-pr="${a.id}">Proposer un créneau</button><button data-ra="${a.id}">Retirer</button></span></div>`).join('')||'<p class="mut">Vide.</p>'}</div></div>
+ <div class="card" style="margin-top:14px"><h2>Aperçu du lien public</h2><p class="mut">Ce que voit une nouvelle famille.</p><div class="row">${L.filter(s=>s.statut==='dispo').map(s=>`<button data-bk="${s.id}">${fmt(s.d).slice(0,5)} · ${s.h}</button>`).join('')||'<span class="mut">Aucun créneau ouvert.</span>'}</div><p class="mut" style="margin-top:8px">Aucun créneau ne convient ? Inscription en liste d’attente.</p></div>`);
+ const f=(sel,fn)=>document.querySelectorAll(sel).forEach(b=>b.onclick=()=>{fn(S.slots.find(s=>s.id===Object.values(b.dataset)[0])||Object.values(b.dataset)[0]);save();vDispo();renderNav()});
+ document.getElementById('da').onclick=()=>{const d=document.getElementById('dd').value;if(!d)return;const n=+document.getElementById('dr').value;for(let i=0;i<n;i++){const x=new Date(d+'T12:00');x.setDate(x.getDate()+7*i);const ds=iso(x),h=document.getElementById('dh').value;if(!S.slots.some(s=>s.d===ds&&s.h===h&&s.statut!=='annule'))S.slots.push({id:uid(),d:ds,h,duree:+document.getElementById('du').value,statut:'dispo'})}save();vDispo()};
+ f('[data-ok]',s=>{s.statut='confirme';log('Créneau confirmé : '+s.demande.enfant)});f('[data-no]',s=>{s.statut='annule'});f('[data-rm]',s=>{S.slots=S.slots.filter(x=>x!==s)});f('[data-re]',s=>{s.statut='dispo';delete s.demande});
+ f('[data-ra]',id=>{S.attente=S.attente.filter(a=>a.id!==id)});
+ document.querySelectorAll('[data-fp]').forEach(b=>b.onclick=()=>{const s=S.slots.find(x=>x.id===b.dataset.fp);const [pr,...no]=s.demande.enfant.split(' ');newPatient({prenom:pr,nom:no.join(' '),refs:`${s.demande.demandeur} — ${s.demande.tel}`})});
+ document.querySelectorAll('[data-pr]').forEach(b=>b.onclick=()=>{const a=S.attente.find(x=>x.id===b.dataset.pr);const dispo=S.slots.filter(s=>s.statut==='dispo');modal(`<h2>Proposer à ${esc(a.nom)}</h2>${dispo.length?`<select id="s">${dispo.map(s=>`<option value="${s.id}">${fmt(s.d)} · ${s.h}</option>`).join('')}</select><p class="mut">Le créneau passe « en attente » jusqu’à la réponse de la famille. Aucune attribution automatique.</p><div class="row"><button class="p" id="ok">Proposer</button><button data-close>Annuler</button></div>`:'<p>Aucun créneau libre.</p><button data-close>Fermer</button>'}`,m=>{const ok=m.querySelector('#ok');if(ok)ok.onclick=()=>{const s=S.slots.find(x=>x.id===m.querySelector('#s').value);s.statut='attente';s.demande={enfant:a.nom,demandeur:a.nom,tel:a.contact,motif:'Proposé depuis la liste d’attente'};S.attente=S.attente.filter(x=>x!==a);closeM();save();vDispo();renderNav()}})});
+ document.querySelectorAll('[data-bk]').forEach(b=>b.onclick=()=>{const s=S.slots.find(x=>x.id===b.dataset.bk);modal(`<h2>Demande de premier rendez-vous</h2><p class="mut">${fmt(s.d)} à ${s.h}</p><label>Nom du futur patient</label><input id="e"><label>Votre nom</label><input id="n"><label>Téléphone</label><input id="t"><label>Motif en quelques mots (pas d’informations médicales détaillées)</label><input id="m"><div class="row" style="margin-top:14px"><button class="p" id="ok">Envoyer la demande</button><button data-close>Annuler</button></div><p class="mut" id="er"></p>`,m=>m.querySelector('#ok').onclick=()=>{if(s.statut!=='dispo'){m.querySelector('#er').textContent='Ce créneau vient d’être pris. Choisissez-en un autre.';return}const e=m.querySelector('#e').value.trim(),n=m.querySelector('#n').value.trim();if(!e||!n){m.querySelector('#er').textContent='Nom du patient et du demandeur requis.';return}s.statut=S.reglages.reservation==='validation'?'attente':'confirme';s.demande={enfant:e,demandeur:n,tel:m.querySelector('#t').value,motif:m.querySelector('#m').value};closeM();save();vDispo();renderNav();toast('Demande envoyée (fictif)')})})}
+function vAlertes(){const al=presAlert();V(`<h1>Alertes prescriptions</h1><div class="card list">${al.map(a=>`<div style="cursor:pointer" data-ap="${a.r.pid}"><div><b>${esc(nomP(P(a.r.pid)))}</b> · ${esc(a.r.medecin)}<br><span class="mut">${esc(a.t)}</span></div><span class="tag w">${a.etat==='verifier'?'À vérifier':a.etat==='expiree'?'Expirée':'À renouveler'}</span></div>`).join('')||'<p class="mut">Aucune alerte.</p>'}</div><p class="mut" style="margin-top:10px">Une ordonnance renouvelée remplace l’ancienne : son rappel disparaît, sans doublon.</p>`);document.querySelectorAll('[data-ap]').forEach(d=>d.onclick=()=>{tab='presc';location.hash='patients-'+d.dataset.ap})}
+function vReglages(){V(`<h1>Paramètres</h1><div class="card"><label>Nouveaux patients</label><select id="r1"><option value="validation" ${S.reglages.reservation==='validation'?'selected':''}>Demande soumise à validation (recommandé)</option><option value="immediat" ${S.reglages.reservation==='immediat'?'selected':''}>Réservation immédiate</option></select><label>Horaires de messagerie</label><input id="r2" value="${esc(S.reglages.horaires)}"><label>Message automatique hors horaires</label><textarea id="r3" style="min-height:80px">${esc(S.reglages.horsHoraires)}</textarea></div>
+ <div class="card" style="margin-top:14px"><h2>Journal des actions</h2><div class="mut" style="max-height:240px;overflow:auto">${S.journal.map(j=>`<div>${esc(j.d)} — ${esc(j.t)}</div>`).join('')||'Vide.'}</div></div>
+ <div class="card" style="margin-top:14px"><h2>Données de démonstration</h2><p class="mut">Tout est fictif et reste dans ce navigateur.</p><button class="w" id="rs">Réinitialiser les données fictives</button></div>`);
+ ['r1','r2','r3'].forEach((id,i)=>document.getElementById(id).onchange=e=>{S.reglages[['reservation','horaires','horsHoraires'][i]]=e.target.value;save();toast('Enregistré')});
+ document.getElementById('rs').onclick=()=>modal('<h2>Réinitialiser ?</h2><p>Toutes les modifications faites dans le prototype seront perdues.</p><div class="row"><button class="w" id="ok">Réinitialiser</button><button data-close>Annuler</button></div>',m=>m.querySelector('#ok').onclick=()=>{S=seed();closeM();go()})}
+
+/* ---------- Espace famille ---------- */
+function vFamille(){const p=P(famille);const docs=S.docs.filter(d=>d.pid===p.id&&d.partage&&!d.toujoursPrive&&d.statut==='valide');const se=S.seances.filter(s=>s.pid===p.id&&s.partage&&s.valide);const ex=S.exos.filter(e=>e.pid===p.id);
+ V(`<h1>Suivi de ${esc(p.prenom)}</h1><p class="mut">Vous voyez uniquement les éléments que Léa a choisi de partager.</p>
+ <div class="card" style="margin-top:14px"><h2>Exercices à faire</h2><div class="list">${ex.map(e=>`<div><div><b>${esc(e.titre)}</b> · <span class="mut">${esc(e.freq)}, ${esc(e.duree)}</span><br>${esc(e.consignes)}<div class="mut">${e.faits.length} fois réalisé</div></div><button class="p" data-fx="${e.id}">C’est fait</button></div>`).join('')||'<p class="mut">Aucun exercice.</p>'}</div></div>
+ <div class="card" style="margin-top:14px"><h2>Comptes rendus partagés</h2>${se.map(s=>`<div style="margin:8px 0"><b>Séance du ${fmt(s.date)}</b><br>${esc(s.resume)}</div>`).join('')||'<p class="mut">Rien de partagé pour l’instant.</p>'}${docs.map(d=>`<div style="margin:8px 0"><b>${esc(d.titre)}</b> <span class="tag">Lecture seule</span></div>`).join('')}</div>
+ <div class="card" style="margin-top:14px"><h2>Messages</h2><p class="flag">Messagerie non urgente : pas de réponse immédiate garantie. En cas d’urgence, appelez le 15.</p>${thread(p.id,'famille')}<textarea id="fm" style="min-height:70px;margin-top:8px" placeholder="Une question, une observation…"></textarea><button class="p" id="fs" style="margin-top:8px">Envoyer</button></div>`);
+ document.querySelectorAll('[data-fx]').forEach(b=>b.onclick=()=>modal(`<h2>Exercice réalisé</h2><label>Petite note (facultatif)</label><textarea id="n" style="min-height:70px"></textarea><div class="row" style="margin-top:12px"><button class="p" id="ok">Enregistrer</button><button data-close>Annuler</button></div>`,m=>m.querySelector('#ok').onclick=()=>{S.exos.find(e=>e.id===b.dataset.fx).faits.push({d:iso(TODAY),note:m.querySelector('#n').value});closeM();save();vFamille();toast('Merci ! Léa le verra dans le dossier')}));
+ document.getElementById('fs').onclick=()=>{const t=document.getElementById('fm').value.trim();if(!t)return;S.msgs.push({id:uid(),pid:p.id,de:'famille',auteur:p.refs.split('—')[0].trim(),d:new Date().toLocaleString('fr-FR').slice(0,16),t,lu:false});save();vFamille();toast('Message envoyé (fictif)')}}
+
+go();
+}
+</script>
+</body>
+</html>
