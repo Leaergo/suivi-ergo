@@ -9,33 +9,34 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Suivi ergo">
-<meta name="theme-color" content="#134e4a">
+<meta name="theme-color" content="#f7f2ec">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: calme, clinique, bienveillant ; outil de travail quotidien
+/* VOICE: calme, doux — identité de Léa : ivoire, cuivre des lettres LM, rose poudré
    IDEA: le classeur de suivi du cabinet, onglets intercalaires par patient
    PICTURE: l'outil lui-même ; barres de progression pondérées des objectifs
    COLOUR and TYPE: sarcelle profond #134e4a, fond blanc cassé froid, corail #e0674a pour ce qui demande action ; Figtree
    LAYOUT: menu latéral + zone de travail ; sur mobile, menu en barre défilante */
-:root{color-scheme:light dark;--bg:light-dark(#fbf7f2,#141716);--card:light-dark(#fff,#1d2120);--ink:light-dark(#2c2a33,#ecebe8);--mut:light-dark(#8a8690,#9c9aa3);--line:light-dark(#efe9e2,#2a2f2d);--teal:light-dark(#3f8f86,#7cc8bd);--tealbg:light-dark(#e6f3f0,#1c302c);--cor:light-dark(#e07a55,#f2a07b);--corbg:light-dark(#fdeee6,#3a2820);--ok:light-dark(#4f9a6a,#7fd09c);--okbg:light-dark(#e8f5ec,#1b2f22);--side:light-dark(#fff,#1d2120);--sh:0 6px 24px light-dark(#3a2a1a12,#0006)}
+:root{color-scheme:light dark;--bg:light-dark(#f7f2ec,#1d1916);--card:light-dark(#fffdfa,#27221e);--ink:light-dark(#3b2c24,#efe6dd);--mut:light-dark(#957f71,#ab9a8d);--line:light-dark(#ece1d6,#3a322c);--teal:light-dark(#8e5d3f,#d9a985);--tealbg:light-dark(#f3e8de,#3a2c22);--cor:light-dark(#b4665e,#e49a90);--corbg:light-dark(#f8e6e2,#3d2826);--ok:light-dark(#7b8a6a,#b5c29f);--okbg:light-dark(#eef0e6,#2b2f24);--side:light-dark(#8e5d3f,#3a2c22);--sand:light-dark(#d9c6b3,#4d4136);--rose:light-dark(#f1dcd6,#4a3330);--sh:0 4px 20px light-dark(#6b4a3014,#0008)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
-h1{font-size:28px;line-height:1.15;margin:0 0 4px;text-wrap:balance;font-weight:800}h2{font-size:20px;margin:0 0 10px}h3{font-size:16px;margin:0 0 6px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Jost,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.serif{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;letter-spacing:.01em}
+h1{font-size:34px;line-height:1.08;margin:0 0 4px;text-wrap:balance}h2{font-size:24px;margin:0 0 10px;line-height:1.15}h3{font-size:16px;margin:0 0 6px}
 button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
-button{min-height:42px;padding:8px 16px;border-radius:99px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600}
-button.p{background:var(--teal);color:light-dark(#fff,#0e1716);border-color:var(--teal);font-weight:700}
+button{min-height:44px;padding:8px 18px;border-radius:14px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:500}
+button.p{background:var(--teal);color:light-dark(#fbf8f3,#14160f);border-color:var(--teal);font-weight:500}
 button.w{background:var(--corbg);color:var(--cor);border-color:transparent;font-weight:600}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--cor);outline-offset:2px}
 input,select,textarea{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
 textarea{min-height:110px;resize:vertical}
 label{display:block;font-size:14px;color:var(--mut);margin:10px 0 4px}
-.card{background:var(--card);border:0;border-radius:22px;padding:20px;box-shadow:var(--sh)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:var(--sh)}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
 .mut{color:var(--mut);font-size:14px}
-.tag{display:inline-block;font-size:13px;padding:2px 9px;border-radius:99px;background:var(--tealbg);color:var(--teal);font-weight:600;white-space:nowrap}
+.tag{display:inline-block;font-size:12px;padding:3px 10px;border-radius:99px;background:var(--tealbg);color:var(--teal);font-weight:500;letter-spacing:.02em;white-space:nowrap}
 .tag.w{background:var(--corbg);color:var(--cor)}.tag.ok{background:var(--okbg);color:var(--ok)}.tag.g{background:var(--bg);color:var(--mut)}
 .sim{font-size:13px;color:var(--cor);font-weight:600}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -44,64 +45,69 @@ label{display:block;font-size:14px;color:var(--mut);margin:10px 0 4px}
 <body>
 <style>
 .app{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:100vh}
-nav{background:var(--side);padding:22px 12px;position:sticky;top:0;height:100vh;overflow:auto;box-shadow:var(--sh)}
-nav .brand{font-weight:800;font-size:19px;padding:0 12px 18px;color:var(--teal)}
-nav a{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:14px;font-weight:600}
-nav a .ic{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav{background:var(--card);padding:22px 12px;position:sticky;top:0;height:100vh;overflow:auto;border-right:1px solid var(--line)}
+nav .brand{display:flex;flex-direction:column;align-items:center;gap:8px;padding:0 12px 20px;text-align:center}nav .brand img{width:84px;height:84px}nav .brand b{font:600 20px/1 'Cormorant Garamond',serif;letter-spacing:.18em;text-transform:uppercase}nav .brand small{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--mut)}
+nav a{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:14px;font-weight:500}
+nav a .ic{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 nav a span.l{display:flex;gap:10px;align-items:center}
-nav a:hover{background:var(--bg)}nav a.on{background:var(--tealbg);color:var(--teal)}
-nav .n{background:var(--cor);color:#fff;border-radius:99px;font-size:12px;padding:1px 8px;font-weight:800}
+nav a:hover{background:var(--bg)}nav a.on{background:var(--tealbg);color:var(--teal)}nav a .n{background:var(--cor)}
+nav .n{background:var(--cor);color:#fff;border-radius:99px;font-size:11px;padding:1px 7px;font-weight:600}
 nav .sep{border-top:1px solid var(--line);margin:12px 6px}
 nav .more{display:none}
 main{padding:clamp(18px,3vw,36px);max-width:1080px;width:100%}
-.demo{display:inline-block;font-size:12px;font-weight:700;color:var(--cor);background:var(--corbg);padding:3px 10px;border-radius:99px;margin-bottom:12px}
+.demo{display:inline-block;font-size:11px;letter-spacing:.06em;color:var(--cor);background:var(--corbg);padding:3px 10px;border-radius:99px}
+.topbar{display:none}
+@media(max-width:800px){.topbar{display:flex;align-items:center;justify-content:space-between;margin:-4px 0 14px}.topbar .lg{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}.topbar img{width:44px;height:44px}.topbar b{font:600 17px/1 'Cormorant Garamond',serif;letter-spacing:.16em;text-transform:uppercase}.topbar small{display:block;font-size:9px;letter-spacing:.28em;text-transform:uppercase;color:var(--mut);margin-top:3px}}
 @media(max-width:800px){.app{grid-template-columns:1fr}main{padding:18px 16px 96px}
- nav{position:fixed;bottom:0;left:0;right:0;top:auto;height:auto;z-index:5;display:flex;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom));border-radius:22px 22px 0 0}
+ nav{position:fixed;bottom:0;left:0;right:0;top:auto;height:auto;z-index:5;display:flex;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));border-radius:24px 24px 0 0;background:var(--side);border:0}
+ nav{background:var(--card);border-top:1px solid var(--line);box-shadow:0 -4px 20px light-dark(#6b4a3012,#0006)}nav a,nav a:hover{color:var(--mut);background:none}nav a.on{background:none;color:var(--teal)}
  nav .brand,nav .sep,nav .desk{display:none}nav .more{display:flex}
- nav a{flex-direction:column;gap:2px;padding:6px 8px;font-size:11px;position:relative;flex:1;justify-content:center}nav a span.l{flex-direction:column;gap:2px}
+ nav a{flex-direction:column;gap:2px;padding:6px 8px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;position:relative;flex:1;justify-content:center}nav a span.l{flex-direction:column;gap:2px}
  nav .n{position:absolute;top:0;right:18%;font-size:10px;padding:0 6px}}
 </style>
 <div class="app">
 <nav id="nav" aria-label="Navigation principale"></nav>
 <main>
-<span class="demo">Démo · patients fictifs</span>
+<div class="topbar"><a class="lg" href="#accueil"><img src="logo.png" alt=""><span><b>Léa</b><small>Ergothérapie</small></span></a><span class="demo">Démo</span></div>
 <div id="view"><h1>Chargement…</h1></div>
 </main>
 </div>
 <style>
 .tabs{display:flex;gap:8px;overflow-x:auto;margin:18px 0;padding-bottom:4px;scrollbar-width:none}
-.tabs button{flex:none;border:0;background:var(--card);white-space:nowrap;color:var(--mut);box-shadow:var(--sh)}
-.tabs button.on{background:var(--teal);color:light-dark(#fff,#0e1716)}
+.tabs button{flex:none;border:1px solid var(--line);border-radius:99px;background:var(--card);white-space:nowrap;color:var(--mut);box-shadow:var(--sh)}
+.tabs button.on{background:var(--teal);color:light-dark(#fbf8f3,#14160f)}
 .list>div{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
 .list>div:last-child{border-bottom:0}
 .bar{height:12px;background:var(--bg);border-radius:99px;overflow:hidden;border:1px solid var(--line)}
 .bar i{display:block;height:100%;background:var(--teal);border-radius:99px;transition:width .4s}
 .obj{border-left:5px solid var(--teal);padding:14px 16px;margin:10px 0;background:var(--bg);border-radius:16px}
-.obj.m{border-left-color:#7aa6a0}.obj.l{border-left-color:var(--cor)}
+.obj.m{border-left-color:var(--sand)}.obj.l{border-left-color:var(--cor)}
+.obj{border-left-color:var(--teal)}
 .comp{display:grid;grid-template-columns:minmax(0,1fr) 190px 90px;gap:8px;align-items:center;padding:6px 0;border-top:1px dashed var(--line)}
 @media(max-width:600px){.comp{grid-template-columns:1fr 1fr}.comp>span:first-child{grid-column:1/-1}}
 .big{font-size:30px;font-weight:800;color:var(--teal);line-height:1;margin-bottom:4px}
-.av{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:800;flex:none;font-size:16px}
+.av{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--card);color:var(--teal);border:1px solid var(--sand);font:600 18px/1 'Cormorant Garamond',serif;letter-spacing:.04em;flex:none}
 .who-row{display:flex;gap:12px;align-items:center}
-.hero{background:linear-gradient(135deg,var(--tealbg),var(--corbg));border-radius:26px;padding:24px;margin-bottom:18px}
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--rose),var(--tealbg) 70%);color:var(--ink);border-radius:28px;padding:26px 24px;margin-bottom:20px;border:1px solid var(--line)}.hero h1{color:var(--teal)}.hero button:not(.p){background:var(--card)}.hero .leaf{position:absolute;right:-18px;bottom:-24px;width:170px;height:170px;stroke:var(--teal);opacity:.22;fill:none;stroke-width:1.2;pointer-events:none}.hero>*:not(.leaf){position:relative}
 .pills{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none}
-.pills a{text-decoration:none;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;font-weight:700;min-width:64px}
-.pills .av{width:58px;height:58px;font-size:18px}
+.pills a{text-decoration:none;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;font-weight:500;min-width:64px}
+.pills .av{width:60px;height:60px;font-size:21px}
 .todo{display:flex;align-items:center;gap:14px;padding:14px 4px;border-bottom:1px solid var(--line);cursor:pointer}.todo:last-child{border-bottom:0}
-.todo .num{width:40px;height:40px;border-radius:14px;display:grid;place-items:center;font-weight:800;background:var(--corbg);color:var(--cor);flex:none}
+.todo .num{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:600 20px/1 'Cormorant Garamond',serif;background:var(--corbg);color:var(--cor);flex:none}
 .todo .go{margin-left:auto;color:var(--mut)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{min-height:40px;padding:8px 14px;border-radius:99px;background:var(--bg);border:1px solid var(--line);font-weight:600;color:var(--ink)}
+.chip{min-height:40px;padding:8px 14px;border-radius:99px;background:var(--bg);border:1px solid var(--line);font-weight:500;color:var(--ink)}
 .chip.on{background:var(--teal);border-color:var(--teal);color:light-dark(#fff,#0e1716)}.chip.add{border-style:dashed;color:var(--teal);background:none}
 .sobj{padding:6px 0}.sobj.on{background:var(--bg);border-radius:18px;padding:10px;margin:6px 0}
 .lvl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px}
 .lvl button{min-height:38px;padding:6px 4px;font-size:13px;border-radius:12px;background:var(--card)}
 .lvl button.on{background:var(--cor);border-color:var(--cor);color:#fff}
+.bar i{background:linear-gradient(90deg,var(--sand),var(--teal))}
 details.card>summary{cursor:pointer;list-style:none;min-height:28px}details.card>summary::-webkit-details-marker{display:none}
 .savebar{position:sticky;bottom:0;display:flex;gap:10px;align-items:center;justify-content:flex-end;background:var(--bg);padding:12px 0;margin-top:14px}.savebar .mut{margin-right:auto}
 @media(max-width:800px){.toast{bottom:96px}}
 .resp{background:var(--bg);border-radius:18px;padding:12px 14px;margin-top:10px}
-.btnp{display:inline-flex;align-items:center;min-height:42px;padding:8px 16px;border-radius:99px;background:var(--teal);color:light-dark(#fff,#0e1716);font-weight:700;text-decoration:none}
+.btnp{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:14px;background:var(--teal);color:light-dark(#fbf8f3,#14160f);font-weight:500;text-decoration:none}
 @media(max-width:800px){.savebar{bottom:72px}}
 .dash{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}
 .dash .card{cursor:pointer;transition:transform .15s}.dash .card:hover{transform:translateY(-2px)}.dash .card:hover{border-color:var(--teal)}
@@ -127,7 +133,7 @@ const LV=[{k:'ne',t:'Non évalué',v:null},{k:'na',t:'Non acquis',v:0},{k:'ec',t
 
 function seed(){return{
 patients:[
-{id:'p1',nom:'Martin',prenom:'Tom',naiss:'2017-03-14',classe:'CM1',ecole:'École des Tilleuls',statut:'suivi',debut:'2026-09-15',adresse:'12 rue des Lilas, Rennes',refs:'Claire Martin (mère) — 06 00 00 00 01',diag:'Trouble de la coordination (renseigné par Léa)',diff:'Écriture lente et fatigante',obs:'Très motivé'},
+{id:'p1',nom:'Martin',prenom:'Tom',naiss:'2017-03-14',classe:'CM1',ecole:'École des Tilleuls',statut:'suivi',debut:'2026-09-15',adresse:'12 rue des Lilas, Rennes',refs:'Claire Martin (mère) — 06 00 00 00 01',diag:'Trouble de la coordination (renseigné par Léa)',sexe:'Masculin',payeur:'PCO (forfait précoce)',payeurNom:'PCO 35 (fictif)',payeurRef:'PCO-2026-0142',seancesAccord:'35',accordDebut:'2026-09-01',accordFin:'2027-08-31',assure:'Claire Martin (mère)',regime:'Régime général',caisse:'CPAM d’Ille-et-Vilaine',diff:'Écriture lente et fatigante',obs:'Très motivé'},
 {id:'p2',nom:'Leroy',prenom:'Inès',naiss:'2019-07-02',classe:'CP',ecole:'École Jean-Macé',statut:'suivi',debut:'2026-10-01',adresse:'3 place du Marché, Vannes',refs:'Paul Leroy (père) — 06 00 00 00 02',diag:'',diff:'Motricité fine, habillage',obs:''},
 {id:'p3',nom:'Garnier',prenom:'Michel',naiss:'1958-11-20',classe:'',ecole:'',statut:'suivi',debut:'2026-06-10',adresse:'8 allée des Pins, Lorient',refs:'Lui-même',diag:'Suite AVC (renseigné par Léa)',diff:'Autonomie au quotidien',obs:''},
 {id:'p4',nom:'Bernard',prenom:'Lou',naiss:'2016-01-09',classe:'CM2',ecole:'École du Port',statut:'attente',debut:'',adresse:'',refs:'Sophie Bernard (mère)',diag:'',diff:'',obs:''},
@@ -223,8 +229,8 @@ const RUBRIQUES=[{t:'Anamnèse et contexte',re:/classe|école|CP|CE|CM|6e|plaint
 let mode='lea',famille='p1',tab='infos';
 const ICO={accueil:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',patients:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14.5c2.3.2 4 1.8 4.5 4.5"/>',seances:'<rect x="4" y="4" width="16" height="17" rx="3"/><path d="M8 2.5v3M16 2.5v3M4 10h16"/>',bilans:'<path d="M7 3h7l5 5v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>',biblio:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/>',courriers:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/>',messages:'<path d="M4 5h16v11H9l-5 4z"/>',dispo:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',alertes:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/>',reglages:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>',plus:'<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>',famille:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>'};
 const ic=k=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICO[k]}</svg>`;
-const AVC=[['#e6f3f0','#3f8f86'],['#fdeee6','#d0683f'],['#efeafb','#7a62c4'],['#fff4d9','#b5861c'],['#e8f0fb','#4a74b8']];
-const av=p=>{const i=[...p.id].reduce((a,c)=>a+c.charCodeAt(0),0)%AVC.length;return`<span class="av" style="background:${AVC[i][0]};color:${AVC[i][1]}">${esc(p.prenom[0]+p.nom[0])}</span>`};
+const AVC=[['#e9e8da','#4d5638'],['#f4e4d9','#a65a39'],['#efd9d2','#9a5a55'],['#ece3d4','#7a5c3e'],['#dfe6e4','#2f5a5d']];
+const av=p=>`<span class="av" style="">${esc(p.prenom[0]+p.nom[0])}</span>`;
 const MAIN=['accueil','patients','seances','messages'];
 const NAV=[['accueil','Accueil'],['patients','Patients'],['seances','Séances'],['bilans','Bilans'],['biblio','Bibliothèque'],['courriers','Courriers'],['messages','Messages'],['dispo','Disponibilités'],['alertes','Alertes'],['reglages','Paramètres']];
 function presAlert(){const out=[];const byP={};
@@ -238,7 +244,7 @@ function counts(){return{messages:unread(),alertes:presAlert().length,dispo:S.sl
 function renderNav(){
   const c=counts();let r=(location.hash.slice(1)||'accueil').split('-')[0];if(r==='note')r='seances';if(r==='nouveau')r='patients';
   if(mode==='famille'){const p=P(famille);document.getElementById('nav').innerHTML=`<div class="brand">Espace famille</div><a href="#accueil" class="on"><span class="l">${ic('famille')}${esc(p.prenom)}</span></a><a href="#" id="toLea"><span class="l">${ic('accueil')}Vue de Léa</span></a>`;document.getElementById('toLea').onclick=e=>{e.preventDefault();mode='lea';go()};return}
-  document.getElementById('nav').innerHTML=`<div class="brand">Cabinet de Léa</div>`+NAV.map(([k,t])=>`<a href="#${k}" class="${r===k?'on':''} ${MAIN.includes(k)?'':'desk'}"><span class="l">${ic(k)}${t}</span>${c[k]?`<span class="n">${c[k]}</span>`:''}</a>`).join('')+`<a href="#" class="more" id="more"><span class="l">${ic('plus')}Plus</span>${(c.alertes+c.dispo)?`<span class="n">${c.alertes+c.dispo}</span>`:''}</a><div class="sep"></div><a href="#" id="toFam" class="desk"><span class="l">${ic('famille')}Vue famille</span></a>`;
+  document.getElementById('nav').innerHTML=`<div class="brand"><img src="logo.png" alt="Logo"><b>Léa</b><small>Ergothérapie</small></div>`+NAV.map(([k,t])=>`<a href="#${k}" class="${r===k?'on':''} ${MAIN.includes(k)?'':'desk'}"><span class="l">${ic(k)}${t}</span>${c[k]?`<span class="n">${c[k]}</span>`:''}</a>`).join('')+`<a href="#" class="more" id="more"><span class="l">${ic('plus')}Plus</span>${(c.alertes+c.dispo)?`<span class="n">${c.alertes+c.dispo}</span>`:''}</a><div class="sep"></div><a href="#" id="toFam" class="desk"><span class="l">${ic('famille')}Vue famille</span></a>`;
   document.getElementById('more').onclick=e=>{e.preventDefault();modal(`<h2>Plus</h2><div class="list">${NAV.filter(([k])=>!MAIN.includes(k)).map(([k,t])=>`<div style="cursor:pointer" data-go="${k}" data-close><span class="who-row">${ic(k).replace('class="ic"','class="ic" style="width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8"')}<b>${t}</b></span>${c[k]?`<span class="tag w">${c[k]}</span>`:''}</div>`).join('')}<div style="cursor:pointer" id="fam2"><span class="who-row"><b>Aperçu côté famille</b></span></div></div>`,m=>{m.querySelector('#fam2').onclick=()=>famillePick()})};
   document.getElementById('toFam').onclick=e=>{e.preventDefault();famillePick()};
 }
@@ -258,9 +264,9 @@ function vAccueil(){
   const al=presAlert(),c=counts();const br=S.docs.filter(d=>d.statut==='brouillon');const h=new Date().getHours();
   const todo=[[c.seances,'note de séance à terminer','notes de séance à terminer','seances'],[c.messages,'message non lu','messages non lus','messages'],[al.length,'ordonnance à vérifier','ordonnances à vérifier','alertes'],[br.length,'brouillon en cours','brouillons en cours','bilans'],[c.dispo,'demande de rendez-vous','demandes de rendez-vous','dispo']].filter(t=>t[0]);
   const suivis=S.patients.filter(p=>p.statut==='suivi');
-  V(`<div class="hero"><h1>${h<18?'Bonjour':'Bonsoir'} Léa</h1><p class="mut" style="margin:0">${TODAY.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}</p>
+  V(`<div class="hero"><svg class="leaf" viewBox="0 0 100 100" aria-hidden="true"><path d="M20 95C40 70 55 45 85 10"/><path d="M38 72c-12-2-20-10-22-22 12 2 20 10 22 22z"/><path d="M50 56c-2-13 3-24 14-30 2 13-3 24-14 30z"/><path d="M58 46c-12-1-21-8-24-19 12 1 21 8 24 19z"/><path d="M70 30c0-11 6-20 16-24 0 11-6 20-16 24z"/></svg><p class="mut" style="margin:0 0 4px;font-size:12px;letter-spacing:.2em;text-transform:uppercase">${h<18?'Bonjour':'Bonsoir'}</p><h1>Léa</h1><p class="mut" style="margin:0">${TODAY.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})} · prenez soin de vous aussi.</p>
   <div class="row" style="margin-top:16px"><button class="p" data-go="note">+ Séance</button><button data-go="bilans">+ Bilan</button><button data-go="courriers">+ Courrier</button></div></div>
-  <h2>Mes patients</h2><div class="pills">${suivis.map(p=>`<a href="#patients-${p.id}">${av(p)}${esc(p.prenom)}</a>`).join('')}<a href="#patients"><span class="av" style="background:var(--card);color:var(--mut);box-shadow:var(--sh)">+${S.patients.length-suivis.length}</span>Tous</a></div>
+  <h2>Mes patients</h2><div class="pills">${suivis.map(p=>`<a href="#patients-${p.id}">${av(p)}${esc(p.prenom)}</a>`).join('')}<a href="#patients"><span class="av" style="color:var(--mut);border-style:dashed">+${S.patients.length-suivis.length}</span>Tous</a></div>
   <div class="card" style="margin-top:10px"><h2>À faire</h2>${todo.length?todo.map(t=>`<div class="todo" data-go="${t[3]}"><span class="num">${t[0]}</span><span>${t[0]>1?t[2]:t[1]}</span><span class="go">›</span></div>`).join(''):'<p class="mut">Tout est à jour.</p>'}</div>
   <div class="card" style="margin-top:14px"><h2>Rappels</h2><div class="list">${S.rappels.map(r=>`<div><label class="chk" style="margin:0;color:var(--ink)"><input type="checkbox" data-rp="${r.id}" ${r.fait?'checked':''}> <span style="${r.fait?'text-decoration:line-through;opacity:.5':''}">${esc(r.t)}</span></label></div>`).join('')}</div>
   <div class="row" style="margin-top:10px;flex-wrap:nowrap"><input id="nr" placeholder="Nouveau rappel…"><button id="addr">+</button></div></div>`);
@@ -279,6 +285,9 @@ function vPatients(){
   document.getElementById('np').onclick=()=>newPatient();
 }
 let prefill={};
+function nirCheck(v){const n=String(v||'').replace(/\s/g,'').toUpperCase();if(!n)return'';if(!/^[12]\d{2}(0[1-9]|1[0-2]|[2-9]\d)(\d{2}|2A|2B)\d{6}\d{2}$/.test(n))return'Format attendu : 15 caractères (13 + clé)';const b=n.slice(0,13).replace('2A','19').replace('2B','18');const k=97-Number(BigInt(b)%97n);return k===Number(n.slice(13))?'ok':'Clé incorrecte, à vérifier'}
+const nirFmt=v=>{const n=String(v||'').replace(/\s/g,'');return n?[n[0],n.slice(1,3),n.slice(3,5),n.slice(5,7),n.slice(7,10),n.slice(10,13),n.slice(13)].filter(Boolean).join(' '):''};
+const PAYEURS=['Assurance maladie','PCO (forfait précoce)','MDPH / PCH','Famille (paiement direct)','Mutuelle','Établissement (IME, SESSAD…)','Autre'];
 function newPatient(pre={}){prefill=pre;closeM();location.hash='nouveau'}
 const respHtml=(r,i)=>`<div class="resp" data-ri="${i}"><div class="row" style="justify-content:space-between"><b>${i===0?'Parent / représentant légal':'Second parent / représentant'}</b>${i>0?`<button class="chip" data-rmr="${i}" type="button">Retirer</button>`:''}</div>
  <div class="grid"><div><label>Nom et prénom</label><input data-r="nom" value="${esc(r.nom)}"></div><div><label>Lien</label><select data-r="lien">${['Mère','Père','Tuteur·rice','Autre'].map(x=>`<option ${r.lien===x?'selected':''}>${x}</option>`).join('')}</select></div>
@@ -290,28 +299,34 @@ function vNouveau(){const pre=prefill;prefill={};
   const resp=pre.resp||[{nom:pre.demandeur||'',lien:'Mère',tel:pre.tel||'',email:'',adresse:''}];
   V(`<a href="#patients" class="mut" style="text-decoration:none">‹ Patients</a><h1 style="margin:8px 0 14px">Nouveau patient</h1>
   <form id="np" novalidate>
-  <div class="card"><h2>Patient</h2><div class="grid"><div><label>Prénom *</label><input id="pr" value="${esc(pre.prenom)}" autocomplete="off"></div><div><label>Nom *</label><input id="no" value="${esc(pre.nom)}" autocomplete="off"></div><div><label>Date de naissance *</label><input id="na" type="date"></div><div><label>Statut</label><select id="st"><option value="attente">En attente</option><option value="suivi" selected>Suivi en cours</option></select></div></div></div>
+  <div class="card"><h2>Patient</h2><div class="grid"><div><label>Sexe</label><select id="sx"><option value="">—</option><option>Féminin</option><option>Masculin</option></select></div><div><label>Prénom *</label><input id="pr" value="${esc(pre.prenom)}" autocomplete="off"></div><div><label>Nom d’usage *</label><input id="no" value="${esc(pre.nom)}" autocomplete="off"></div><div><label>Nom de naissance</label><input id="nn" autocomplete="off"></div><div><label>Date de naissance *</label><input id="na" type="date"></div><div><label>Lieu de naissance</label><input id="ln"></div><div><label>Statut</label><select id="st"><option value="attente">En attente</option><option value="suivi" selected>Suivi en cours</option></select></div></div></div>
+  <div class="card" style="margin-top:14px"><h2>Sécurité sociale</h2><div class="grid"><div><label>N° de sécurité sociale du patient</label><input id="ns" inputmode="numeric" placeholder="1 23 45 67 890 123 45" autocomplete="off"><div class="mut" id="nsm"></div></div><div><label>Assuré</label><select id="as"><option value="patient">Le patient lui-même</option><option value="parent">Un parent</option></select></div></div>
+   <div class="grid" id="asb" style="display:none"><div><label>Nom de l’assuré</label><input id="asn"></div><div><label>N° de sécurité sociale de l’assuré</label><input id="asnir" inputmode="numeric" autocomplete="off"><div class="mut" id="asm"></div></div></div>
+   <div class="grid"><div><label>Régime</label><select id="rg"><option>Régime général</option><option>MSA (agricole)</option><option>Autre régime</option></select></div><div><label>Caisse (ex. CPAM du Morbihan)</label><input id="cs"></div><div><label>ALD / prise en charge 100 %</label><select id="ald"><option>Non</option><option>Oui</option></select></div></div></div>
   <div class="card" style="margin-top:14px"><h2>Coordonnées</h2><div class="grid"><div style="grid-column:1/-1"><label>Adresse postale</label><input id="ad" autocomplete="off"></div><div><label>Téléphone du patient</label><input id="tp" type="tel" inputmode="tel"></div><div><label>E-mail du patient</label><input id="em" type="email" inputmode="email"></div></div></div>
   <div class="card" style="margin-top:14px"><h2>Parents / représentants</h2><div id="rl">${resp.map(respHtml).join('')}</div><button type="button" class="chip add" id="ar" style="margin-top:10px">+ Ajouter un second parent</button></div>
   <div class="card" style="margin-top:14px" id="scol"><h2>Scolarité</h2><div class="grid"><div><label>Classe</label><input id="cl" placeholder="ex. CM1"></div><div><label>Établissement</label><input id="ec"></div></div></div>
-  <div class="card" style="margin-top:14px"><h2>Prise en charge</h2><div class="grid"><div><label>Début</label><input id="de" type="date" value="${iso(TODAY)}"></div><div><label>Médecin traitant</label><input id="mt"></div><div style="grid-column:1/-1"><label>Pathologies / diagnostics</label><input id="dg"></div><div style="grid-column:1/-1"><label>Motif / difficultés</label><textarea id="di" style="min-height:70px">${esc(pre.motif)}</textarea></div></div></div>
+  <div class="card" style="margin-top:14px"><h2>Prise en charge</h2><div class="grid"><div><label>Début</label><input id="de" type="date" value="${iso(TODAY)}"></div><div><label>Médecin traitant</label><input id="mt"></div><div><label>Médecin adresseur</label><input id="ma"></div><div style="grid-column:1/-1"><label>Pathologies / diagnostics</label><input id="dg"></div><div style="grid-column:1/-1"><label>Motif / difficultés</label><textarea id="di" style="min-height:70px">${esc(pre.motif)}</textarea></div></div></div>
+  <div class="card" style="margin-top:14px"><h2>Établissement payeur</h2><div class="grid"><div><label>Qui finance les séances ?</label><select id="py">${PAYEURS.map(x=>`<option>${x}</option>`).join('')}</select></div><div><label>Nom de l’organisme</label><input id="pyn" placeholder="ex. PCO 56"></div><div><label>N° de dossier / référence</label><input id="pyr"></div><div><label>Séances accordées</label><input id="pys" type="number" min="0" inputmode="numeric"></div><div><label>Accord du</label><input id="pyd" type="date"></div><div><label>au</label><input id="pyf" type="date"></div></div></div>
   <div class="card" style="margin-top:14px"><h2>Ordonnance</h2><div class="grid"><div><label>Médecin prescripteur</label><input id="om"></div><div><label>Date de prescription</label><input id="od" type="date"></div><div><label>Échéance</label><input id="oe" type="date"></div><div><label>Document (photo, scan, PDF)</label><input id="of" type="file" accept="image/*,application/pdf"></div></div><p class="mut">Facultatif. Sans échéance, l’ordonnance sera marquée « à vérifier ».</p></div>
   <div class="savebar"><span class="mut" id="er"></span><a class="chip" href="#patients" style="text-decoration:none;display:inline-flex;align-items:center">Annuler</a><button class="p" type="submit">Créer la fiche</button></div></form>`);
   const g=id=>document.getElementById(id);
   const bindR=()=>document.querySelectorAll('[data-rmr]').forEach(b=>b.onclick=()=>{b.closest('.resp').remove();g('ar').style.display=''});
   g('ar').onclick=()=>{g('rl').insertAdjacentHTML('beforeend',respHtml({lien:'Père'},1));g('ar').style.display='none';bindR()};if(resp.length>1)g('ar').style.display='none';bindR();
+  const nv=(i,o)=>{g(i).oninput=()=>{const r=nirCheck(g(i).value);g(o).textContent=r==='ok'?'✓ Numéro valide':r;g(o).style.color=r==='ok'?'var(--ok)':'var(--cor)'}};nv('ns','nsm');nv('asnir','asm');
+  g('as').onchange=()=>{g('asb').style.display=g('as').value==='parent'?'':'none';if(g('as').value==='parent'&&!g('asn').value){const r=g('rl').querySelector('[data-r=nom]');if(r)g('asn').value=r.value}};
   g('na').onchange=()=>{const v=g('na').value;g('scol').style.display=v&&age(v)>=18?'none':''};
   g('np').onsubmit=e=>{e.preventDefault();const pr=g('pr').value.trim(),no=g('no').value.trim(),na=g('na').value;
     if(!pr||!no||!na){g('er').textContent='Prénom, nom et date de naissance requis.';g(!pr?'pr':!no?'no':'na').focus();return}
     const dup=S.patients.find(x=>x.nom.toLowerCase()===no.toLowerCase()&&x.prenom.toLowerCase()===pr.toLowerCase());
     if(dup&&!g('np').dataset.force){g('np').dataset.force=1;g('er').textContent=`${nomP(dup)} existe déjà. Appuyez encore pour confirmer.`;return}
-    const p={id:'p'+uid(),prenom:pr,nom:no,naiss:na,statut:g('st').value,adresse:g('ad').value,tel:g('tp').value,email:g('em').value,resp:readResp(g('rl')),classe:age(na)<18?g('cl').value:'',ecole:age(na)<18?g('ec').value:'',debut:g('de').value,medecin:g('mt').value,diag:g('dg').value,diff:g('di').value,obs:''};
+    const p={id:'p'+uid(),prenom:pr,nom:no,naiss:na,statut:g('st').value,adresse:g('ad').value,tel:g('tp').value,email:g('em').value,resp:readResp(g('rl')),classe:age(na)<18?g('cl').value:'',ecole:age(na)<18?g('ec').value:'',debut:g('de').value,medecin:g('mt').value,adresseur:g('ma').value,sexe:g('sx').value,nomNaiss:g('nn').value,lieuNaiss:g('ln').value,nir:g('ns').value.replace(/\s/g,''),assure:g('as').value==='parent'?`${g('asn').value}${g('asnir').value?' — '+nirFmt(g('asnir').value.replace(/\s/g,'')):''}`:'Le patient',regime:g('rg').value,caisse:g('cs').value,ald:g('ald').value,payeur:g('py').value,payeurNom:g('pyn').value,payeurRef:g('pyr').value,seancesAccord:g('pys').value,accordDebut:g('pyd').value,accordFin:g('pyf').value,diag:g('dg').value,diff:g('di').value,obs:''};
     p.refs=refsOf(p);S.patients.push(p);
     const om=g('om').value.trim(),od=g('od').value,f=g('of').files[0];if(om||od||f)S.presc.push({id:uid(),pid:p.id,medecin:om,date:od,ech:g('oe').value,fichier:f?f.name:'ordonnance'});
     log(`Patient créé : ${nomP(p)}`);save();toast('Fiche créée');location.hash='patients-'+p.id}}
 const TABS=[['infos','Profil'],['objs','Objectifs'],['seances','Séances'],['exos','Exercices'],['bilans','Documents'],['presc','Ordonnances'],['msgs','Messages']];
 function vFiche(id){const p=P(id);if(!p)return V('<p>Patient introuvable.</p>');
-  V(`<a href="#patients" class="mut" style="text-decoration:none">‹ Patients</a><div class="hero" style="margin-top:8px"><div class="who-row">${av(p).replace('style="','style="width:64px;height:64px;font-size:22px;')}<div><h1>${esc(nomP(p))}</h1><span class="mut">${age(p.naiss)} ans${p.classe?` · ${esc(p.classe)}`:''}</span> <span class="tag ${STAT[p.statut][1]}">${STAT[p.statut][0]}</span></div></div></div>
+  V(`<a href="#patients" class="mut" style="text-decoration:none">‹ Patients</a><div class="hero" style="margin-top:8px"><svg class="leaf" viewBox="0 0 100 100" aria-hidden="true"><path d="M20 95C40 70 55 45 85 10"/><path d="M38 72c-12-2-20-10-22-22 12 2 20 10 22 22z"/><path d="M50 56c-2-13 3-24 14-30 2 13-3 24-14 30z"/><path d="M58 46c-12-1-21-8-24-19 12 1 21 8 24 19z"/><path d="M70 30c0-11 6-20 16-24 0 11-6 20-16 24z"/></svg><div class="who-row">${av(p).replace('style="','style="width:64px;height:64px;font-size:22px;')}<div><h1>${esc(nomP(p))}</h1><span class="mut">${age(p.naiss)} ans${p.classe?` · ${esc(p.classe)}`:''}</span> <span class="tag ${STAT[p.statut][1]}">${STAT[p.statut][0]}</span></div></div></div>
   <div class="tabs" role="tablist">${TABS.map(([k,t])=>`<button data-tab="${k}" class="${tab===k?'on':''}">${t}</button>`).join('')}</div><div id="tc"></div>`);
   document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;vFiche(id)});
   ({infos:tInfos,presc:tPresc,bilans:tDocs,objs:tObjs,seances:tSeances,exos:tExos,msgs:tMsgs}[tab])(p);
@@ -319,10 +334,10 @@ function vFiche(id){const p=P(id);if(!p)return V('<p>Patient introuvable.</p>');
 const T=h=>document.getElementById('tc').innerHTML=h;
 function tInfos(p){const enfant=age(p.naiss)<18;
   if(!p.resp&&p.refs){const [n,t]=p.refs.split('—');p.resp=[{nom:n.replace(/\(.*\)/,'').trim(),lien:/père/i.test(n)?'Père':/mère/i.test(n)?'Mère':'Autre',tel:(t||'').trim(),email:'',adresse:''}]}
-  const F=[['prenom','Prénom'],['nom','Nom'],['naiss','Date de naissance','date'],['adresse','Adresse postale'],['tel','Téléphone'],['email','E-mail'],...(enfant?[['classe','Classe'],['ecole','Établissement scolaire']]:[]),['debut','Début de prise en charge','date'],['medecin','Médecin traitant'],['diag','Pathologies / diagnostics'],['diff','Difficultés'],['obs','Observations']];
-  if(!p._edit){T(`<div class="card"><div class="row" style="justify-content:space-between"><h2>Profil</h2><button id="ed">Modifier</button></div><div class="grid" style="margin-top:6px">${F.filter(([k])=>p[k]&&!['prenom','nom'].includes(k)).map(([k,t,ty])=>`<div><div class="mut">${t}</div><div style="font-weight:600">${ty==='date'?fmt(p[k]):esc(p[k])}</div></div>`).join('')}</div></div>
+  const F=[['sexe','Sexe'],['prenom','Prénom'],['nom','Nom d’usage'],['nomNaiss','Nom de naissance'],['naiss','Date de naissance','date'],['lieuNaiss','Lieu de naissance'],['nir','N° de sécurité sociale','nir'],['assure','Assuré'],['regime','Régime'],['caisse','Caisse'],['ald','ALD / 100 %'],['payeur','Établissement payeur'],['payeurNom','Organisme'],['payeurRef','N° de dossier'],['seancesAccord','Séances accordées'],['accordDebut','Accord du','date'],['accordFin','Accord jusqu’au','date'],['adresseur','Médecin adresseur'],['adresse','Adresse postale'],['tel','Téléphone'],['email','E-mail'],...(enfant?[['classe','Classe'],['ecole','Établissement scolaire']]:[]),['debut','Début de prise en charge','date'],['medecin','Médecin traitant'],['diag','Pathologies / diagnostics'],['diff','Difficultés'],['obs','Observations']];
+  if(!p._edit){T(`<div class="card"><div class="row" style="justify-content:space-between"><h2>Profil</h2><button id="ed">Modifier</button></div><div class="grid" style="margin-top:6px">${F.filter(([k])=>p[k]&&!['prenom','nom'].includes(k)).map(([k,t,ty])=>`<div><div class="mut">${t}</div><div style="font-weight:500">${ty==='date'?fmt(p[k]):ty==='nir'?esc(nirFmt(p[k])):esc(p[k])}</div></div>`).join('')}</div></div>
    ${(p.resp||[]).length?`<div class="card" style="margin-top:14px"><h2>Parents / représentants</h2>${p.resp.map(r=>`<div style="padding:8px 0;border-top:1px solid var(--line)"><b>${esc(r.nom)}</b> <span class="mut">· ${esc(r.lien)}</span><br>${r.tel?`<span>${esc(r.tel)}</span> `:''}${r.email?`<span class="mut"> · ${esc(r.email)}</span>`:''}${r.adresse?`<br><span class="mut">${esc(r.adresse)}</span>`:''}</div>`).join('')}</div>`:''}`);document.getElementById('ed').onclick=()=>{p._edit=true;tInfos(p)};return}
-  T(`<div class="card"><div class="row" style="justify-content:space-between"><h2>Modifier le profil</h2><button class="p" id="done">Terminé</button></div><div class="grid">${F.map(([k,t,ty])=>`<div><label>${t}</label><input data-f="${k}" type="${ty||'text'}" value="${esc(p[k])}"></div>`).join('')}<div><label>Statut</label><select data-f="statut">${Object.entries(STAT).map(([k,v])=>`<option value="${k}" ${p.statut===k?'selected':''}>${v[0]}</option>`).join('')}</select></div></div></div>
+  T(`<div class="card"><div class="row" style="justify-content:space-between"><h2>Modifier le profil</h2><button class="p" id="done">Terminé</button></div><div class="grid">${F.map(([k,t,ty])=>k==='payeur'?`<div><label>${t}</label><select data-f="payeur">${PAYEURS.map(x=>`<option ${p.payeur===x?'selected':''}>${x}</option>`).join('')}</select></div>`:`<div><label>${t}</label><input data-f="${k}" type="${ty==='date'?'date':'text'}" value="${esc(ty==='nir'?nirFmt(p[k]):p[k])}"></div>`).join('')}<div><label>Statut</label><select data-f="statut">${Object.entries(STAT).map(([k,v])=>`<option value="${k}" ${p.statut===k?'selected':''}>${v[0]}</option>`).join('')}</select></div></div></div>
   <div class="card" style="margin-top:14px"><h2>Parents / représentants</h2><div id="rl">${(p.resp?.length?p.resp:[{lien:'Mère'}]).map(respHtml).join('')}</div>${(p.resp||[]).length<2?'<button type="button" class="chip add" id="ar" style="margin-top:10px">+ Ajouter un second parent</button>':''}</div>`);
   const g=id=>document.getElementById(id);
   const saveR=()=>{p.resp=readResp(g('rl'));p.refs=refsOf(p);save()};
@@ -330,7 +345,7 @@ function tInfos(p){const enfant=age(p.naiss)<18;
   const bindR=()=>document.querySelectorAll('[data-rmr]').forEach(b=>b.onclick=()=>{b.closest('.resp').remove();saveR();tInfos(p)});bindR();
   if(g('ar'))g('ar').onclick=()=>{g('rl').insertAdjacentHTML('beforeend',respHtml({lien:'Père'},1));g('ar').remove();bindR()};
   g('done').onclick=()=>{saveR();delete p._edit;save();vFiche(p.id)};
-  document.querySelectorAll('[data-f]').forEach(i=>i.onchange=()=>{p[i.dataset.f]=i.value;log(`Fiche modifiée : ${nomP(p)} (${i.dataset.f})`);save();toast('Enregistré');if(i.dataset.f==='naiss'||i.dataset.f==='statut')vFiche(p.id)})}
+  document.querySelectorAll('[data-f]').forEach(i=>i.onchange=()=>{p[i.dataset.f]=i.dataset.f==='nir'?i.value.replace(/\s/g,''):i.value;if(i.dataset.f==='nir'){const r=nirCheck(p.nir);if(r&&r!=='ok')toast(r)}log(`Fiche modifiée : ${nomP(p)} (${i.dataset.f})`);save();toast('Enregistré');if(i.dataset.f==='naiss'||i.dataset.f==='statut')vFiche(p.id)})}
 function tPresc(p){const L=S.presc.filter(r=>r.pid===p.id);const al=presAlert();
   T(`<div class="card"><div class="row" style="justify-content:space-between"><h2>Prescriptions</h2><button class="p" id="ap">+ Ordonnance</button></div><div class="list">${L.map(r=>{const a=al.find(x=>x.r===r);return`<div><div><b>${esc(r.medecin)}</b> · prescrite le ${fmt(r.date)}<br><span class="mut">${esc(r.fichier)} · échéance ${r.ech?fmt(r.ech):'non renseignée'}</span></div><span>${r.remplacee?'<span class="tag g">Renouvelée</span>':a?`<span class="tag w">${a.etat==='verifier'?'À vérifier':a.etat==='expiree'?'Expirée':'À renouveler'}</span>`:'<span class="tag ok">Valide</span>'} ${r.remplacee?'':`<button data-ren="${r.id}">Renouveler</button>`}</span></div>`}).join('')||'<p class="mut">Aucune ordonnance.</p>'}</div><p class="mut">Rappel automatique un mois avant l’échéance saisie par Léa. Sans date, la prescription est signalée « à vérifier ».</p></div>`);
   const form=(old)=>modal(`<h2>${old?'Renouvellement':'Nouvelle ordonnance'}</h2><label>Médecin prescripteur</label><input id="m1" value="${esc(old?.medecin||'')}"><label>Date de prescription</label><input id="m2" type="date"><label>Date d’échéance (confirmée par Léa, si applicable)</label><input id="m3" type="date"><label>Document (PDF, scan, photo)</label><input id="m4" type="file"><div class="row" style="margin-top:14px"><button class="p" id="ok">Enregistrer</button><button data-close>Annuler</button></div>`,m=>m.querySelector('#ok').onclick=()=>{const f=m.querySelector('#m4').files[0];if(old)old.remplacee=true;S.presc.push({id:uid(),pid:p.id,medecin:m.querySelector('#m1').value,date:m.querySelector('#m2').value,ech:m.querySelector('#m3').value,fichier:f?f.name:'document.pdf'});log(`Ordonnance ${old?'renouvelée':'ajoutée'} : ${nomP(p)}`);closeM();go()});
@@ -370,7 +385,7 @@ function tObjs(p){const O=S.objs.filter(o=>o.pid===p.id);const C=O.filter(o=>o.t
 function editLinks(p,o){const cand=S.objs.filter(x=>x.pid===p.id&&x.id!==o.id);
   modal(`<h2>${esc(o.titre)}</h2><p class="mut">Cocher les objectifs qui contribuent réellement à celui-ci. Les liens qui créeraient une boucle sont bloqués.</p>${cand.map(x=>{const l=(o.liens||[]).find(y=>y.id===x.id);const cyc=wouldCycle(o.id,x.id);return`<div class="row" style="padding:4px 0"><label class="chk" style="margin:0;color:var(--ink);flex:1"><input type="checkbox" data-l="${x.id}" ${l?'checked':''} ${cyc?'disabled':''}> ${esc(x.titre)} <span class="mut">(${{c:'court',m:'moyen',l:'long'}[x.type]})${cyc?' — boucle':''}</span></label><select data-p="${x.id}" style="width:90px" aria-label="Poids">${[1,2,3].map(n=>`<option ${l&&l.p===n?'selected':''}>${n}</option>`).join('')}</select></div>`}).join('')}<div class="row" style="margin-top:14px"><button class="p" id="ok">Enregistrer</button><button data-close>Annuler</button></div>`,m=>m.querySelector('#ok').onclick=()=>{const before=(o.liens||[]).map(l=>l.id+':'+l.p).join(',');o.liens=[...m.querySelectorAll('[data-l]:checked')].map(i=>({id:i.dataset.l,p:+m.querySelector(`[data-p="${i.dataset.l}"]`).value}));S.corrections.unshift({pid:p.id,d:new Date().toLocaleString('fr-FR'),t:`${o.titre} : liens modifiés (avant : ${before||'aucun'})`});closeM();save();tObjs(p)})}
 function drawEvo(C){const s=document.getElementById('evo');const pts=[];C.forEach(o=>(o.hist||[]).forEach(h=>pts.push(h.d)));const ds=[...new Set(pts)].sort();if(!ds.length){s.innerHTML='<text x="10" y="100" fill="currentColor" font-size="14">Pas encore d’évaluation datée.</text>';return}
-  const W=600,H=200,x=d=>40+(ds.length<2?260:(ds.indexOf(d)/(ds.length-1))*540),y=v=>H-24-v*1.5;const col=['#134e4a','#e0674a','#7aa6a0','#c49a2f','#5b6b68'];
+  const W=600,H=200,x=d=>40+(ds.length<2?260:(ds.indexOf(d)/(ds.length-1))*540),y=v=>H-24-v*1.5;const col=['#8e5d3f','#c98a80','#b7a08a','#5f4a3d','#d8b3a0'];
   let h=[0,50,100].map(v=>`<line x1="40" x2="590" y1="${y(v)}" y2="${y(v)}" stroke="currentColor" opacity=".15"/><text x="4" y="${y(v)+4}" font-size="11" fill="currentColor" opacity=".6">${v}%</text>`).join('');
   C.forEach((o,i)=>{const hs=(o.hist||[]).slice().sort((a,b)=>a.d<b.d?-1:1);if(!hs.length)return;h+=`<polyline fill="none" stroke="${col[i%5]}" stroke-width="2.5" points="${hs.map(q=>`${x(q.d)},${y(lvVal(q.n)??0)}`).join(' ')}"/>`+hs.map(q=>`<circle cx="${x(q.d)}" cy="${y(lvVal(q.n)??0)}" r="4" fill="${col[i%5]}"><title>${esc(o.titre)} — ${fmt(q.d)}</title></circle>`).join('')});
   ds.forEach(d=>h+=`<text x="${x(d)}" y="${H-6}" font-size="11" text-anchor="middle" fill="currentColor" opacity=".6">${fmt(d).slice(0,5)}</text>`);s.innerHTML=h;
