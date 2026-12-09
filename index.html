@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="Suivi ergo">
 <meta name="theme-color" content="#f1e9de">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: calme, naturel — olive, sable, taupe, ivoire ; rose réservé à ce qui doit se voir
    IDEA: le classeur de suivi du cabinet, onglets intercalaires par patient
@@ -21,8 +21,8 @@
 :root{color-scheme:light dark;--bg:light-dark(#f2eee7,#191a16);--card:light-dark(#fbf9f5,#24251f);--ink:light-dark(#22261d,#eceae3);--mut:light-dark(#8a8678,#a7a495);--line:light-dark(#e6e1d6,#34352d);--teal:light-dark(#4b5139,#b9bf9c);--tealbg:light-dark(#e4e6da,#2c2f24);--cor:light-dark(#b07a74,#dca6a2);--corbg:light-dark(#f3e4e1,#3c2a28);--ok:light-dark(#4b5139,#b9bf9c);--okbg:light-dark(#e4e6da,#2c2f24);--side:light-dark(#3f4430,#14150f);--sand:light-dark(#d8ccbb,#4a4436);--rose:light-dark(#f3e4e1,#3c2a28);--sage:light-dark(#77795f,#b9bf9c);--sagebg:light-dark(#dfe2d4,#2c2f24);--blush:light-dark(#b07a74,#dca6a2);--blushbg:light-dark(#f3e4e1,#3c2a28);--terra:light-dark(#7a5c48,#c9a68c);--terrabg:light-dark(#ece4d8,#3a2f26);--glass:light-dark(#ffffff8c,#2a2b24b0);--sh:0 10px 30px light-dark(#2a2a1a12,#0008)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,.serif{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;letter-spacing:.01em}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 'Plus Jakarta Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2,.serif{font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:600;letter-spacing:.01em}
 h1{font-size:34px;line-height:1.08;margin:0 0 4px;text-wrap:balance}h2{font-size:24px;margin:0 0 10px;line-height:1.15}h3{font-size:16px;margin:0 0 6px}
 button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 button{min-height:44px;padding:8px 18px;border-radius:14px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:500}
@@ -46,7 +46,7 @@ label{display:block;font-size:14px;color:var(--mut);margin:10px 0 4px}
 <style>
 .app{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:100vh}
 nav{background:var(--card);padding:22px 12px;position:sticky;top:0;height:100vh;overflow:auto;border-right:1px solid var(--line)}
-nav .brand{display:flex;flex-direction:column;align-items:center;gap:8px;padding:0 12px 20px;text-align:center}nav .brand img{width:84px;height:84px}nav .brand b{font:600 20px/1 'Cormorant Garamond',serif;letter-spacing:.18em;text-transform:uppercase}nav .brand small{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--mut)}
+nav .brand{display:flex;flex-direction:column;align-items:center;gap:8px;padding:0 12px 20px;text-align:center}nav .brand img{width:84px;height:84px}nav .brand b{font:600 20px/1 'Plus Jakarta Sans',system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase}nav .brand small{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--mut)}
 nav a{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:14px;font-weight:500}
 nav a .ic{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 nav a span.l{display:flex;gap:10px;align-items:center}
@@ -57,7 +57,7 @@ nav .more{display:none}
 main{padding:clamp(18px,3vw,36px);max-width:1080px;width:100%}
 .demo{display:inline-block;font-size:11px;letter-spacing:.06em;color:var(--cor);background:var(--corbg);padding:3px 10px;border-radius:99px}
 .topbar{display:none}
-@media(max-width:800px){.topbar{display:flex;align-items:center;justify-content:space-between;margin:-4px 0 14px}.topbar .lg{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}.topbar img{width:44px;height:44px}.topbar b{font:600 17px/1 'Cormorant Garamond',serif;letter-spacing:.16em;text-transform:uppercase}.topbar small{display:block;font-size:9px;letter-spacing:.28em;text-transform:uppercase;color:var(--mut);margin-top:3px}}
+@media(max-width:800px){.topbar{display:flex;align-items:center;justify-content:space-between;margin:-4px 0 14px}.topbar .lg{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}.topbar img{width:44px;height:44px}.topbar b{font:600 17px/1 'Plus Jakarta Sans',system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase}.topbar small{display:block;font-size:9px;letter-spacing:.28em;text-transform:uppercase;color:var(--mut);margin-top:3px}}
 @media(max-width:800px){.app{grid-template-columns:1fr}main{padding:18px 16px 96px}
  nav{position:fixed;bottom:0;left:0;right:0;top:auto;height:auto;z-index:5;display:flex;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));border-radius:24px 24px 0 0;background:var(--side);border:0}
  nav{background:var(--card);border-top:1px solid var(--line);box-shadow:0 -4px 20px light-dark(#6b4a3012,#0006)}nav a,nav a:hover{color:var(--mut);background:none}nav a.on{background:var(--tealbg);color:var(--teal);border-radius:16px}
@@ -86,14 +86,14 @@ main{padding:clamp(18px,3vw,36px);max-width:1080px;width:100%}
 .comp{display:grid;grid-template-columns:minmax(0,1fr) 190px 90px;gap:8px;align-items:center;padding:6px 0;border-top:1px dashed var(--line)}
 @media(max-width:600px){.comp{grid-template-columns:1fr 1fr}.comp>span:first-child{grid-column:1/-1}}
 .big{font-size:30px;font-weight:800;color:var(--teal);line-height:1;margin-bottom:4px}
-.av{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--terrabg);color:var(--terra);border:1px solid var(--sand);font:600 18px/1 'Cormorant Garamond',serif;letter-spacing:.04em;flex:none}
+.av{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--terrabg);color:var(--terra);border:1px solid var(--sand);font:600 18px/1 'Plus Jakarta Sans',system-ui,sans-serif;letter-spacing:.04em;flex:none}
 .who-row{display:flex;gap:12px;align-items:center}
 .hero{position:relative;overflow:hidden;background:var(--terrabg);color:var(--ink);border-radius:28px;padding:26px 24px;margin-bottom:20px;border:1px solid var(--line)}.hero h1{color:var(--teal)}.hero button:not(.p){background:var(--card)}.hero .leaf{position:absolute;right:-14px;bottom:-20px;width:160px;height:160px;fill:none;stroke:var(--teal);stroke-width:1;opacity:.35;pointer-events:none}.hero.sm .leaf{width:120px;height:120px}.hero h1{color:var(--ink)}.hero>*:not(.leaf){position:relative}
 .pills{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none}
 .pills a{text-decoration:none;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;font-weight:500;min-width:64px}
 .pills .av{width:60px;height:60px;font-size:21px}
 .todo{display:flex;align-items:center;gap:14px;padding:14px 4px;border-bottom:1px solid var(--line);cursor:pointer}.todo:last-child{border-bottom:0}
-.todo .num{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:600 20px/1 'Cormorant Garamond',serif;background:var(--corbg);color:var(--cor);flex:none}
+.todo .num{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:600 20px/1 'Plus Jakarta Sans',system-ui,sans-serif;background:var(--corbg);color:var(--cor);flex:none}
 .todo .go{margin-left:auto;color:var(--mut)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{min-height:40px;padding:8px 14px;border-radius:99px;background:var(--bg);border:1px solid var(--line);font-weight:500;color:var(--ink)}
@@ -124,7 +124,7 @@ details.card>summary{cursor:pointer;list-style:none;min-height:28px}details.card
 <style>
 /* ——— Style doux et lumineux : verre dépoli, grands titres, illustration (d'après les maquettes) ——— */
 body{background:radial-gradient(120% 60% at 85% -10%,light-dark(#fffdf8,#26271f) 0%,transparent 60%),radial-gradient(90% 50% at -10% 30%,light-dark(#e9e4d7,#1e1f19) 0%,transparent 60%),var(--bg);background-attachment:fixed}
-h1,h2,.serif{font-family:'Instrument Serif',Georgia,serif;font-weight:400;letter-spacing:-.01em}
+h1,h2,.serif{font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:400;letter-spacing:-.01em}
 h1{font-size:44px;line-height:1}h2{font-size:26px;line-height:1.1;margin:0}h3{font-weight:500}
 button{border-radius:16px;font-weight:500}button.p,.btnp{border-radius:16px;background:var(--teal);border-color:var(--teal)}
 button.dark{background:var(--ink);color:light-dark(#fbf9f5,#191a16);border-color:var(--ink);border-radius:99px;padding:0 20px;min-height:44px;display:inline-flex;align-items:center;gap:10px}button.dark.sm{padding:0;width:46px;justify-content:center;flex:none}
@@ -135,8 +135,8 @@ input,select,textarea{border-radius:14px;background:var(--glass);border-color:li
 .demo{font-size:10.5px}
 /* Accueil */
 .hello{display:flex;justify-content:space-between;align-items:flex-start;padding:6px 2px 0}
-.hello .hi{font:400 26px/1.1 'Instrument Serif',serif;margin:0}.hello h1{font-size:54px;margin:0}.hello .sub{margin:8px 0 0;font-size:15px;line-height:1.35}
-.meav{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--tealbg);color:var(--teal);font:400 26px 'Instrument Serif',serif;border:2px solid #fff;box-shadow:var(--sh)}
+.hello .hi{font:400 26px/1.1 'Plus Jakarta Sans',system-ui,sans-serif;margin:0}.hello h1{font-size:54px;margin:0}.hello .sub{margin:8px 0 0;font-size:15px;line-height:1.35}
+.meav{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--tealbg);color:var(--teal);font:400 26px 'Plus Jakarta Sans',system-ui,sans-serif;border:2px solid #fff;box-shadow:var(--sh)}
 .herocard{position:relative;margin-top:22px;border-radius:30px;overflow:hidden;min-height:230px;box-shadow:var(--sh);border-top-left-radius:60px}
 .herocard .scene{position:absolute;inset:0;width:100%;height:100%}
 .hc-in{position:relative;padding:28px 24px}.hc-in h2{font-size:38px;line-height:1;color:#2a2c20;max-width:60%}
@@ -157,24 +157,24 @@ input,select,textarea{border-radius:14px;background:var(--glass);border-color:li
 .cnt{min-width:28px;height:28px;border-radius:99px;background:var(--corbg);color:var(--cor);display:grid;place-items:center;font-size:13px;font-weight:600;padding:0 8px}
 .widgets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
 .w{padding:16px;display:grid;gap:4px;align-content:start}.w>b{font-weight:500;font-size:13.5px}.w small{color:var(--mut);font-size:12px;line-height:1.35}
-.ringbox{position:relative;width:96px;height:96px;margin:6px auto}.rbig{position:absolute;inset:0;display:grid;place-items:center;font:400 28px 'Instrument Serif',serif}
+.ringbox{position:relative;width:96px;height:96px;margin:6px auto}.rbig{position:absolute;inset:0;display:grid;place-items:center;font:400 28px 'Plus Jakarta Sans',system-ui,sans-serif}
 .ring .rt{fill:none;stroke:light-dark(#e3ded2,#3a3b33)}.ring .rv{fill:none;stroke:var(--teal);stroke-linecap:round;transition:stroke-dashoffset .9s cubic-bezier(.2,.7,.2,1)}
-.num2{font:400 54px/1 'Instrument Serif',serif;margin-top:8px}
+.num2{font:400 54px/1 'Plus Jakarta Sans',system-ui,sans-serif;margin-top:8px}
 .cal .calg{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-top:8px;text-align:center;font-size:11px}
 .calg i{font-style:normal;color:var(--mut);font-size:10px}.calg span{height:22px;display:grid;place-items:center;border-radius:50%;position:relative}
 .calg span.today{background:var(--sand);font-weight:600}.calg span.busy:after{content:'';position:absolute;bottom:0;width:4px;height:4px;border-radius:50%;background:var(--teal)}
 .cal b{text-transform:capitalize}
-.quote{border-radius:26px;background:var(--sagebg);padding:20px 18px;font:400 21px/1.2 'Instrument Serif',serif;color:var(--ink);display:grid;align-content:center}.quote .q{font-size:46px;line-height:.6;color:var(--sage);margin-bottom:6px}
+.quote{border-radius:26px;background:var(--sagebg);padding:20px 18px;font:400 21px/1.2 'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);display:grid;align-content:center}.quote .q{font-size:46px;line-height:.6;color:var(--sage);margin-bottom:6px}
 .lk{text-decoration:none;font-size:13px}
 .pats{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 14px;scrollbar-width:none}
 .pat{flex:none;width:150px;padding:16px;display:grid;justify-items:start;gap:3px;text-decoration:none;color:var(--ink)}
 .pat b{font-weight:500;margin-top:6px}.pat small{color:var(--mut);font-size:12px}
-.avr{position:relative;display:grid;place-items:center}.avr .ring{display:block}.av2{position:absolute;inset:7px;border-radius:50%;display:grid;place-items:center;background:var(--tealbg);color:var(--teal);font:400 19px 'Instrument Serif',serif}
+.avr{position:relative;display:grid;place-items:center}.avr .ring{display:block}.av2{position:absolute;inset:7px;border-radius:50%;display:grid;place-items:center;background:var(--tealbg);color:var(--teal);font:400 19px 'Plus Jakarta Sans',system-ui,sans-serif}
 .pill{margin-top:6px;font-size:11px;padding:3px 9px;border-radius:99px;background:var(--tealbg);color:var(--teal)}.pill.w{background:var(--corbg);color:var(--cor)}
 /* Liste patients */
 #pl{display:grid;gap:12px;margin-top:10px}
 .prow{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 16px;cursor:pointer}
-.prow .pname{display:block;font:400 22px/1.1 'Instrument Serif',serif}.prow small{font-size:12.5px}
+.prow .pname{display:block;font:400 22px/1.1 'Plus Jakarta Sans',system-ui,sans-serif}.prow small{font-size:12.5px}
 /* Fiche patient : en-tête sombre + feuille claire */
 .phead{position:relative;overflow:hidden;margin:6px -4px 0;background:var(--side);color:#f4f1e8;border-radius:32px 32px 0 0;padding:28px 24px 54px}
 .phead h1{color:#f6f3ea;font-size:46px;margin:6px 0}.mut2{margin:0;color:#c9ccb6;font-size:13px}
@@ -188,7 +188,7 @@ input,select,textarea{border-radius:14px;background:var(--glass);border-color:li
 .plan{position:relative}.plan:before{content:'';position:absolute;left:15px;top:30px;bottom:30px;width:1px;background:var(--line)}
 .sobj{position:relative;border-bottom:0}.chk2{background:var(--card);z-index:1;position:relative}.sobj.on .chk2{background:var(--ink);border-color:var(--ink)}
 .lvl button{border-radius:12px;background:var(--glass)}.lvl button.on{background:var(--ink);border-color:var(--ink)}
-.ring text{font:500 9.5px Inter,sans-serif;fill:var(--ink)}.sumring .ring text{font:400 16px 'Instrument Serif',serif}
+.ring text{font:600 9.5px 'Plus Jakarta Sans',sans-serif;fill:var(--ink)}.sumring .ring text{font:400 16px 'Plus Jakarta Sans',system-ui,sans-serif}
 
 .plan{display:grid;gap:0;margin-top:6px}
 .sobj{padding:0}.sobj.on{background:none;border-radius:0;margin:0;padding:0 0 12px}
@@ -199,9 +199,18 @@ input,select,textarea{border-radius:14px;background:var(--glass);border-color:li
 .sumring{display:grid;justify-items:center;gap:2px}.sumring small{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
 .sobj .lvl{margin:0 0 0 40px}
 .herocard.fam .hc-in h2{max-width:none}
+
+/* Lisibilité : titres en sans-serif net et appuyé */
+h1,h2,.serif{font-weight:700;letter-spacing:-.025em}h1{font-size:36px;line-height:1.08}h2{font-size:21px;line-height:1.2}
+.hello .hi{font-weight:500;font-size:20px}.hello h1{font-size:40px}
+.hc-in h2{font-size:28px!important;line-height:1.1;font-weight:800}
+.rbig{font-weight:700;font-size:24px}.num2{font-weight:700;font-size:44px}.quote{font-weight:600;font-size:17px;line-height:1.35}
+.av2,.meav{font-weight:700;font-size:16px}.prow .pname{font-weight:700;font-size:17px}.side-title{font-weight:700;font-size:26px}
+.phead h1{font-size:38px}.sumring .ring text{font-weight:700;font-size:14px}
+.fb b{font-weight:800;font-size:30px}.fquote{font-weight:500!important;font-size:15.5px!important;line-height:1.5!important}
 /* Navigation */
 nav{background:light-dark(#fbf9f5d9,#20211bd9);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-right:1px solid var(--line);color:var(--ink)}
-nav .brand b{font-family:'Instrument Serif',serif;font-weight:400;font-size:30px;letter-spacing:0;text-transform:none;color:var(--ink)}nav .brand small{letter-spacing:.2em}
+nav .brand b{font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:400;font-size:30px;letter-spacing:0;text-transform:none;color:var(--ink)}nav .brand small{letter-spacing:.2em}
 nav a,nav a:hover{color:var(--ink)}nav a:hover{background:var(--bg)}nav a.on{background:var(--ink);color:var(--card)}nav a .n{background:var(--cor)}
 .tabbar{display:none}
 @media(max-width:800px){
@@ -222,7 +231,7 @@ nav a,nav a:hover{color:var(--ink)}nav a:hover{background:var(--bg)}nav a.on{bac
 .side-menu{position:absolute;left:0;top:0;bottom:0;width:min(310px,84vw);background:var(--card);color:var(--ink);border-radius:0 30px 30px 0;padding:calc(26px + env(safe-area-inset-top)) 20px 26px;display:flex;flex-direction:column;overflow-y:auto;animation:si .35s cubic-bezier(.2,.7,.2,1) both}
 @keyframes si{from{transform:translateX(-100%)}to{transform:none}}@keyframes sf{from{opacity:0}to{opacity:1}}
 .side-head{display:flex;justify-content:space-between;align-items:center}.side-head .home-brand{color:var(--mut)!important;font-size:12px}.side-close{width:44px;height:44px;border:0;background:none;color:var(--ink);font-size:18px}
-.side-title{margin:12px 0 0;font:400 34px/1 'Instrument Serif',serif;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.side-title{margin:12px 0 0;font:400 34px/1 'Plus Jakarta Sans',system-ui,sans-serif;padding-bottom:16px;border-bottom:1px solid var(--line)}
 .side-items{display:grid;gap:2px;margin-top:10px}
 .side-items a{display:flex;align-items:center;gap:14px;min-height:54px;color:var(--ink);text-decoration:none;padding:6px 8px;border-radius:18px}.side-items a.on{background:var(--bg)}
 .side-items b{display:block;font-weight:500;font-size:14.5px}.side-items small{display:block;font-size:11.5px;color:var(--mut);margin-top:1px}
@@ -725,18 +734,18 @@ function vFamille(){const p=P(famille);const docs=S.docs.filter(d=>d.pid===p.id&
  .herocard.fam{min-height:170px}.hc-sub{margin:8px 0 0;color:#3c3f2e;font-size:14px}
  .fblocks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
  .fb{border-radius:24px;padding:14px 12px;display:grid;gap:2px;text-decoration:none;color:var(--fbink);background:var(--fbbg);box-shadow:var(--sh)}
- .fb b{font:400 36px/1 'Instrument Serif',serif;margin-top:8px}.fb span:last-child{font-size:12px;line-height:1.25}
+ .fb b{font:800 30px/1 'Plus Jakarta Sans',sans-serif;margin-top:8px}.fb span:last-child{font-size:12.5px;line-height:1.25;font-weight:600}
  .fic{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:var(--fbic)}.fic .ic{width:19px;height:19px;stroke:var(--fbink);fill:none;stroke-width:1.6}
- .fb-ex{--fbbg:light-dark(#dfe3d3,#2c3124);--fbink:light-dark(#3e4430,#d4dabd);--fbic:light-dark(#c9cfb7,#3a412f);--fbacc:light-dark(#5d6447,#b9c19a)}
- .fb-cr{--fbbg:light-dark(#efe2d1,#3a3024);--fbink:light-dark(#5e4533,#e6cdb5);--fbic:light-dark(#e2cdb4,#4a3c2d);--fbacc:light-dark(#8a6347,#d7b493)}
- .fb-ms{--fbbg:light-dark(#f2dfdc,#3c2a28);--fbink:light-dark(#7a4a46,#ebc2be);--fbic:light-dark(#e6c7c2,#4d3533);--fbacc:light-dark(#a8716d,#dca6a2)}
+ .fb-ex{--fbbg:light-dark(#d9e8df,#1f3029);--fbink:light-dark(#1f4a3c,#bfe0d0);--fbic:light-dark(#bcd8c8,#2b4337);--fbacc:light-dark(#2f6b56,#8fd1b4)}
+ .fb-cr{--fbbg:light-dark(#e6e1f7,#29253d);--fbink:light-dark(#3d3280,#d3cbf7);--fbic:light-dark(#d3cbf1,#3a3456);--fbacc:light-dark(#5b4bc4,#a99cf0)}
+ .fb-ms{--fbbg:light-dark(#fde4d4,#3d2a20);--fbink:light-dark(#8a3a1c,#f5c4a8);--fbic:light-dark(#f8cdb3,#55382a);--fbacc:light-dark(#d4693a,#f29b72)}
  .fsec{margin-top:18px;border-radius:28px;padding:20px 18px;background:var(--fbbg);color:var(--fbink);scroll-margin-top:16px}
- .fhead{display:flex;gap:12px;align-items:center;margin-bottom:10px}.feb{margin:0;font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.75}.fsec h2{color:var(--fbink)}
+ .fhead{display:flex;gap:12px;align-items:center;margin-bottom:10px}.feb{margin:0;font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;opacity:.7}.fsec h2{color:var(--fbink)}
  .fitem{display:flex;gap:12px;align-items:center;justify-content:space-between;background:light-dark(#ffffff8c,#00000026);border-radius:20px;padding:14px;margin-top:10px}
  .fitem.col{display:block}.fitem p{margin:6px 0 0;font-size:14px}.fitem .stx small{color:inherit;opacity:.7}
  .fdone{display:inline-block;margin-top:8px;font-size:12px;font-weight:500;color:var(--fbacc)}
  .fbtn{flex:none;border:0;background:var(--fbacc);color:#fff;border-radius:99px;min-height:42px;padding:0 16px}
- .fdate{font-size:11px;letter-spacing:.1em;text-transform:uppercase;opacity:.7}.fquote{font:400 19px/1.3 'Instrument Serif',serif!important;margin-top:6px!important}
+ .fdate{font-size:11px;letter-spacing:.1em;text-transform:uppercase;opacity:.7}.fquote{font-size:15.5px!important;line-height:1.5!important;font-weight:500;margin-top:6px!important}
  .fnote{font-size:12.5px;margin:0 0 6px;opacity:.85}.fsec .msg{background:light-dark(#ffffff99,#0000002a)}.fsec .msg.me{background:var(--fbacc);color:#fff}.fsec .msg.me .mut{color:#ffffffcc}
  </style>`);
  document.querySelectorAll('[data-fx]').forEach(b=>b.onclick=()=>modal(`<h2>Exercice réalisé</h2><label>Petite note (facultatif)</label><textarea id="n" style="min-height:70px"></textarea><div class="row" style="margin-top:12px"><button class="p" id="ok">Enregistrer</button><button data-close>Annuler</button></div>`,m=>m.querySelector('#ok').onclick=()=>{S.exos.find(e=>e.id===b.dataset.fx).faits.push({d:iso(TODAY),note:m.querySelector('#n').value});closeM();save();vFamille();toast('Merci ! Léa le verra dans le dossier')}));
