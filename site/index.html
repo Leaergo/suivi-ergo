@@ -79,6 +79,11 @@ details p{margin:10px 0 0;color:#4a463f}
 .band{background:var(--ink);color:var(--bg);border-radius:32px;padding:40px 32px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
 .band h2{margin:0}.band p{margin:6px 0 0;opacity:.75}
 footer{padding:40px 0 60px;color:var(--mut);font-size:14px}footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}footer a{color:var(--mut)}
+.dform .fg{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}.dform label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--mut);font-weight:500}.dform .full{grid-column:1/-1}
+.dform label{min-width:0}.dform input,.dform select{width:100%;min-width:0;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:14px;min-height:48px;padding:10px 14px}
+.dform input:focus,.dform select:focus{outline:2px solid var(--yel);border-color:var(--yel)}
+.dform .note{font-size:14px;color:var(--mut);margin:14px 0}.dform .err{color:#a33;font-size:14px;margin:0 0 10px;min-height:0}
+@media(max-width:640px){.dform .fg{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -95,14 +100,14 @@ footer{padding:40px 0 60px;color:var(--mut);font-size:14px}footer .wrap{display:
    <span class="eyebrow">Saint-Denis · La Réunion</span>
    <h1>Ergothérapeute à Saint-Denis, pour <em>gagner en autonomie</em> au quotidien</h1>
    <p class="lead">Bilans et séances d’ergothérapie pour les enfants, les adolescents et les adultes : écriture, motricité fine, outil informatique, gestes de la vie quotidienne.</p>
-   <div class="cta"><a class="btn y" href="../#premierrdv">Demander un premier rendez-vous</a><a class="btn" href="tel:+262692000000">Appeler le cabinet</a></div>
+   <div class="cta"><a class="btn y" href="#demande">Demander un premier rendez-vous</a><a class="btn" href="tel:+262692000000">Appeler le cabinet</a></div>
   </div>
   <div class="photo" role="img" aria-label="Photo de Léa dans son cabinet"><span class="ph">[Photo de Léa ou du cabinet]</span>
    <div class="badge"><b>Prise en charge PCO</b>Enfants de 0 à 12 ans</div></div>
  </div>
 
  <div class="doors">
-  <a class="door new" href="../#premierrdv"><small>Nouveau patient</small><b>Demande de rendez-vous</b><p>Sans compte. Remplissez la fiche en quelques minutes, Léa vous recontacte pour fixer le bilan.</p><span class="go">Faire une demande →</span></a>
+  <a class="door new" href="#demande"><small>Nouveau patient</small><b>Demande de rendez-vous</b><p>Sans compte. Quelques infos, un e-mail part de votre messagerie et Léa vous rappelle.</p><span class="go">Faire une demande →</span></a>
   <a class="door old" href="../#accueil"><small>Déjà suivi au cabinet ?</small><b>Se connecter</b><p>Exercices à la maison, comptes rendus, messages et factures, au même endroit.</p><span class="go">Accéder à mon espace →</span></a>
  </div>
 </div>
@@ -124,7 +129,7 @@ footer{padding:40px 0 60px;color:var(--mut);font-size:14px}footer .wrap{display:
 <section id="deroulement"><div class="wrap">
  <h2>Comment ça se passe</h2><p class="sub">Un suivi simple, en lien avec la famille, l’école et les médecins.</p>
  <div class="steps">
-  <div class="card"><h3>La demande</h3><p>Vous remplissez la fiche en ligne avec l’ordonnance. Léa vous recontacte pour proposer un créneau.</p></div>
+  <div class="card"><h3>La demande</h3><p>Vous envoyez une demande par e-mail depuis ce site. Léa vous rappelle pour proposer un créneau.</p></div>
   <div class="card"><h3>Le bilan</h3><p>Une évaluation complète des besoins, suivie d’un compte rendu écrit et d’objectifs clairs.</p></div>
   <div class="card"><h3>Les séances</h3><p>Des séances régulières, des exercices à la maison et un suivi des progrès partagé dans votre espace.</p></div>
  </div>
@@ -145,6 +150,25 @@ footer{padding:40px 0 60px;color:var(--mut);font-size:14px}footer .wrap{display:
  </div>
 </div></section>
 
+<section id="demande"><div class="wrap">
+ <h2>Demande de premier rendez-vous</h2><p class="sub">Remplissez ces quelques champs puis appuyez sur le bouton : un e-mail déjà rédigé s’ouvre dans votre messagerie, il ne reste qu’à l’envoyer. Léa vous rappelle sous <span class="ph">[48 h]</span> ouvrées.</p>
+ <form class="card dform" id="dform" novalidate>
+  <div class="fg"><label>Votre nom et prénom<input name="demandeur" autocomplete="name" required></label>
+  <label>Nom et prénom de la personne à suivre<input name="patient" placeholder="Si différent du vôtre"></label>
+  <label>Pour qui ?<select name="pourqui"><option>Un enfant</option><option>Un adolescent</option><option>Un adulte</option></select></label>
+  <label>Âge<input name="age" inputmode="numeric" placeholder="Ex. : 8 ans"></label>
+  <label>Téléphone<input name="tel" type="tel" autocomplete="tel" inputmode="tel" required></label>
+  <label>E-mail<input name="email" type="email" autocomplete="email"></label>
+  <label class="full">Vos disponibilités<input name="dispo" placeholder="Ex. : mercredi après-midi, après 16 h 30"></label>
+  <label class="full">Ordonnance<select name="ordo"><option>J’ai une ordonnance pour un bilan d’ergothérapie</option><option>Pas encore d’ordonnance</option><option>Je ne sais pas</option></select></label>
+  <label class="full">Prise en charge envisagée<select name="fin"><option>Je ne sais pas encore</option><option>PCO (enfant de 0 à 12 ans)</option><option>MDPH</option><option>Mutuelle</option><option>À ma charge</option></select></label></div>
+  <p class="note">N’indiquez pas d’informations médicales détaillées et ne joignez pas l’ordonnance : Léa vous la demandera au premier rendez-vous.</p>
+  <p class="err" id="derr"></p>
+  <button class="btn y" type="submit">Préparer l’e-mail</button>
+  <p class="note" id="dalt">Le bouton ne fait rien ? Écrivez directement à <a href="mailto:contact@exemple.fr"><span class="ph">[contact@exemple.fr]</span></a> ou appelez le <a href="tel:+262692000000"><span class="ph">[0692 00 00 00]</span></a>.</p>
+ </form>
+</div></section>
+
 <section id="faq"><div class="wrap">
  <h2>Questions fréquentes</h2><p class="sub">Les réponses aux questions que les familles posent le plus souvent.</p>
  <details><summary>Faut-il une ordonnance ?</summary><p>Une prescription médicale est demandée pour le bilan. Elle permet aussi une prise en charge par certains organismes (PCO, MDPH, mutuelles).</p></details>
@@ -153,12 +177,20 @@ footer{padding:40px 0 60px;color:var(--mut);font-size:14px}footer .wrap{display:
  <details><summary>Les séances peuvent-elles avoir lieu à l’école ou à domicile ?</summary><p><span class="ph">[Réponse de Léa]</span></p></details>
 </div></section>
 
-<div class="wrap" style="padding-bottom:20px"><div class="band"><div><h2>Un premier rendez-vous ?</h2><p>Remplissez la fiche en ligne, sans créer de compte.</p></div><a class="btn y" href="../#premierrdv">Faire une demande</a></div></div>
+<div class="wrap" style="padding-bottom:20px"><div class="band"><div><h2>Un premier rendez-vous ?</h2><p>Une demande par e-mail, sans créer de compte.</p></div><a class="btn y" href="#demande">Faire une demande</a></div></div>
 </main>
 
 <footer><div class="wrap">
  <div>© 2026 Léa <span class="ph">[Nom]</span> · Ergothérapeute D.E. · ADELI/RPPS <span class="ph">[n°]</span> · SIRET <span class="ph">[n°]</span></div>
  <div><a href="#">Mentions légales</a> · <a href="#">Confidentialité</a></div>
 </div></footer>
+<script>
+const EMAIL='contact@exemple.fr';
+document.getElementById('dform').onsubmit=e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));const er=document.getElementById('derr');
+ if(!f.demandeur.trim()||!f.tel.trim()){er.textContent='Merci d’indiquer au moins votre nom et votre téléphone.';return}er.textContent='';
+ const qui=f.patient.trim()||f.demandeur.trim();
+ const body=`Bonjour Léa,\n\nJe souhaite un premier rendez-vous d’ergothérapie.\n\nPersonne à suivre : ${qui}\nPour : ${f.pourqui.toLowerCase()}${f.age?` (${f.age})`:''}\nOrdonnance : ${f.ordo}\nPrise en charge envisagée : ${f.fin}\nDisponibilités : ${f.dispo||'à convenir'}\n\nMes coordonnées :\n${f.demandeur}\nTél. : ${f.tel}${f.email?`\nE-mail : ${f.email}`:''}\n\nMerci, à bientôt.`;
+ location.href=`mailto:${EMAIL}?subject=${encodeURIComponent('Demande de premier rendez-vous – '+qui)}&body=${encodeURIComponent(body)}`};
+</script>
 </body>
 </html>
