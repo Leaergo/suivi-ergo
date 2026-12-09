@@ -427,6 +427,19 @@ nav a.on{background:var(--yel)!important;color:var(--accink)!important}
 .tgl b{display:block;font-weight:600;font-size:14.5px}.tgl small{display:block;color:var(--mut);font-size:12.5px}
 .dotc2{background:conic-gradient(var(--p1) 0 20%,var(--p2) 0 40%,var(--p3) 0 60%,var(--p4) 0 80%,var(--p5) 0)!important}
 </style>
+<style>
+/* ——— Espace famille : couleurs fixes, sans photo (ne suit pas la palette de Léa) ——— */
+body.fam{--bg:#f7f2ea;--yel:#6e4a3a;--accink:#ffffff;--yelbg:#f1e4d3;--ink:#2e2420;--mut:#857568;--line:#eadfd2;background:#f7f2ea!important}
+body.fam .bgart{display:none!important}
+body.fam .fb-ex{--fbbg:#fbefc4;--fbink:#3a2e12;--fbic:#f3dc8f;--fbacc:#3a2e12}
+body.fam .fb-cr{--fbbg:#efe2d2;--fbink:#3b2c22;--fbic:#e2cfb8;--fbacc:#3b2c22}
+body.fam .fb-ms{--fbbg:#f6dfdb;--fbink:#4a2522;--fbic:#ecc6bf;--fbacc:#4a2522}
+body.fam .fsec .dark,body.fam .fbtn{background:#6e4a3a!important;border-color:#6e4a3a!important;color:#fff!important}
+body.fam .fsec .msg.me{background:#6e4a3a!important;color:#fff!important}
+body.fam .meav{background:#efe2d2!important;color:#6e4a3a!important}
+body.fam nav a.on{background:#6e4a3a!important;color:#fff!important}
+@media(max-width:800px){body.fam .tabbar a{color:#857568!important}}
+</style>
 <div id="pop"></div>
 <script>
 {
@@ -573,7 +586,7 @@ function modal(html,bind){const p=document.getElementById('pop');p.innerHTML=`<d
 const closeM=()=>document.getElementById('pop').innerHTML='';
 const V=h=>document.getElementById('view').innerHTML=h;
 
-function go(){save();applyTheme();renderNav();document.body.classList.toggle('home',mode==='famille'||!location.hash||location.hash==='#accueil');document.body.classList.toggle('fiche',mode!=='famille'&&/^#patients-/.test(location.hash));applyFond();if(mode==='famille'){vFamille();const el=location.hash.startsWith('#f-')&&document.getElementById(location.hash.slice(1));if(el)setTimeout(()=>el.scrollIntoView({behavior:'smooth'}),30);else window.scrollTo(0,0);return}
+function go(){save();applyTheme();renderNav();document.body.classList.toggle('home',mode!=='famille'&&(!location.hash||location.hash==='#accueil'));document.body.classList.toggle('fam',mode==='famille');document.body.classList.toggle('fiche',mode!=='famille'&&/^#patients-/.test(location.hash));applyFond();if(mode==='famille'){vFamille();const el=location.hash.startsWith('#f-')&&document.getElementById(location.hash.slice(1));if(el)setTimeout(()=>el.scrollIntoView({behavior:'smooth'}),30);else window.scrollTo(0,0);return}
   const [r,arg,...rest]=(location.hash.slice(1)||'accueil').split('-');
   ({accueil:vAccueil,nouveau:vNouveau,note:()=>vNote(arg,rest[0]),patients:()=>arg?vFiche(arg):vPatients(),seances:vSeances,bilans:vBilans,biblio:vBiblio,courriers:vCourriers,messages:vMessages,dispo:vDispo,alertes:vAlertes,reglages:vReglages}[r]||vAccueil)();window.scrollTo(0,0)}
 let keepTab=false;window.addEventListener('hashchange',()=>{if(!keepTab)tab='infos';keepTab=false;go()});
