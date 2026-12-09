@@ -476,7 +476,7 @@ body.fam nav a.on{background:#344b3a!important;color:#f1ebdd!important}
 .wd{background:none!important;border:0!important;padding:0;min-height:0;display:grid;justify-items:center;gap:0;cursor:pointer;width:100%}.wd span{width:44px;height:44px;max-width:none;aspect-ratio:auto}
 .wd em{font-style:normal;height:12px;line-height:12px;color:var(--yel);font-size:16px;letter-spacing:1px}
 .wd.today:not(.on) span{box-shadow:inset 0 0 0 2px var(--yel)}
-.agenda{margin-top:12px;background:#fff;border-radius:24px;padding:14px 16px;box-shadow:var(--sh)}
+.agenda{margin-top:12px;background:rgba(255,251,248,.58);border:1px solid rgba(255,255,255,.75);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);border-radius:26px;padding:14px 16px;box-shadow:0 10px 30px rgba(40,30,20,.08)}
 .agday{font-size:16px}.agday::first-letter{text-transform:uppercase}.agadd{width:40px;height:40px;min-height:0}
 .agrow{display:flex;align-items:center;gap:12px;width:100%;background:none!important;border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;padding:12px 0;min-height:0;text-align:left;color:var(--ink)}
 .agrow:first-of-type{margin-top:8px}
@@ -488,7 +488,7 @@ body.fam nav a.on{background:#344b3a!important;color:#f1ebdd!important}
 </style>
 <style>
 .aghead{display:flex;justify-content:space-between;align-items:center}
-.seg{display:inline-flex;background:var(--bg);border-radius:99px;padding:4px;gap:2px}
+.seg{display:inline-flex;background:rgba(40,30,20,.06);border-radius:99px;padding:4px;gap:2px}
 .seg button{min-height:36px;padding:0 16px;border:0!important;background:none!important;border-radius:99px!important;font-weight:600;color:var(--mut)!important}
 .seg button.on{background:#fff!important;color:var(--ink)!important;box-shadow:0 2px 8px rgba(40,30,20,.08)}
 .agd{border-top:1px solid var(--line);padding:10px 0 2px;margin-top:8px}.agd.today .agdh b{color:var(--ink)}.agd.today .agdh:before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--yel);margin-right:8px;vertical-align:1px}
@@ -507,8 +507,8 @@ body.fam nav a.on{background:#344b3a!important;color:#f1ebdd!important}
 .gdh.today i{background:var(--yel);color:var(--accink)}.jour .gdh{font-size:15px;font-weight:600}
 .gbody{display:grid;grid-template-columns:38px repeat(var(--n),minmax(0,1fr));gap:4px;position:relative}
 .ghrs div{font-size:12px;color:var(--mut);transform:translateY(-7px);text-align:right;padding-right:6px}
-.gcol{position:relative;border-left:1px solid var(--line)}.gcol.today{background:color-mix(in srgb,var(--yel) 7%,transparent)}
-.gcell{border-top:1px solid var(--line)}
+.gcol{position:relative;border-left:1px solid rgba(40,30,20,.08)}.gcol.today{background:color-mix(in srgb,var(--yel) 7%,transparent)}
+.gcell{border-top:1px solid rgba(40,30,20,.08)}
 .gev{position:absolute;left:3px;right:3px;border:0!important;border-radius:10px!important;padding:5px 7px;min-height:0;text-align:left;display:block;overflow:hidden;font-size:12.5px;line-height:1.2}
 .gev b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gev small{display:block;opacity:.85;font-size:11px;margin-top:2px}
 .jour .gev{padding:7px 10px;font-size:14px}.jour .gev small{font-size:12px}
