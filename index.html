@@ -447,6 +447,18 @@ body.fam .meav{background:#65745a!important;color:#f1ebdd!important}
 body.fam nav a.on{background:#344b3a!important;color:#f1ebdd!important}
 @media(max-width:800px){body.fam .tabbar a{color:#65745a!important}}
 </style>
+<style>
+/* À faire : liste à cocher */
+.todo2{background:#fff;border-radius:26px;padding:6px 16px 14px;box-shadow:var(--sh)}
+.trow{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);margin:0;cursor:pointer;position:relative}
+.trow input{position:absolute;opacity:0;width:1px;height:1px}
+.tck{width:26px;height:26px;flex:none;border-radius:50%;border:2.5px solid var(--c,var(--yel));display:grid;place-items:center;font-size:13px;font-weight:700}
+.tck.sq{border-radius:8px;border-color:var(--line)}.rp2.done .tck{background:var(--yel);border-color:var(--yel);color:var(--accink)}.rp2.done .ttx b{text-decoration:line-through;opacity:.5}
+.ttx{flex:1;min-width:0}.ttx b{display:block;font-weight:600;font-size:15.5px}.ttx small{display:block;color:var(--mut);font-size:13px;margin-top:1px}
+.tcount{min-width:30px;height:30px;padding:0 9px;border-radius:99px;background:var(--yelbg);display:grid;place-items:center;font-weight:700;font-size:14px}
+.tgo{color:var(--mut);font-size:22px;line-height:1}
+.tadd{margin-top:12px}
+</style>
 <div id="pop"></div>
 <script>
 {
@@ -644,10 +656,10 @@ function vAccueil(){
   <div class="sec"><h2>Ma journée</h2><a href="#seances">Tout voir</a></div>
   <div class="dayrow"><div class="daycard"><h3>Prête pour la journée ?</h3><p>${suivis.length} patients suivis · ${nb} choses à regarder</p><button class="wbtn" data-go="note">+ Nouvelle séance</button><div class="bigs"><b>${S.seances.filter(x=>x.valide&&x.date.slice(0,7)===iso(TODAY).slice(0,7)).length}</b><span>séances validées<br>ce mois-ci</span></div></div><a class="sidecard" href="#patients"><span>Patients</span></a></div>
   <div class="sec"><h2>À faire</h2><a href="#alertes">Tout voir</a></div>
-  <div class="qrow">${todo.map(t=>`<a class="qcard q-${t[5]}" href="#${t[3]}"><b>${t[1]}</b><p>${t[2]}</p><div class="qfoot"><span>${t[0]} en attente</span><em>${t[4]}</em></div></a>`).join('')||'<p class="mut">Tout est à jour.</p>'}</div>
-  <div class="sec"><h2>Rappels</h2></div>
-  <div class="wcard">${S.rappels.map(r=>`<label class="rrow"><input type="checkbox" data-rp="${r.id}" ${r.fait?'checked':''}><span class="rbox">${r.fait?'✓':''}</span><span style="${r.fait?'text-decoration:line-through;opacity:.5':''}">${esc(r.t)}</span></label>`).join('')}
-  <div class="row" style="margin-top:12px;flex-wrap:nowrap"><input id="nr" placeholder="Ajouter un rappel…"><button id="addr" class="ybtn" style="flex:none">+</button></div></div>`);
+  <div class="todo2">${todo.map((t,k)=>`<a class="trow" href="#${t[3]}"><span class="tck" style="--c:var(--p${k%5+1})"></span><span class="ttx"><b>${t[1]}</b><small>${t[2]}</small></span><span class="tcount">${t[0]}</span><span class="tgo">›</span></a>`).join('')}
+  ${S.rappels.map(r=>`<label class="trow rp2 ${r.fait?'done':''}"><input type="checkbox" data-rp="${r.id}" ${r.fait?'checked':''}><span class="tck sq">${r.fait?'✓':''}</span><span class="ttx"><b>${esc(r.t)}</b><small>Rappel</small></span></label>`).join('')}
+  ${todo.length||S.rappels.length?'':'<p class="mut" style="padding:14px">Tout est à jour.</p>'}
+  <div class="row tadd" style="flex-wrap:nowrap"><input id="nr" placeholder="Ajouter un rappel…"><button id="addr" class="ybtn" style="flex:none">+</button></div></div>`);
   document.querySelectorAll('[data-rp]').forEach(i=>i.onchange=()=>{S.rappels.find(r=>r.id===i.dataset.rp).fait=i.checked;go()});
   document.getElementById('addr').onclick=()=>{const v=document.getElementById('nr').value.trim();if(v){S.rappels.push({id:uid(),t:v,fait:false});go()}};
   document.getElementById('fondbtn').onclick=fondModal;document.getElementById('themebtn').onclick=themeModal;applyFond();
