@@ -486,6 +486,17 @@ body.fam nav a.on{background:#344b3a!important;color:#f1ebdd!important}
 .mgrid{display:grid;gap:8px}.mgrid button{width:100%}
 .planbtn{background:var(--yel)!important;color:var(--accink)!important;border:0!important;min-height:34px;padding:0 14px;font-size:13px;font-weight:600}
 </style>
+<style>
+.aghead{display:flex;justify-content:space-between;align-items:center}
+.seg{display:inline-flex;background:var(--bg);border-radius:99px;padding:4px;gap:2px}
+.seg button{min-height:36px;padding:0 16px;border:0!important;background:none!important;border-radius:99px!important;font-weight:600;color:var(--mut)!important}
+.seg button.on{background:#fff!important;color:var(--ink)!important;box-shadow:0 2px 8px rgba(40,30,20,.08)}
+.agd{border-top:1px solid var(--line);padding:10px 0 2px;margin-top:8px}.agd.today .agdh b{color:var(--ink)}.agd.today .agdh:before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--yel);margin-right:8px;vertical-align:1px}
+.agdh{display:flex;align-items:baseline;gap:8px;width:100%;background:none!important;border:0!important;padding:0;min-height:30px;color:var(--ink);text-align:left}
+.agdh b{font-weight:600;text-transform:capitalize}.agdh span{color:var(--mut);font-size:13px}.agdh em{margin-left:auto;font-style:normal;font-size:12px;color:var(--mut)}
+.agd .agrow{border-top:0!important;padding:8px 0}.agd .agrow:first-of-type{margin-top:0}
+.agnone{margin:2px 0 6px;color:var(--mut);font-size:13px}
+</style>
 <div id="pop"></div>
 <script>
 {
@@ -692,10 +703,18 @@ function rdvsOn(k){agInit();const out=[];const day=new Date(k+'T12:00');
 function weekStrip(){const d0=new Date(TODAY);const dow=(d0.getDay()+6)%7;d0.setDate(d0.getDate()-dow+7*agOff);const sel=agSel||iso(TODAY);
   const mois=d0.toLocaleDateString('fr-FR',{month:'long',year:'numeric'});
   return`<div class="weekhead"><button class="wnav" data-wk="-1" aria-label="Semaine précédente">‹</button><span>${agOff===0?'Cette semaine':mois}</span><button class="wnav" data-wk="1" aria-label="Semaine suivante">›</button></div><div class="week">${['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'].map((n,i)=>{const d=new Date(d0);d.setDate(d0.getDate()+i);const k=iso(d);const on=k===sel;const n2=rdvsOn(k).length;return`<button type="button" class="wd ${on?'on':''} ${k===iso(TODAY)?'today':''}" data-day="${k}"><small>${n}</small><span>${d.getDate()}</span><em>${n2?'•'.repeat(Math.min(n2,3)):''}</em></button>`}).join('')}</div>`}
-function agendaHtml(){const k=agSel||iso(TODAY);const L=rdvsOn(k);const d=new Date(k+'T12:00');
-  return`<div class="agenda"><div class="row" style="justify-content:space-between;align-items:center"><b class="agday">${k===iso(TODAY)?'Aujourd’hui':d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}</b><button class="ybtn agadd" id="agadd" aria-label="Ajouter un rendez-vous">+</button></div>
-  ${L.map(r=>{const p=P(r.pid);return`<button type="button" class="agrow" data-rdv="${r.id}" data-date="${k}"><span class="agh">${r.h}<small>${r.duree} min</small></span><span class="agbar"></span><span class="agtx"><b>${esc(nomP(p))}</b><small>${r.rec?(r.freq===2?'Toutes les 2 semaines':'Chaque semaine'):'Rendez-vous ponctuel'}</small></span><span class="tgo">›</span></button>`}).join('')||'<p class="mut" style="margin:10px 0 4px">Aucun rendez-vous ce jour-là.</p>'}</div>`}
-function bindAgenda(){document.querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>{agSel=b.dataset.day;vAccueil()});
+const rdvRow=(r,k)=>{const p=P(r.pid);return`<button type="button" class="agrow" data-rdv="${r.id}" data-date="${k}"><span class="agh">${r.h}<small>${r.duree} min</small></span><span class="agbar"></span><span class="agtx"><b>${esc(nomP(p))}</b><small>${r.rec?(r.freq===2?'Toutes les 2 semaines':'Chaque semaine'):'Rendez-vous ponctuel'}</small></span><span class="tgo">›</span></button>`};
+function agendaHtml(){const k=agSel||iso(TODAY);const vue=S.reglages.agView||'jour';const d=new Date(k+'T12:00');
+  const head=`<div class="aghead"><div class="seg"><button type="button" class="${vue==='jour'?'on':''}" data-vue="jour">Jour</button><button type="button" class="${vue==='semaine'?'on':''}" data-vue="semaine">Semaine</button></div><button class="ybtn agadd" id="agadd" aria-label="Ajouter un rendez-vous">+</button></div>`;
+  if(vue==='semaine'){const d0=new Date(TODAY);d0.setDate(d0.getDate()-((d0.getDay()+6)%7)+7*agOff);let tot=0;
+    const days=[...Array(7)].map((_,i)=>{const x=new Date(d0);x.setDate(d0.getDate()+i);const kk=iso(x);const L=rdvsOn(kk);tot+=L.length;
+      return`<div class="agd ${kk===iso(TODAY)?'today':''}"><button type="button" class="agdh" data-goday="${kk}"><b>${x.toLocaleDateString('fr-FR',{weekday:'long'})}</b> <span>${x.getDate()} ${x.toLocaleDateString('fr-FR',{month:'short'})}</span><em>${L.length?L.length+' rdv':''}</em></button>${L.map(r=>rdvRow(r,kk)).join('')||'<p class="agnone">Libre</p>'}</div>`}).join('');
+    return`<div class="agenda">${head}<p class="mut" style="margin:8px 0 0;font-size:13px">${tot} rendez-vous cette semaine</p>${days}</div>`}
+  const L=rdvsOn(k);
+  return`<div class="agenda">${head}<b class="agday" style="display:block;margin-top:10px">${k===iso(TODAY)?'Aujourd’hui':d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}</b>
+  ${L.map(r=>rdvRow(r,k)).join('')||'<p class="mut" style="margin:10px 0 4px">Aucun rendez-vous ce jour-là.</p>'}</div>`}
+function bindAgenda(){document.querySelectorAll('[data-vue]').forEach(b=>b.onclick=()=>{S.reglages.agView=b.dataset.vue;save();vAccueil()});
+  document.querySelectorAll('[data-goday]').forEach(b=>b.onclick=()=>{agSel=b.dataset.goday;S.reglages.agView='jour';save();vAccueil()});document.querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>{agSel=b.dataset.day;vAccueil()});
   document.querySelectorAll('[data-wk]').forEach(b=>b.onclick=()=>{agOff+=+b.dataset.wk;const d0=new Date(TODAY);d0.setDate(d0.getDate()-((d0.getDay()+6)%7)+7*agOff);agSel=agOff===0?iso(TODAY):iso(d0);vAccueil()});
   document.getElementById('agadd').onclick=()=>rdvModal({date:agSel||iso(TODAY)});
   document.querySelectorAll('[data-rdv]').forEach(b=>b.onclick=()=>rdvMenu(b.dataset.rdv,b.dataset.date))}
