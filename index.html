@@ -515,6 +515,18 @@ body.fam nav a.on{background:#344b3a!important;color:#f1ebdd!important}
 .glegend{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:14px;font-size:13.5px;color:var(--mut)}
 .glegend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
 </style>
+<style>
+/* Lien public : calendrier de créneaux à la semaine */
+.pubhead{display:flex;justify-content:space-between;align-items:center;margin:14px 0 10px}.pubhead span{font-weight:600}
+.wnav[disabled]{opacity:.3}
+.pubgrid{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:6px}
+.pubday{display:grid;gap:6px;align-content:start}
+.pubdh{text-align:center;padding:6px 0 8px;border-bottom:1px solid var(--line)}.pubdh small{display:block;color:var(--mut);font-size:12px;text-transform:capitalize}.pubdh b{font-size:18px}
+.slot{display:block;min-height:40px;padding:0;border-radius:12px!important;font-size:13.5px;font-weight:600;text-align:center;line-height:40px}
+button.slot{background:var(--yel)!important;color:var(--accink)!important;border:0!important}
+.slot.pris{background:#e6e1da;color:#9a948b;text-decoration:line-through}.slot.vide{color:var(--line);font-weight:400}
+.wl{width:100%;margin-top:16px;background:var(--bg)!important;border:0!important}
+</style>
 <div id="pop"></div>
 <script>
 {
@@ -1056,12 +1068,23 @@ function vMessages(){const ids=[...new Set(S.msgs.map(m=>m.pid))];
  V(`<h1>Messages</h1><div class="card list" style="margin-top:12px">${ids.map(id=>{const L=S.msgs.filter(m=>m.pid===id);const n=L.filter(m=>m.de==='famille'&&!m.lu).length;const last=L.sort((a,b)=>a.d<b.d?1:-1)[0];return`<div style="cursor:pointer" data-mp="${id}"><div class="who-row">${av(P(id))}<div><b>${esc(nomP(P(id)))}</b><br><span class="mut">${esc(last.t).slice(0,70)}</span></div></div>${n?`<span class="tag w">${n} non lu${n>1?'s':''}</span>`:'<span class="tag g">Lu</span>'}</div>`}).join('')}</div>`);
  document.querySelectorAll('[data-mp]').forEach(d=>d.onclick=()=>{keepTab=true;tab='msgs';location.hash='patients-'+d.dataset.mp})}
 const SL={dispo:['Disponible','ok'],attente:['En attente','w'],confirme:['Confirmé',''],annule:['Annulé','g']};
+let pubOff=null;
+function pubCal(){if(pubOff==null){const f=S.slots.filter(z=>z.statut==='dispo'&&z.d>=iso(TODAY)).sort((a,b)=>a.d<b.d?-1:1)[0];const m0=new Date(TODAY);m0.setDate(m0.getDate()-((m0.getDay()+6)%7));pubOff=f?Math.max(0,Math.floor((new Date(f.d+'T12:00')-m0)/(7*864e5))):0}const d0=new Date(TODAY);d0.setDate(d0.getDate()-((d0.getDay()+6)%7)+7*pubOff);
+  const days=[...Array(6)].map((_,i)=>{const x=new Date(d0);x.setDate(d0.getDate()+i);return x}).filter((x,i)=>i<5||S.slots.some(z=>z.d===iso(x)&&z.statut!=='annule'));
+  const fin=new Date(d0);fin.setDate(d0.getDate()+6);
+  return`<div class="pubhead"><button class="wnav" data-pw="-1" aria-label="Semaine précédente" ${pubOff<=0?'disabled':''}>‹</button><span>Semaine du ${d0.getDate()} ${d0.toLocaleDateString('fr-FR',{month:'long'})}</span><button class="wnav" data-pw="1" aria-label="Semaine suivante">›</button></div>
+  <div class="pubgrid" style="--n:${days.length}">${days.map(x=>{const k=iso(x);const L=S.slots.filter(z=>z.d===k&&z.statut!=='annule').sort((a,b)=>a.h<b.h?-1:1);const past=k<iso(TODAY);
+    return`<div class="pubday"><div class="pubdh"><small>${x.toLocaleDateString('fr-FR',{weekday:'short'})}</small><b>${x.getDate()}</b></div>${L.map(z=>z.statut==='dispo'&&!past?`<button class="slot" data-bk="${z.id}">${z.h.replace(':','h')}</button>`:`<span class="slot pris">${z.h.replace(':','h')}</span>`).join('')||'<span class="slot vide">—</span>'}</div>`}).join('')}</div>
+  <div class="glegend" style="justify-content:flex-start"><span><i style="background:var(--yel)"></i>Disponible</span><span><i style="background:#e6e1da"></i>Déjà réservé</span></div>`}
+function bindPub(){document.querySelectorAll('[data-pw]').forEach(b=>b.onclick=()=>{pubOff=Math.max(0,pubOff+ +b.dataset.pw);vDispo()});
+  const w=document.getElementById('wlbtn');if(w)w.onclick=()=>modal(`<h2>Liste d’attente</h2><p class="mut" style="margin-top:0">Léa vous recontactera dès qu’un créneau se libère.</p><label>Nom du futur patient</label><input id="wn"><label>Téléphone ou e-mail</label><input id="wc"><label>Vos disponibilités</label><input id="wd" placeholder="ex. mercredi après-midi"><div class="row" style="margin-top:14px"><button class="p" id="ok">S’inscrire</button><button data-close>Annuler</button></div>`,m=>m.querySelector('#ok').onclick=()=>{const n=m.querySelector('#wn').value.trim();if(!n)return;S.attente.push({id:uid(),nom:n,contact:m.querySelector('#wc').value,dispo:m.querySelector('#wd').value,date:iso(TODAY)});save();closeM();vDispo();toast('Inscription enregistrée (fictif)')})}
 function vDispo(){const L=S.slots.slice().sort((a,b)=>(a.d+a.h)<(b.d+b.h)?-1:1);
  V(`<h1>Disponibilités nouveaux patients</h1><p class="mut">Indépendant de l’agenda habituel. Les familles ne voient que les créneaux ouverts, jamais les noms. Mode : ${S.reglages.reservation==='validation'?'demande soumise à validation':'réservation immédiate'}.</p>
  <div class="card" style="margin-top:12px"><h2>Ouvrir des créneaux</h2><div class="grid"><div><label>Date</label><input type="date" id="dd"></div><div><label>Heure</label><input type="time" id="dh" value="10:00"></div><div><label>Durée (min)</label><input type="number" id="du" value="45"></div><div><label>Répéter</label><select id="dr"><option value="1">Ponctuel</option><option value="4">Chaque semaine × 4</option></select></div></div><button class="p" id="da" style="margin-top:12px">Ouvrir</button></div>
  <div class="card list" style="margin-top:14px">${L.map(s=>`<div><div><b>${fmt(s.d)} · ${s.h}</b> <span class="mut">(${s.duree} min)</span>${s.demande?`<br><span class="mut">${esc(s.demande.enfant)} — demandé par ${esc(s.demande.demandeur)}, ${esc(s.demande.tel)} · ${esc(s.demande.motif)}</span>`:''}</div><span class="row"><span class="tag ${SL[s.statut][1]}">${SL[s.statut][0]}</span>${s.statut==='attente'?`<button class="p" data-ok="${s.id}">Accepter</button><button data-no="${s.id}">Refuser</button>`:''}${s.statut==='confirme'?`<button data-fp="${s.id}">Créer la fiche</button><button data-no="${s.id}">Annuler</button>`:''}${s.statut==='dispo'?`<button data-rm="${s.id}">Retirer</button>`:''}${s.statut==='annule'?`<button data-re="${s.id}">Remettre à disposition</button>`:''}</span></div>`).join('')}</div>
  <div class="card" style="margin-top:14px"><h2>Liste d’attente</h2><div class="list">${S.attente.map(a=>`<div><div><b>${esc(a.nom)}</b> · <span class="mut">${esc(a.contact)} · ${esc(a.dispo)} · inscrit le ${fmt(a.date)}</span></div><span class="row"><button data-pr="${a.id}">Proposer un créneau</button><button data-ra="${a.id}">Retirer</button></span></div>`).join('')||'<p class="mut">Vide.</p>'}</div></div>
- <div class="card" style="margin-top:14px"><h2>Aperçu du lien public</h2><p class="mut">Ce que voit une nouvelle famille.</p><div class="row">${L.filter(s=>s.statut==='dispo').map(s=>`<button data-bk="${s.id}">${fmt(s.d).slice(0,5)} · ${s.h}</button>`).join('')||'<span class="mut">Aucun créneau ouvert.</span>'}</div><p class="mut" style="margin-top:8px">Aucun créneau ne convient ? Inscription en liste d’attente.</p></div>`);
+ <div class="card pubcal" style="margin-top:14px"><p class="mut" style="margin:0 0 2px">Ce que voit une nouvelle famille</p><h2>Prendre un premier rendez-vous</h2>${pubCal()}<button class="wl" id="wlbtn">Aucun créneau ne convient ? S’inscrire sur la liste d’attente</button></div>`);
+ bindPub();
  const f=(sel,fn)=>document.querySelectorAll(sel).forEach(b=>b.onclick=()=>{fn(S.slots.find(s=>s.id===Object.values(b.dataset)[0])||Object.values(b.dataset)[0]);save();vDispo();renderNav()});
  document.getElementById('da').onclick=()=>{const d=document.getElementById('dd').value;if(!d)return;const n=+document.getElementById('dr').value;for(let i=0;i<n;i++){const x=new Date(d+'T12:00');x.setDate(x.getDate()+7*i);const ds=iso(x),h=document.getElementById('dh').value;if(!S.slots.some(s=>s.d===ds&&s.h===h&&s.statut!=='annule'))S.slots.push({id:uid(),d:ds,h,duree:+document.getElementById('du').value,statut:'dispo'})}save();vDispo()};
  f('[data-ok]',s=>{s.statut='confirme';log('Créneau confirmé : '+s.demande.enfant)});f('[data-no]',s=>{s.statut='annule'});f('[data-rm]',s=>{S.slots=S.slots.filter(x=>x!==s)});f('[data-re]',s=>{s.statut='dispo';delete s.demande});
