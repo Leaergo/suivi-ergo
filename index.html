@@ -468,6 +468,24 @@ body.fam nav a.on{background:#344b3a!important;color:#f1ebdd!important}
 .pecal{margin-top:6px;color:var(--cor);font-weight:600;font-size:13.5px}
 .pec .bar{background:var(--bg)}
 </style>
+<style>
+/* Agenda */
+.weekhead{display:flex;justify-content:space-between;align-items:center;margin-top:18px}.weekhead span{font-weight:600}.weekhead span::first-letter{text-transform:uppercase}
+.wnav{width:40px;height:40px;min-height:0;padding:0;border-radius:50%;background:#fff;border:0;font-size:22px;line-height:1}
+.week{margin-top:10px!important}
+.wd{background:none!important;border:0!important;padding:0;min-height:0;display:grid;justify-items:center;gap:0;cursor:pointer;width:100%}.wd span{width:44px;height:44px;max-width:none;aspect-ratio:auto}
+.wd em{font-style:normal;height:12px;line-height:12px;color:var(--yel);font-size:16px;letter-spacing:1px}
+.wd.today:not(.on) span{box-shadow:inset 0 0 0 2px var(--yel)}
+.agenda{margin-top:12px;background:#fff;border-radius:24px;padding:14px 16px;box-shadow:var(--sh)}
+.agday{font-size:16px}.agday::first-letter{text-transform:uppercase}.agadd{width:40px;height:40px;min-height:0}
+.agrow{display:flex;align-items:center;gap:12px;width:100%;background:none!important;border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;padding:12px 0;min-height:0;text-align:left;color:var(--ink)}
+.agrow:first-of-type{margin-top:8px}
+.agh{display:grid;font-weight:700;font-size:15px;min-width:52px}.agh small{font-weight:400;color:var(--mut);font-size:11.5px}
+.agbar{width:4px;align-self:stretch;border-radius:4px;background:var(--yel)}
+.agtx{flex:1}.agtx b{display:block;font-weight:600}.agtx small{color:var(--mut);font-size:12.5px}
+.mgrid{display:grid;gap:8px}.mgrid button{width:100%}
+.planbtn{background:var(--yel)!important;color:var(--accink)!important;border:0!important;min-height:34px;padding:0 14px;font-size:13px;font-weight:600}
+</style>
 <div id="pop"></div>
 <script>
 {
@@ -663,8 +681,40 @@ function fondModal(){const op=S.reglages.fondOpacite??.45;
      try{S.reglages.fond=c.toDataURL('image/jpeg',.82);save();applyFond();fondModal();toast('Fond mis à jour')}catch(err){m.querySelector('#fer').textContent='Photo trop lourde, essayez-en une autre.'}};im.src=rd.result};rd.readAsDataURL(file)};
    const r=m.querySelector('#fop');if(r)r.oninput=()=>{S.reglages.fondOpacite=+r.value;m.querySelector('.fprev img').style.opacity=r.value;applyFond()};if(r)r.onchange=save;
    const d=m.querySelector('#fdef');if(d)d.onclick=()=>{delete S.reglages.fond;save();applyFond();fondModal()}})}
-function weekStrip(){const d0=new Date(TODAY);const dow=(d0.getDay()+6)%7;d0.setDate(d0.getDate()-dow);const busy=new Set(S.seances.map(x=>x.date));
-  return`<div class="week">${['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'].map((n,i)=>{const d=new Date(d0);d.setDate(d0.getDate()+i);const k=iso(d);const on=k===iso(TODAY);return`<div class="wd ${on?'on':''}"><small>${n}</small><span>${d.getDate()}${busy.has(k)?'<i></i>':''}</span></div>`}).join('')}</div>`}
+// ---------- Agenda ----------
+let agSel=null,agOff=0,noteDate=null;
+function agInit(){if(S.recurs)return;const t=new Date(TODAY);const mon=new Date(t);mon.setDate(t.getDate()-((t.getDay()+6)%7));const d=k=>{const x=new Date(mon);x.setDate(mon.getDate()+k);return iso(x)};
+  S.recurs=[{id:uid(),pid:'p1',start:d(1),h:'17:00',duree:45,freq:1},{id:uid(),pid:'p2',start:d(2),h:'10:00',duree:45,freq:2},{id:uid(),pid:'p3',start:d(3),h:'14:30',duree:60,freq:1}];S.rdv=[];S.rdvSkip=[]}
+function rdvsOn(k){agInit();const out=[];const day=new Date(k+'T12:00');
+  for(const r of S.recurs){if(k<r.start||(r.end&&k>r.end))continue;const diff=Math.round((day-new Date(r.start+'T12:00'))/864e5);if(diff%(7*r.freq)===0&&!S.rdvSkip.includes(r.id+'|'+k))out.push({...r,date:k,rec:true})}
+  for(const r of S.rdv)if(r.date===k)out.push(r);
+  return out.filter(r=>P(r.pid)).sort((a,b)=>a.h<b.h?-1:1)}
+function weekStrip(){const d0=new Date(TODAY);const dow=(d0.getDay()+6)%7;d0.setDate(d0.getDate()-dow+7*agOff);const sel=agSel||iso(TODAY);
+  const mois=d0.toLocaleDateString('fr-FR',{month:'long',year:'numeric'});
+  return`<div class="weekhead"><button class="wnav" data-wk="-1" aria-label="Semaine précédente">‹</button><span>${agOff===0?'Cette semaine':mois}</span><button class="wnav" data-wk="1" aria-label="Semaine suivante">›</button></div><div class="week">${['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'].map((n,i)=>{const d=new Date(d0);d.setDate(d0.getDate()+i);const k=iso(d);const on=k===sel;const n2=rdvsOn(k).length;return`<button type="button" class="wd ${on?'on':''} ${k===iso(TODAY)?'today':''}" data-day="${k}"><small>${n}</small><span>${d.getDate()}</span><em>${n2?'•'.repeat(Math.min(n2,3)):''}</em></button>`}).join('')}</div>`}
+function agendaHtml(){const k=agSel||iso(TODAY);const L=rdvsOn(k);const d=new Date(k+'T12:00');
+  return`<div class="agenda"><div class="row" style="justify-content:space-between;align-items:center"><b class="agday">${k===iso(TODAY)?'Aujourd’hui':d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}</b><button class="ybtn agadd" id="agadd" aria-label="Ajouter un rendez-vous">+</button></div>
+  ${L.map(r=>{const p=P(r.pid);return`<button type="button" class="agrow" data-rdv="${r.id}" data-date="${k}"><span class="agh">${r.h}<small>${r.duree} min</small></span><span class="agbar"></span><span class="agtx"><b>${esc(nomP(p))}</b><small>${r.rec?(r.freq===2?'Toutes les 2 semaines':'Chaque semaine'):'Rendez-vous ponctuel'}</small></span><span class="tgo">›</span></button>`}).join('')||'<p class="mut" style="margin:10px 0 4px">Aucun rendez-vous ce jour-là.</p>'}</div>`}
+function bindAgenda(){document.querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>{agSel=b.dataset.day;vAccueil()});
+  document.querySelectorAll('[data-wk]').forEach(b=>b.onclick=()=>{agOff+=+b.dataset.wk;const d0=new Date(TODAY);d0.setDate(d0.getDate()-((d0.getDay()+6)%7)+7*agOff);agSel=agOff===0?iso(TODAY):iso(d0);vAccueil()});
+  document.getElementById('agadd').onclick=()=>rdvModal({date:agSel||iso(TODAY)});
+  document.querySelectorAll('[data-rdv]').forEach(b=>b.onclick=()=>rdvMenu(b.dataset.rdv,b.dataset.date))}
+function rdvModal(pre={}){agInit();const L=S.patients.filter(p=>p.statut!=='termine');
+  modal(`<h2>Nouveau rendez-vous</h2><label>Patient</label><select id="rp">${L.map(p=>`<option value="${p.id}" ${pre.pid===p.id?'selected':''}>${esc(nomP(p))}</option>`).join('')}</select>
+  <div class="grid"><div><label>Date</label><input type="date" id="rd" value="${pre.date||iso(TODAY)}"></div><div><label>Heure</label><input type="time" id="rh" value="${pre.h||'17:00'}"></div><div><label>Durée</label><select id="ru">${[30,45,60].map(n=>`<option value="${n}" ${n===45?'selected':''}>${n} min</option>`).join('')}</select></div></div>
+  <label>Répétition</label><div class="chips" id="rf"><button type="button" class="chip on" data-f="0">Une fois</button><button type="button" class="chip" data-f="1">Chaque semaine</button><button type="button" class="chip" data-f="2">Toutes les 2 semaines</button></div>
+  <div id="rendb" style="display:none"><label>Jusqu’au (facultatif)</label><input type="date" id="re"></div>
+  <div class="row" style="margin-top:14px"><button class="p" id="ok">Ajouter</button><button data-close>Annuler</button></div>`,m=>{let f=0;
+   m.querySelectorAll('#rf [data-f]').forEach(b=>b.onclick=()=>{f=+b.dataset.f;m.querySelectorAll('#rf .chip').forEach(x=>x.classList.toggle('on',x===b));m.querySelector('#rendb').style.display=f?'':'none'});
+   m.querySelector('#ok').onclick=()=>{const o={id:uid(),pid:m.querySelector('#rp').value,h:m.querySelector('#rh').value,duree:+m.querySelector('#ru').value};const d=m.querySelector('#rd').value;
+     if(f){S.recurs.push({...o,start:d,freq:f,end:m.querySelector('#re').value||''})}else S.rdv.push({...o,date:d});agSel=d;save();closeM();toast(f?'Rendez-vous récurrent ajouté':'Rendez-vous ajouté');if(!location.hash||location.hash==='#accueil')vAccueil();else go()}})}
+function rdvMenu(id,date){const r=S.recurs.find(x=>x.id===id)||S.rdv.find(x=>x.id===id);if(!r)return;const p=P(r.pid);const rec=S.recurs.includes(r);
+  modal(`<h2>${esc(nomP(p))}</h2><p class="mut" style="margin-top:0">${new Date(date+'T12:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})} · ${r.h} · ${r.duree} min${rec?` · ${r.freq===2?'toutes les 2 semaines':'chaque semaine'}`:''}</p>
+  <div class="mgrid"><button class="p" id="m1">Noter la séance</button><button id="m2">Ouvrir le dossier</button><button id="m3">Annuler ce rendez-vous</button>${rec?'<button id="m4">Arrêter la série</button>':''}</div><div class="row" style="margin-top:12px"><button data-close>Fermer</button></div>`,m=>{
+   m.querySelector('#m1').onclick=()=>{noteDate=date;closeM();location.hash='note-'+p.id};
+   m.querySelector('#m2').onclick=()=>{closeM();location.hash='patients-'+p.id};
+   m.querySelector('#m3').onclick=()=>{if(rec)S.rdvSkip.push(id+'|'+date);else S.rdv=S.rdv.filter(x=>x!==r);save();closeM();toast('Rendez-vous annulé');vAccueil()};
+   const m4=m.querySelector('#m4');if(m4)m4.onclick=()=>{const y=new Date(date+'T12:00');y.setDate(y.getDate()-1);r.end=iso(y);save();closeM();toast('Série arrêtée à partir de ce jour');vAccueil()}})}
 const capBars=list=>`<div class="caps">${list.map(([lab,v,c])=>`<div class="cap"><div class="capt"><div class="capf" style="height:${Math.max(v||0,26)}%;background:${c}"><b>${v==null?'–':v+'%'}</b></div></div><span>${esc(lab)}</span></div>`).join('')}</div>`;
 const CAPC=['var(--p1)','var(--p2)','var(--p3)','var(--p5)'];
 function vAccueil(){
@@ -673,6 +723,7 @@ function vAccueil(){
   const suivis=S.patients.filter(p=>p.statut==='suivi');const nb=todo.reduce((a,t)=>a+t[0],0);
   V(`<div class="hello2"><div><h1>${h<18?'Bonjour':'Bonsoir'}, Léa</h1></div><span class="hbtns"><button class="fondbtn" id="themebtn" aria-label="Changer la couleur"><i class="dotc2"></i></button><button class="fondbtn" id="fondbtn" aria-label="Changer le fond">${ic('image')}</button></span></div>
   ${weekStrip()}
+  ${agendaHtml()}
   <div class="sec"><h2>Ma journée</h2><a href="#seances">Tout voir</a></div>
   <div class="dayrow"><div class="daycard"><h3>Prête pour la journée ?</h3><p>${suivis.length} patients suivis · ${nb} choses à regarder</p><button class="wbtn" data-go="note">+ Nouvelle séance</button><div class="bigs"><b>${S.seances.filter(x=>x.valide&&x.date.slice(0,7)===iso(TODAY).slice(0,7)).length}</b><span>séances validées<br>ce mois-ci</span></div></div><a class="sidecard" href="#patients"><span>Patients</span></a></div>
   <div class="sec"><h2>À faire</h2><a href="#alertes">Tout voir</a></div>
@@ -682,7 +733,7 @@ function vAccueil(){
   <div class="row tadd" style="flex-wrap:nowrap"><input id="nr" placeholder="Ajouter un rappel…"><button id="addr" class="ybtn" style="flex:none">+</button></div></div>`);
   document.querySelectorAll('[data-rp]').forEach(i=>i.onchange=()=>{S.rappels.find(r=>r.id===i.dataset.rp).fait=i.checked;go()});
   document.getElementById('addr').onclick=()=>{const v=document.getElementById('nr').value.trim();if(v){S.rappels.push({id:uid(),t:v,fait:false});go()}};
-  document.getElementById('fondbtn').onclick=fondModal;document.getElementById('themebtn').onclick=themeModal;applyFond();
+  bindAgenda();document.getElementById('fondbtn').onclick=fondModal;document.getElementById('themebtn').onclick=themeModal;applyFond();
 }
 /* ---------- Patients ---------- */
 let qFilter='',sFilter='';
@@ -776,9 +827,10 @@ function vNouveau(){const pre=prefill;prefill={};
     log(`Patient créé : ${nomP(p)}`);save();toast('Fiche créée');location.hash='patients-'+p.id}}
 const TABS=[['infos','Profil'],['objs','Objectifs'],['seances','Séances'],['exos','Exercices'],['bilans','Documents'],['presc','Ordonnances'],['msgs','Messages']];
 function vFiche(id){const p=P(id);if(!p)return V('<p>Patient introuvable.</p>');
-  V(`<a href="#patients" class="mut" style="text-decoration:none">‹ Patients</a><div class="phead2"><span class="pav">${esc(p.prenom[0]+p.nom[0])}</span><h1>${esc(nomP(p))}</h1><p class="mut" style="margin:2px 0 0">${age(p.naiss)} ans${p.classe?` · ${esc(p.classe)}`:''}${p.ecole?` · ${esc(p.ecole)}`:''}</p>${(()=>{const v=progPat(p);return v!=null?`<div class="bignum">${v}%</div><p class="mut" style="margin:0">de progression sur ses objectifs</p>`:''})()}<div class="row" style="justify-content:center;margin-top:12px"><span class="tag ${STAT[p.statut][1]}">${STAT[p.statut][0]}</span>${p.payeur?`<span class="tag">${esc(p.payeur)}</span>`:''}</div></div><div class="sheet">${suiviBox(p)}
+  V(`<a href="#patients" class="mut" style="text-decoration:none">‹ Patients</a><div class="phead2"><span class="pav">${esc(p.prenom[0]+p.nom[0])}</span><h1>${esc(nomP(p))}</h1><p class="mut" style="margin:2px 0 0">${age(p.naiss)} ans${p.classe?` · ${esc(p.classe)}`:''}${p.ecole?` · ${esc(p.ecole)}`:''}</p>${(()=>{const v=progPat(p);return v!=null?`<div class="bignum">${v}%</div><p class="mut" style="margin:0">de progression sur ses objectifs</p>`:''})()}<div class="row" style="justify-content:center;margin-top:12px"><button class="planbtn" id="planbtn">+ Rendez-vous</button><span class="tag ${STAT[p.statut][1]}">${STAT[p.statut][0]}</span>${p.payeur?`<span class="tag">${esc(p.payeur)}</span>`:''}</div></div><div class="sheet">${suiviBox(p)}
   <div class="tabs" role="tablist">${TABS.map(([k,t])=>`<button data-tab="${k}" class="${tab===k?'on':''}">${t}</button>`).join('')}</div><div id="tc"></div></div>`);
   document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;vFiche(id)});
+  document.getElementById('planbtn').onclick=()=>rdvModal({pid:id});
   ({infos:tInfos,presc:tPresc,bilans:tDocs,objs:tObjs,seances:tSeances,exos:tExos,msgs:tMsgs}[tab])(p);
 }
 const T=h=>document.getElementById('tc').innerHTML=h;
@@ -854,7 +906,7 @@ function vNote(pid,sid){
     V(`<a href="#seances" class="mut" style="text-decoration:none">‹ Séances</a><h1 style="margin-top:8px">Nouvelle séance</h1><p class="mut">Pour qui ?</p><div class="grid" style="margin-top:12px">${L.map(p=>`<a class="card who-row" href="#note-${p.id}" style="text-decoration:none;color:inherit">${av(p)}<div><b>${esc(nomP(p))}</b><br><span class="mut">${age(p.naiss)} ans</span></div></a>`).join('')}</div>`);return}
   const p=P(pid);if(!p)return V('<p>Patient introuvable.</p>');
   let se=sid&&S.seances.find(x=>x.id===sid);const isNew=!se;
-  se=se||{id:uid(),pid,date:iso(TODAY),objs:[],outils:[],evals:{},brut:'',progres:'',diff:'',suite:'',resume:'',prive:'',valide:false,partage:false};
+  se=se||{id:uid(),pid,date:noteDate||iso(TODAY),objs:[],outils:[],evals:{},brut:'',progres:'',diff:'',suite:'',resume:'',prive:'',valide:false,partage:false};
   se.evals=se.evals||{};let added=!isNew;
   const C=S.objs.filter(o=>o.pid===pid&&o.type==='c');
   const outils=S.outils.filter(o=>!o.archive&&(!o.pid||o.pid===pid));
@@ -873,7 +925,7 @@ function vNote(pid,sid){
    <label class="chk" style="color:var(--ink)"><input type="checkbox" id="ss" ${se.partage?'checked':''}> Partager avec la famille</label></details>
   <details class="card" style="margin-top:14px" ${se.prive?'open':''}><summary><b>Notes privées</b> <span class="mut">(jamais partagées)</span></summary><textarea id="sp" style="margin-top:10px;min-height:80px">${esc(se.prive)}</textarea></details>
   <div class="savebar"><span class="mut" id="auto">Enregistrement automatique</span><button id="sv">Enregistrer</button><button class="p" id="val">Valider</button></div>`);
-  const g=id=>document.getElementById(id);
+  noteDate=null;const g=id=>document.getElementById(id);
   const sync=()=>{if(!g('sd'))return;se.date=g('sd').value;['brut:sb','progres:pg','diff:df','suite:su','resume:sr','prive:sp'].forEach(x=>{const[k,i]=x.split(':');se[k]=g(i).value});se.partage=g('ss').checked;if(!added){S.seances.push(se);added=true}save();if(g('auto'))g('auto').textContent='Enregistré à '+new Date().toLocaleTimeString('fr-FR').slice(0,5)};
   ['sb','pg','df','su','sr','sp'].forEach(i=>g(i).oninput=()=>{clearTimeout(g(i)._t);g(i)._t=setTimeout(sync,600)});g('sd').onchange=sync;g('ss').onchange=sync;
   const sumUp=()=>{const L=C.filter(o=>se.objs.includes(o.id));const vs=L.map(o=>lvVal(se.evals[o.id]||o.niv)).filter(v=>v!=null);g('objsum').innerHTML=`<div class="sumring">${ring(vs.length?Math.round(vs.reduce((a,b)=>a+b,0)/vs.length):null,true)}<small>${L.length} travaillé${L.length>1?'s':''}</small></div>`};
