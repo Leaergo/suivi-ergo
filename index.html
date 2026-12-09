@@ -730,7 +730,7 @@ function gridHtml(days,vue){const PX=vue==='jour'?52:46;const hrs=[...Array(H1-H
    <div class="gbody"><div class="ghrs">${hrs.map(h=>`<div style="height:${PX}px">${h}h</div>`).join('')}</div>${days.map(col).join('')}</div></div>
    <div class="glegend">${Object.values(RTYPE).map(t=>`<span><i style="background:${t[1]};box-shadow:inset 0 0 0 1px ${t[2]}33"></i>${t[0]}${t[0]==='Autre'?' RDV':'s'}</span>`).join('')}</div>`}
 function agendaHtml(){const k=agSel||iso(TODAY);const vue=S.reglages.agView||'jour';
-  const head=`<div class="aghead"><b>Planning</b><div class="row" style="gap:8px;flex-wrap:nowrap"><div class="seg"><button type="button" class="${vue==='jour'?'on':''}" data-vue="jour">Jour</button><button type="button" class="${vue==='semaine'?'on':''}" data-vue="semaine">Semaine</button></div><button class="ybtn agadd" id="agadd" aria-label="Ajouter un rendez-vous">+</button></div></div>`;
+  const head=`<div class="aghead"><b></b><div class="row" style="gap:8px;flex-wrap:nowrap"><div class="seg"><button type="button" class="${vue==='jour'?'on':''}" data-vue="jour">Jour</button><button type="button" class="${vue==='semaine'?'on':''}" data-vue="semaine">Semaine</button></div><button class="ybtn agadd" id="agadd" aria-label="Ajouter un rendez-vous">+</button></div></div>`;
   let days=[k];if(vue==='semaine'){const d0=new Date(TODAY);d0.setDate(d0.getDate()-((d0.getDay()+6)%7)+7*agOff);days=[...Array(7)].map((_,i)=>{const x=new Date(d0);x.setDate(d0.getDate()+i);return iso(x)}).filter((kk,i)=>i<5||rdvsOn(kk).length)}
   return`<div class="agenda">${head}${gridHtml(days,vue)}</div>`}
 function bindAgenda(){document.querySelectorAll('[data-vue]').forEach(b=>b.onclick=()=>{S.reglages.agView=b.dataset.vue;save();vAccueil()});
@@ -763,10 +763,11 @@ function vAccueil(){
   const todo=[[c.seances,'Notes à terminer','Séances pas encore complétées','seances','Séances','pink'],[c.messages,'Messages non lus','Des familles vous ont écrit','messages','Familles','lav'],[al.length,'Ordonnances','À vérifier ou renouveler','alertes','Prescriptions','yel'],[pcoAlerts().length,'Forfait PCO','Bientôt terminé','alertes','PCO','beige'],[br.length,'Brouillons','Bilans et courriers en cours','bilans','Rédaction','green'],[c.dispo,'Premiers rendez-vous','Demandes à valider','dispo','Nouveaux','lav']].filter(t=>t[0]);
   const suivis=S.patients.filter(p=>p.statut==='suivi');const nb=todo.reduce((a,t)=>a+t[0],0);
   V(`<div class="hello2"><div><h1>${h<18?'Bonjour':'Bonsoir'}, Léa</h1></div><span class="hbtns"><button class="fondbtn" id="themebtn" aria-label="Changer la couleur"><i class="dotc2"></i></button><button class="fondbtn" id="fondbtn" aria-label="Changer le fond">${ic('image')}</button></span></div>
-  ${weekStrip()}
-  ${agendaHtml()}
   <div class="sec"><h2>Ma journée</h2><a href="#seances">Tout voir</a></div>
   <div class="dayrow"><div class="daycard"><h3>Prête pour la journée ?</h3><p>${suivis.length} patients suivis · ${nb} choses à regarder</p><button class="wbtn" data-go="note">+ Nouvelle séance</button><div class="bigs"><b>${S.seances.filter(x=>x.valide&&x.date.slice(0,7)===iso(TODAY).slice(0,7)).length}</b><span>séances validées<br>ce mois-ci</span></div></div><a class="sidecard" href="#patients"><span>Patients</span></a></div>
+  <div class="sec" style="margin-bottom:0"><h2>Planning</h2></div>
+  ${weekStrip()}
+  ${agendaHtml()}
   <div class="sec"><h2>À faire</h2><a href="#alertes">Tout voir</a></div>
   <div class="todo2">${todo.map((t,k)=>`<a class="trow" href="#${t[3]}"><span class="tck" style="--c:var(--p${k%5+1})"></span><span class="ttx"><b>${t[1]}</b><small>${t[2]}</small></span><span class="tcount">${t[0]}</span><span class="tgo">›</span></a>`).join('')}
 
