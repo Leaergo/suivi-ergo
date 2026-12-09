@@ -497,6 +497,24 @@ body.fam nav a.on{background:#344b3a!important;color:#f1ebdd!important}
 .agd .agrow{border-top:0!important;padding:8px 0}.agd .agrow:first-of-type{margin-top:0}
 .agnone{margin:2px 0 6px;color:var(--mut);font-size:13px}
 </style>
+<style>
+/* Planning en grille horaire */
+.aghead b{font-size:18px;font-weight:600}
+.grid2{margin-top:14px}
+.ghead{display:grid;grid-template-columns:38px repeat(var(--n),minmax(0,1fr));gap:4px;margin-bottom:6px}
+.gdh{background:none!important;border:0!important;min-height:0;padding:4px 0;font-size:13px;color:var(--ink);text-transform:capitalize;display:grid;justify-items:center;gap:2px;font-weight:500}
+.gdh i{font-style:normal;font-weight:700;font-size:15px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center}
+.gdh.today i{background:var(--yel);color:var(--accink)}.jour .gdh{font-size:15px;font-weight:600}
+.gbody{display:grid;grid-template-columns:38px repeat(var(--n),minmax(0,1fr));gap:4px;position:relative}
+.ghrs div{font-size:12px;color:var(--mut);transform:translateY(-7px);text-align:right;padding-right:6px}
+.gcol{position:relative;border-left:1px solid var(--line)}.gcol.today{background:color-mix(in srgb,var(--yel) 7%,transparent)}
+.gcell{border-top:1px solid var(--line)}
+.gev{position:absolute;left:3px;right:3px;border:0!important;border-radius:10px!important;padding:5px 7px;min-height:0;text-align:left;display:block;overflow:hidden;font-size:12.5px;line-height:1.2}
+.gev b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gev small{display:block;opacity:.85;font-size:11px;margin-top:2px}
+.jour .gev{padding:7px 10px;font-size:14px}.jour .gev small{font-size:12px}
+.glegend{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:14px;font-size:13.5px;color:var(--mut)}
+.glegend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+</style>
 <div id="pop"></div>
 <script>
 {
@@ -695,7 +713,7 @@ function fondModal(){const op=S.reglages.fondOpacite??.45;
 // ---------- Agenda ----------
 let agSel=null,agOff=0,noteDate=null;
 function agInit(){if(S.recurs)return;const t=new Date(TODAY);const mon=new Date(t);mon.setDate(t.getDate()-((t.getDay()+6)%7));const d=k=>{const x=new Date(mon);x.setDate(mon.getDate()+k);return iso(x)};
-  S.recurs=[{id:uid(),pid:'p1',start:d(1),h:'17:00',duree:45,freq:1},{id:uid(),pid:'p2',start:d(2),h:'10:00',duree:45,freq:2},{id:uid(),pid:'p3',start:d(3),h:'14:30',duree:60,freq:1}];S.rdv=[];S.rdvSkip=[]}
+  S.recurs=[{id:uid(),pid:'p1',start:d(1),h:'17:00',duree:45,freq:1},{id:uid(),pid:'p2',start:d(2),h:'10:00',duree:45,freq:2},{id:uid(),pid:'p3',start:d(3),h:'14:30',duree:60,freq:1}];S.rdv=[{id:uid(),pid:'p4',date:d(4),h:'9:00',duree:90,type:'bilan'}];S.rdvSkip=[]}
 function rdvsOn(k){agInit();const out=[];const day=new Date(k+'T12:00');
   for(const r of S.recurs){if(k<r.start||(r.end&&k>r.end))continue;const diff=Math.round((day-new Date(r.start+'T12:00'))/864e5);if(diff%(7*r.freq)===0&&!S.rdvSkip.includes(r.id+'|'+k))out.push({...r,date:k,rec:true})}
   for(const r of S.rdv)if(r.date===k)out.push(r);
@@ -703,16 +721,18 @@ function rdvsOn(k){agInit();const out=[];const day=new Date(k+'T12:00');
 function weekStrip(){const d0=new Date(TODAY);const dow=(d0.getDay()+6)%7;d0.setDate(d0.getDate()-dow+7*agOff);const sel=agSel||iso(TODAY);
   const mois=d0.toLocaleDateString('fr-FR',{month:'long',year:'numeric'});
   return`<div class="weekhead"><button class="wnav" data-wk="-1" aria-label="Semaine précédente">‹</button><span>${agOff===0?'Cette semaine':mois}</span><button class="wnav" data-wk="1" aria-label="Semaine suivante">›</button></div><div class="week">${['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'].map((n,i)=>{const d=new Date(d0);d.setDate(d0.getDate()+i);const k=iso(d);const on=k===sel;const n2=rdvsOn(k).length;return`<button type="button" class="wd ${on?'on':''} ${k===iso(TODAY)?'today':''}" data-day="${k}"><small>${n}</small><span>${d.getDate()}</span><em>${n2?'•'.repeat(Math.min(n2,3)):''}</em></button>`}).join('')}</div>`}
-const rdvRow=(r,k)=>{const p=P(r.pid);return`<button type="button" class="agrow" data-rdv="${r.id}" data-date="${k}"><span class="agh">${r.h}<small>${r.duree} min</small></span><span class="agbar"></span><span class="agtx"><b>${esc(nomP(p))}</b><small>${r.rec?(r.freq===2?'Toutes les 2 semaines':'Chaque semaine'):'Rendez-vous ponctuel'}</small></span><span class="tgo">›</span></button>`};
-function agendaHtml(){const k=agSel||iso(TODAY);const vue=S.reglages.agView||'jour';const d=new Date(k+'T12:00');
-  const head=`<div class="aghead"><div class="seg"><button type="button" class="${vue==='jour'?'on':''}" data-vue="jour">Jour</button><button type="button" class="${vue==='semaine'?'on':''}" data-vue="semaine">Semaine</button></div><button class="ybtn agadd" id="agadd" aria-label="Ajouter un rendez-vous">+</button></div>`;
-  if(vue==='semaine'){const d0=new Date(TODAY);d0.setDate(d0.getDate()-((d0.getDay()+6)%7)+7*agOff);let tot=0;
-    const days=[...Array(7)].map((_,i)=>{const x=new Date(d0);x.setDate(d0.getDate()+i);const kk=iso(x);const L=rdvsOn(kk);tot+=L.length;
-      return`<div class="agd ${kk===iso(TODAY)?'today':''}"><button type="button" class="agdh" data-goday="${kk}"><b>${x.toLocaleDateString('fr-FR',{weekday:'long'})}</b> <span>${x.getDate()} ${x.toLocaleDateString('fr-FR',{month:'short'})}</span><em>${L.length?L.length+' rdv':''}</em></button>${L.map(r=>rdvRow(r,kk)).join('')||'<p class="agnone">Libre</p>'}</div>`}).join('');
-    return`<div class="agenda">${head}<p class="mut" style="margin:8px 0 0;font-size:13px">${tot} rendez-vous cette semaine</p>${days}</div>`}
-  const L=rdvsOn(k);
-  return`<div class="agenda">${head}<b class="agday" style="display:block;margin-top:10px">${k===iso(TODAY)?'Aujourd’hui':d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}</b>
-  ${L.map(r=>rdvRow(r,k)).join('')||'<p class="mut" style="margin:10px 0 4px">Aucun rendez-vous ce jour-là.</p>'}</div>`}
+const RTYPE={seance:['Séance','#dde6d3','#3f5a34'],bilan:['Bilan','#efdfc3','#6b4e1f'],autre:['Autre','#e6dff1','#4b3f7a']};
+const H0=8,H1=19;
+function gridHtml(days,vue){const PX=vue==='jour'?52:46;const hrs=[...Array(H1-H0)].map((_,i)=>H0+i);
+  const col=k=>{const L=rdvsOn(k);return`<div class="gcol ${k===iso(TODAY)?'today':''}">${hrs.map(()=>`<div class="gcell" style="height:${PX}px"></div>`).join('')}${L.map(r=>{const [hh,mm]=r.h.split(':').map(Number);const top=((hh-H0)+mm/60)*PX;const ht=Math.max(r.duree/60*PX-4,22);const t=RTYPE[r.type||'seance'];const p=P(r.pid);
+      return`<button type="button" class="gev" data-rdv="${r.id}" data-date="${k}" style="top:${top+2}px;height:${ht}px;background:${t[1]};color:${t[2]}">${vue==='jour'&&ht<48?`<b>${esc(nomP(p))} <small style="display:inline">· ${r.h} · ${t[0]}</small></b>`:`<b>${esc(vue==='jour'?nomP(p):p.prenom)}</b>${ht>34?`<small>${r.h}${vue==='jour'?' · '+t[0]:''}</small>`:''}`}</button>`}).join('')}</div>`};
+  return`<div class="grid2 ${vue}" style="--n:${days.length}"><div class="ghead"><span></span>${days.map(k=>{const d=new Date(k+'T12:00');return`<button type="button" class="gdh ${k===iso(TODAY)?'today':''}" data-goday="${k}">${vue==='jour'?d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}):d.toLocaleDateString('fr-FR',{weekday:'short'})}${vue==='semaine'?`<i>${d.getDate()}</i>`:''}</button>`}).join('')}</div>
+   <div class="gbody"><div class="ghrs">${hrs.map(h=>`<div style="height:${PX}px">${h}h</div>`).join('')}</div>${days.map(col).join('')}</div></div>
+   <div class="glegend">${Object.values(RTYPE).map(t=>`<span><i style="background:${t[1]};box-shadow:inset 0 0 0 1px ${t[2]}33"></i>${t[0]}${t[0]==='Autre'?' RDV':'s'}</span>`).join('')}</div>`}
+function agendaHtml(){const k=agSel||iso(TODAY);const vue=S.reglages.agView||'jour';
+  const head=`<div class="aghead"><b>Planning</b><div class="row" style="gap:8px;flex-wrap:nowrap"><div class="seg"><button type="button" class="${vue==='jour'?'on':''}" data-vue="jour">Jour</button><button type="button" class="${vue==='semaine'?'on':''}" data-vue="semaine">Semaine</button></div><button class="ybtn agadd" id="agadd" aria-label="Ajouter un rendez-vous">+</button></div></div>`;
+  let days=[k];if(vue==='semaine'){const d0=new Date(TODAY);d0.setDate(d0.getDate()-((d0.getDay()+6)%7)+7*agOff);days=[...Array(7)].map((_,i)=>{const x=new Date(d0);x.setDate(d0.getDate()+i);return iso(x)}).filter((kk,i)=>i<5||rdvsOn(kk).length)}
+  return`<div class="agenda">${head}${gridHtml(days,vue)}</div>`}
 function bindAgenda(){document.querySelectorAll('[data-vue]').forEach(b=>b.onclick=()=>{S.reglages.agView=b.dataset.vue;save();vAccueil()});
   document.querySelectorAll('[data-goday]').forEach(b=>b.onclick=()=>{agSel=b.dataset.goday;S.reglages.agView='jour';save();vAccueil()});document.querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>{agSel=b.dataset.day;vAccueil()});
   document.querySelectorAll('[data-wk]').forEach(b=>b.onclick=()=>{agOff+=+b.dataset.wk;const d0=new Date(TODAY);d0.setDate(d0.getDate()-((d0.getDay()+6)%7)+7*agOff);agSel=agOff===0?iso(TODAY):iso(d0);vAccueil()});
@@ -720,12 +740,14 @@ function bindAgenda(){document.querySelectorAll('[data-vue]').forEach(b=>b.oncli
   document.querySelectorAll('[data-rdv]').forEach(b=>b.onclick=()=>rdvMenu(b.dataset.rdv,b.dataset.date))}
 function rdvModal(pre={}){agInit();const L=S.patients.filter(p=>p.statut!=='termine');
   modal(`<h2>Nouveau rendez-vous</h2><label>Patient</label><select id="rp">${L.map(p=>`<option value="${p.id}" ${pre.pid===p.id?'selected':''}>${esc(nomP(p))}</option>`).join('')}</select>
-  <div class="grid"><div><label>Date</label><input type="date" id="rd" value="${pre.date||iso(TODAY)}"></div><div><label>Heure</label><input type="time" id="rh" value="${pre.h||'17:00'}"></div><div><label>Durée</label><select id="ru">${[30,45,60].map(n=>`<option value="${n}" ${n===45?'selected':''}>${n} min</option>`).join('')}</select></div></div>
+  <div class="grid"><div><label>Date</label><input type="date" id="rd" value="${pre.date||iso(TODAY)}"></div><div><label>Heure</label><input type="time" id="rh" value="${pre.h||'17:00'}"></div><div><label>Durée</label><select id="ru">${[30,45,60,90,120].map(n=>`<option value="${n}" ${n===45?'selected':''}>${n} min</option>`).join('')}</select></div></div>
+  <label>Type</label><div class="chips" id="rt">${Object.entries(RTYPE).map(([k,t],i)=>`<button type="button" class="chip ${i===0?'on':''}" data-t="${k}">${t[0]}</button>`).join('')}</div>
   <label>Répétition</label><div class="chips" id="rf"><button type="button" class="chip on" data-f="0">Une fois</button><button type="button" class="chip" data-f="1">Chaque semaine</button><button type="button" class="chip" data-f="2">Toutes les 2 semaines</button></div>
   <div id="rendb" style="display:none"><label>Jusqu’au (facultatif)</label><input type="date" id="re"></div>
   <div class="row" style="margin-top:14px"><button class="p" id="ok">Ajouter</button><button data-close>Annuler</button></div>`,m=>{let f=0;
+   let ty='seance';m.querySelectorAll('#rt [data-t]').forEach(b=>b.onclick=()=>{ty=b.dataset.t;m.querySelectorAll('#rt .chip').forEach(x=>x.classList.toggle('on',x===b))});
    m.querySelectorAll('#rf [data-f]').forEach(b=>b.onclick=()=>{f=+b.dataset.f;m.querySelectorAll('#rf .chip').forEach(x=>x.classList.toggle('on',x===b));m.querySelector('#rendb').style.display=f?'':'none'});
-   m.querySelector('#ok').onclick=()=>{const o={id:uid(),pid:m.querySelector('#rp').value,h:m.querySelector('#rh').value,duree:+m.querySelector('#ru').value};const d=m.querySelector('#rd').value;
+   m.querySelector('#ok').onclick=()=>{const o={id:uid(),pid:m.querySelector('#rp').value,h:m.querySelector('#rh').value,duree:+m.querySelector('#ru').value,type:ty};const d=m.querySelector('#rd').value;
      if(f){S.recurs.push({...o,start:d,freq:f,end:m.querySelector('#re').value||''})}else S.rdv.push({...o,date:d});agSel=d;save();closeM();toast(f?'Rendez-vous récurrent ajouté':'Rendez-vous ajouté');if(!location.hash||location.hash==='#accueil')vAccueil();else go()}})}
 function rdvMenu(id,date){const r=S.recurs.find(x=>x.id===id)||S.rdv.find(x=>x.id===id);if(!r)return;const p=P(r.pid);const rec=S.recurs.includes(r);
   modal(`<h2>${esc(nomP(p))}</h2><p class="mut" style="margin-top:0">${new Date(date+'T12:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})} · ${r.h} · ${r.duree} min${rec?` · ${r.freq===2?'toutes les 2 semaines':'chaque semaine'}`:''}</p>
