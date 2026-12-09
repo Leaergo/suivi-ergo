@@ -11,14 +11,14 @@
 <meta name="apple-mobile-web-app-title" content="Suivi ergo">
 <meta name="theme-color" content="#f1e9de">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&family=Allura&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: calme, naturel — olive, sable, taupe, ivoire ; rose réservé à ce qui doit se voir
    IDEA: le classeur de suivi du cabinet, onglets intercalaires par patient
    PICTURE: l'outil lui-même ; barres de progression pondérées des objectifs
    COLOUR and TYPE: sarcelle profond #134e4a, fond blanc cassé froid, corail #e0674a pour ce qui demande action ; Figtree
    LAYOUT: menu latéral + zone de travail ; sur mobile, menu en barre défilante */
-:root{color-scheme:light dark;--bg:light-dark(#f1e9de,#1c1916);--card:light-dark(#fbf7f1,#27231e);--ink:light-dark(#3e3128,#efe6da);--mut:light-dark(#8a7464,#ab9a8a);--line:light-dark(#e3d6c6,#3a332b);--teal:light-dark(#6c7055,#b6ba99);--tealbg:light-dark(#e6e3d4,#2e3025);--cor:light-dark(#a8716d,#dca6a2);--corbg:light-dark(#f1e0dc,#3c2a28);--ok:light-dark(#6c7055,#b6ba99);--okbg:light-dark(#e6e3d4,#2e3025);--side:light-dark(#3e3128,#14110e);--sand:light-dark(#dbc8b2,#4a4134);--rose:light-dark(#f1e0dc,#3c2a28);--sage:light-dark(#6c7055,#b6ba99);--sagebg:light-dark(#e6e3d4,#2e3025);--blush:light-dark(#a8716d,#dca6a2);--blushbg:light-dark(#f1e0dc,#3c2a28);--terra:light-dark(#7b5b46,#c9a68c);--terrabg:light-dark(#e9dccd,#3a2f26);--sh:0 12px 30px light-dark(#3e312814,#0008)}
+:root{color-scheme:light dark;--bg:light-dark(#f2eee7,#191a16);--card:light-dark(#fbf9f5,#24251f);--ink:light-dark(#22261d,#eceae3);--mut:light-dark(#8a8678,#a7a495);--line:light-dark(#e6e1d6,#34352d);--teal:light-dark(#4b5139,#b9bf9c);--tealbg:light-dark(#e4e6da,#2c2f24);--cor:light-dark(#b07a74,#dca6a2);--corbg:light-dark(#f3e4e1,#3c2a28);--ok:light-dark(#4b5139,#b9bf9c);--okbg:light-dark(#e4e6da,#2c2f24);--side:light-dark(#3f4430,#14150f);--sand:light-dark(#d8ccbb,#4a4436);--rose:light-dark(#f3e4e1,#3c2a28);--sage:light-dark(#77795f,#b9bf9c);--sagebg:light-dark(#dfe2d4,#2c2f24);--blush:light-dark(#b07a74,#dca6a2);--blushbg:light-dark(#f3e4e1,#3c2a28);--terra:light-dark(#7a5c48,#c9a68c);--terrabg:light-dark(#ece4d8,#3a2f26);--glass:light-dark(#ffffff8c,#2a2b24b0);--sh:0 10px 30px light-dark(#2a2a1a12,#0008)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -68,7 +68,7 @@ main{padding:clamp(18px,3vw,36px);max-width:1080px;width:100%}
 <div class="app">
 <nav id="nav" aria-label="Navigation principale"></nav>
 <main>
-<div class="topbar"><a class="home-brand" href="#accueil">Léa · Ergothérapie</a><span class="demo">Démo</span></div>
+<div class="topbar"><span class="demo">Démo · patients fictifs</span></div>
 <div id="view"><h1>Chargement…</h1></div>
 </main>
 </div>
@@ -122,99 +122,102 @@ details.card>summary{cursor:pointer;list-style:none;min-height:28px}details.card
 .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--teal);color:light-dark(#fff,#0e1716);padding:10px 18px;border-radius:12px;font-weight:600;z-index:10}
 </style>
 <style>
-/* ——— Style éditorial, dans l'esprit d'« Une archi en voyage » ——— */
-h1,h2,.serif{font-family:'Cormorant Garamond',Georgia,serif;font-weight:400;letter-spacing:-.01em}
-h1{font-size:44px;line-height:1}h2{font-size:30px;line-height:1.05}h3{font-weight:500}
-.eb{margin:0;font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(--terra);font-weight:500}
-.eb.lnk{color:var(--teal);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px;letter-spacing:.24em}
-.home-brand{font-size:10px;letter-spacing:.38em;text-transform:uppercase;color:var(--teal);font-weight:500;text-decoration:none}
-button{border-radius:99px;font-size:14px}button.p,.btnp{border-radius:99px}
-.card{border:0;border-radius:22px;box-shadow:var(--sh)}
-.tag{border-radius:2px;letter-spacing:.14em;text-transform:uppercase;font-size:10px;padding:4px 8px}
-.home{max-width:620px}
-.home-hello{padding:18px 4px 0;position:relative;z-index:3}
-.home-hello h1{margin:10px 0 0;font-size:54px;line-height:.98}
-.home-hello .eb::first-letter{text-transform:uppercase}
-.hand{font-family:Allura,'Cormorant Garamond',serif;font-size:1.32em;line-height:.9;color:var(--terra);display:inline-block;padding:0 .15em .25em 0;margin-bottom:-.35em}
-@keyframes handwrite{from{clip-path:inset(-30% 100% -60% -5%)}to{clip-path:inset(-30% -5% -60% -5%)}}
-.hand{animation:handwrite 1.8s cubic-bezier(.45,.05,.35,1) .3s both}
-.home-une{position:relative;margin-top:26px;padding-bottom:70px}
-.une-photo{position:relative;width:84%;aspect-ratio:4/4.4;border-radius:4px 140px 4px 4px;overflow:hidden;background:linear-gradient(160deg,var(--sand),var(--terrabg))}
-.leafbig{position:absolute;right:6%;top:8%;width:52%;height:auto;fill:none;stroke:var(--terra);stroke-width:.8;opacity:.5}
-.une-stat{position:absolute;left:22px;top:24px;display:grid;gap:2px}.une-stat b{font:400 88px/1 'Cormorant Garamond',serif;color:var(--ink)}
-.une-card{position:absolute;right:0;bottom:0;width:62%;background:var(--teal);color:#f4eee4;padding:22px 20px;border-radius:22px;box-shadow:var(--sh)}
-.une-card .eb{color:#e3dcc8}.une-title{margin:8px 0 0;font:400 30px/1 'Cormorant Garamond',serif}.une-sub{margin:10px 0 0;font-size:12px;color:#e3dcc8}
-.une-btn{margin-top:14px;min-height:38px;padding:0 16px;border:1px solid #f4eee499;border-radius:99px;background:none;color:#f4eee4;font-size:12px}
-.home-section{display:flex;justify-content:space-between;align-items:flex-end;padding:44px 4px 16px}.home-section h2{margin:6px 0 0;font-size:34px}
-.todo-list{border-top:1px solid var(--line)}.todo{border-bottom:1px solid var(--line);padding:14px 2px}
-.todo .num{width:auto;height:auto;background:none!important;border-radius:0;font:400 34px/1 'Cormorant Garamond',serif;color:var(--cor)!important;min-width:36px}
-.carnet-row{position:relative;min-height:250px;margin-bottom:18px;cursor:pointer}
-.carnet-photo{position:absolute;left:0;top:0;width:60%;height:230px;border-radius:26px;overflow:hidden;background:linear-gradient(160deg,var(--sand),var(--terrabg));display:grid;place-items:center}
-.carnet-row:nth-of-type(3n+2) .carnet-photo{background:linear-gradient(160deg,var(--tealbg),var(--sand))}
-.ini{font:400 92px/1 'Cormorant Garamond',serif;color:var(--card);letter-spacing:.02em;opacity:.95}
-.carnet-card{position:absolute;right:0;top:70px;width:52%;padding:18px;display:grid;gap:4px;border-radius:22px;background:light-dark(#fbf7f1b8,#27231ec0);-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2);border:1px solid light-dark(#fbf7f1d0,#3a332b);box-shadow:var(--sh)}
-.carnet-row.alt .carnet-photo{left:auto;right:0}.carnet-row.alt .carnet-card{right:auto;left:0}
-.carnet-n{font:400 34px/1 'Cormorant Garamond',serif;color:var(--ink)}
-.carnet-name{font:400 27px/1.02 'Cormorant Garamond',serif;margin-top:4px}
-.carnet-sub{font-size:12px;color:var(--mut);margin-top:2px}.carnet-sub.alert{color:var(--cor);font-weight:500}
-.rappels{background:var(--card);border-radius:22px;padding:8px 18px 16px;border-left:3px solid var(--cor);box-shadow:var(--sh)}
-.rp{color:var(--ink);margin:0;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
-.prow{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:12px;align-items:center;padding:16px 2px;border-bottom:1px solid var(--line);cursor:pointer}
-.prow .pname{font:400 26px/1.1 'Cormorant Garamond',serif}.prow .go{color:var(--mut)}
-#pl{border-top:1px solid var(--line);margin-top:6px}
-.dest-head{position:relative;margin:10px 0 18px}
-.dest-cover{height:220px;border-radius:4px 120px 4px 4px;background:linear-gradient(160deg,var(--sand),var(--terrabg));display:grid;place-items:center end;padding-right:12%}
-.dest-cover .ini{font-size:120px}
-.dest-title-card{position:relative;margin:-80px 40px 0 0;background:var(--teal);color:#f4eee4;padding:20px 22px 22px;border-radius:0 22px 22px 0}
-.dest-title-card .eb{color:#e3dcc8}.dest-title-card h1{margin:8px 0 0;font-size:46px;line-height:.95;color:#f8f3ea}
-.tabs button{border-radius:2px;border:1px solid var(--sand);background:transparent;box-shadow:none;color:var(--ink);font-size:11px;letter-spacing:.18em;text-transform:uppercase;min-height:40px}
+/* ——— Style doux et lumineux : verre dépoli, grands titres, illustration (d'après les maquettes) ——— */
+body{background:radial-gradient(120% 60% at 85% -10%,light-dark(#fffdf8,#26271f) 0%,transparent 60%),radial-gradient(90% 50% at -10% 30%,light-dark(#e9e4d7,#1e1f19) 0%,transparent 60%),var(--bg);background-attachment:fixed}
+h1,h2,.serif{font-family:'Instrument Serif',Georgia,serif;font-weight:400;letter-spacing:-.01em}
+h1{font-size:44px;line-height:1}h2{font-size:26px;line-height:1.1;margin:0}h3{font-weight:500}
+button{border-radius:16px;font-weight:500}button.p,.btnp{border-radius:16px;background:var(--teal);border-color:var(--teal)}
+button.dark{background:var(--ink);color:light-dark(#fbf9f5,#191a16);border-color:var(--ink);border-radius:99px;padding:0 20px;min-height:44px;display:inline-flex;align-items:center;gap:10px}button.dark.sm{padding:0;width:46px;justify-content:center;flex:none}
+input,select,textarea{border-radius:14px;background:var(--glass);border-color:light-dark(#ffffffc0,#3a3b33)}
+.card,.glass{background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);border:1px solid light-dark(#ffffffd9,#3a3b33);border-radius:26px;box-shadow:var(--sh)}
+.tag{border-radius:99px}.chip{border-radius:99px}.chip.on{background:var(--ink);border-color:var(--ink);color:var(--card)}
+.topbar{display:none}@media(max-width:800px){.topbar{display:flex;justify-content:flex-start;margin:0 0 10px}}
+.demo{font-size:10.5px}
+/* Accueil */
+.hello{display:flex;justify-content:space-between;align-items:flex-start;padding:6px 2px 0}
+.hello .hi{font:400 26px/1.1 'Instrument Serif',serif;margin:0}.hello h1{font-size:54px;margin:0}.hello .sub{margin:8px 0 0;font-size:15px;line-height:1.35}
+.me{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--tealbg);color:var(--teal);font:400 26px 'Instrument Serif',serif;border:2px solid #fff;box-shadow:var(--sh)}
+.herocard{position:relative;margin-top:22px;border-radius:30px;overflow:hidden;min-height:230px;box-shadow:var(--sh);border-top-left-radius:60px}
+.herocard .scene{position:absolute;inset:0;width:100%;height:100%}
+.hc-in{position:relative;padding:28px 24px}.hc-in h2{font-size:38px;line-height:1;color:#2a2c20;max-width:60%}
+.hc-in .dark{margin-top:18px;background:#22261d;color:#f5f1ea;border-color:#22261d}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
+.tile{display:grid;justify-items:center;gap:8px;text-decoration:none;color:var(--ink);font-size:12.5px}
+.tile span{width:100%;aspect-ratio:1;max-width:76px;border-radius:22px;display:grid;place-items:center;background:var(--glass);border:1px solid light-dark(#ffffffd9,#3a3b33);box-shadow:var(--sh)}
+.tile .ic{width:24px;height:24px;stroke:var(--teal);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.plan-card{margin-top:20px;padding:20px;border-radius:28px;background:var(--card);box-shadow:var(--sh)}
+.plus{width:38px;height:38px;border-radius:50%;background:var(--bg);display:grid;place-items:center;color:var(--ink);flex:none}.plus .ic{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8}
+.pbar{height:7px;border-radius:9px;background:var(--line);margin:14px 0 6px;overflow:hidden}.pbar i{display:block;height:100%;background:var(--teal);border-radius:9px}.pbar.thin{height:5px;margin-top:10px}
+.tl{position:relative;margin-top:8px}.tl:before{content:'';position:absolute;left:11px;top:18px;bottom:18px;width:1px;background:var(--line)}
+.tli{position:relative;display:flex;align-items:center;gap:14px;padding:11px 0;text-decoration:none;color:var(--ink);margin:0;cursor:pointer}
+.tli input{position:absolute;opacity:0;width:1px;height:1px}
+.dotc{width:23px;height:23px;flex:none;border-radius:50%;border:1.5px solid var(--cor);background:var(--card);display:grid;place-items:center;color:#fff;z-index:1}
+.rp .dotc{border-color:var(--sand)}.dotc.done{background:var(--teal);border-color:var(--teal)}
+.tlt{flex:1;min-width:0}.tlt b{display:block;font-weight:500;font-size:14.5px}.tlt small{display:block;color:var(--mut);font-size:12px;margin-top:1px}
+.cnt{min-width:28px;height:28px;border-radius:99px;background:var(--corbg);color:var(--cor);display:grid;place-items:center;font-size:13px;font-weight:600;padding:0 8px}
+.widgets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
+.w{padding:16px;display:grid;gap:4px;align-content:start}.w>b{font-weight:500;font-size:13.5px}.w small{color:var(--mut);font-size:12px;line-height:1.35}
+.ringbox{position:relative;width:96px;height:96px;margin:6px auto}.rbig{position:absolute;inset:0;display:grid;place-items:center;font:400 28px 'Instrument Serif',serif}
+.ring .rt{fill:none;stroke:light-dark(#e3ded2,#3a3b33)}.ring .rv{fill:none;stroke:var(--teal);stroke-linecap:round;transition:stroke-dashoffset .9s cubic-bezier(.2,.7,.2,1)}
+.num2{font:400 54px/1 'Instrument Serif',serif;margin-top:8px}
+.cal .calg{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-top:8px;text-align:center;font-size:11px}
+.calg i{font-style:normal;color:var(--mut);font-size:10px}.calg span{height:22px;display:grid;place-items:center;border-radius:50%;position:relative}
+.calg span.today{background:var(--sand);font-weight:600}.calg span.busy:after{content:'';position:absolute;bottom:0;width:4px;height:4px;border-radius:50%;background:var(--teal)}
+.cal b{text-transform:capitalize}
+.quote{border-radius:26px;background:var(--sagebg);padding:20px 18px;font:400 21px/1.2 'Instrument Serif',serif;color:var(--ink);display:grid;align-content:center}.quote .q{font-size:46px;line-height:.6;color:var(--sage);margin-bottom:6px}
+.lk{text-decoration:none;font-size:13px}
+.pats{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 14px;scrollbar-width:none}
+.pat{flex:none;width:150px;padding:16px;display:grid;justify-items:start;gap:3px;text-decoration:none;color:var(--ink)}
+.pat b{font-weight:500;margin-top:6px}.pat small{color:var(--mut);font-size:12px}
+.avr{position:relative;display:grid;place-items:center}.avr .ring{display:block}.av2{position:absolute;inset:7px;border-radius:50%;display:grid;place-items:center;background:var(--tealbg);color:var(--teal);font:400 19px 'Instrument Serif',serif}
+.pill{margin-top:6px;font-size:11px;padding:3px 9px;border-radius:99px;background:var(--tealbg);color:var(--teal)}.pill.w{background:var(--corbg);color:var(--cor)}
+/* Liste patients */
+#pl{display:grid;gap:12px;margin-top:10px}
+.prow{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 16px;cursor:pointer}
+.prow .pname{display:block;font:400 22px/1.1 'Instrument Serif',serif}.prow small{font-size:12.5px}
+/* Fiche patient : en-tête sombre + feuille claire */
+.phead{position:relative;overflow:hidden;margin:6px -4px 0;background:var(--side);color:#f4f1e8;border-radius:32px 32px 0 0;padding:28px 24px 54px}
+.phead h1{color:#f6f3ea;font-size:46px;margin:6px 0}.mut2{margin:0;color:#c9ccb6;font-size:13px}
+.leaves{position:absolute;right:-10px;top:-6px;width:150px;height:150px;fill:#8e9473;opacity:.45}
+.pstats{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.pill2{font-size:12px;padding:5px 12px;border-radius:99px;background:#ffffff1f;color:#eef0e3}
+.sheet{position:relative;margin:-30px -4px 0;background:var(--bg);border-radius:30px 30px 0 0;padding:18px 4px 0}
+.tabs{margin:14px 0}.tabs button{border-radius:99px;border:1px solid light-dark(#ffffffd9,#3a3b33);background:var(--glass);color:var(--ink);font-size:13px;min-height:40px;box-shadow:none}
 .tabs button.on{background:var(--ink);border-color:var(--ink);color:var(--card)}
-.obj{border-radius:4px 18px 18px 4px}
-.pco{border-radius:4px 22px 22px 4px}
-.chip{border-radius:2px}.chip.on{background:var(--ink);border-color:var(--ink);color:var(--card)}
-.lvl button{border-radius:2px}
-/* Navigation : barre latérale sombre (ordinateur), barre flottante + menu (téléphone) */
-nav{background:var(--side);color:#efe6da;border:0}
-nav .brand b{color:#f4eee4}nav .brand small{color:#bfae9c}
-nav a,nav a:hover{color:#e4d8ca}nav a:hover{background:#ffffff12}nav a.on{background:#ffffff1c;color:#fff}
+.pco{border-radius:22px}
+/* Séance : liste façon « plan du jour » */
+.plan{position:relative}.plan:before{content:'';position:absolute;left:15px;top:30px;bottom:30px;width:1px;background:var(--line)}
+.sobj{position:relative;border-bottom:0}.chk2{background:var(--card);z-index:1;position:relative}.sobj.on .chk2{background:var(--ink);border-color:var(--ink)}
+.lvl button{border-radius:12px;background:var(--glass)}.lvl button.on{background:var(--ink);border-color:var(--ink)}
+.ring text{font:500 9.5px Inter,sans-serif;fill:var(--ink)}.sumring .ring text{font:400 16px 'Instrument Serif',serif}
+/* Navigation */
+nav{background:light-dark(#fbf9f5d9,#20211bd9);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-right:1px solid var(--line);color:var(--ink)}
+nav .brand b{font-family:'Instrument Serif',serif;font-weight:400;font-size:30px;letter-spacing:0;text-transform:none;color:var(--ink)}nav .brand small{letter-spacing:.2em}
+nav a,nav a:hover{color:var(--ink)}nav a:hover{background:var(--bg)}nav a.on{background:var(--ink);color:var(--card)}nav a .n{background:var(--cor)}
 .tabbar{display:none}
 @media(max-width:800px){
- nav{position:fixed;left:18px;right:18px;bottom:calc(14px + env(safe-area-inset-bottom));top:auto;height:64px;padding:0 9px;border-radius:32px;background:var(--side);box-shadow:0 14px 34px #3e312840;display:block;border:0}
+ nav{position:fixed;left:0;right:0;bottom:0;top:auto;height:auto;padding:8px 6px calc(8px + env(safe-area-inset-bottom));border-radius:28px 28px 0 0;background:light-dark(#fbf9f5f0,#20211bf0);box-shadow:0 -8px 30px light-dark(#2a2a1a14,#0008);border:0;display:block}
  nav .desk,nav .brand,nav .sep{display:none!important}
- .tabbar{display:grid;grid-template-columns:repeat(5,1fr);height:64px;align-items:center}
- .tabbar a{position:relative;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;justify-self:center;color:#cbbba9;padding:0}
- .tabbar a .ic{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.5}
- .tabbar a.on{background:var(--bg);color:var(--ink)}
- .tabbar a.add{background:var(--teal);color:#f4eee4}
- .tabbar .dot{position:absolute;top:9px;right:9px;width:7px;height:7px;border-radius:50%;background:var(--cor)}
- main{padding:18px 18px 110px}
- .savebar{bottom:86px}.toast{bottom:100px}
- .topbar{margin:0 0 6px}
- .home-hello h1{font-size:48px}
+ .tabbar{display:grid;grid-template-columns:repeat(5,1fr);align-items:center}
+ .tabbar a{position:relative;display:grid;justify-items:center;gap:3px;color:var(--mut);text-decoration:none;font-size:11px;padding:4px 0}
+ .tabbar a .ic{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.6}
+ .tabbar a,.tabbar a:hover{background:none!important;text-transform:none;letter-spacing:0;border-radius:0}
+ .tabbar a.on{color:var(--ink);font-weight:600;background:none!important}.tabbar a.on .ic{stroke-width:2.1}
+ .tabbar a.add,.tabbar a.add:hover{background:var(--sand)!important;border-radius:50%;width:52px;height:52px;border-radius:50%;background:var(--sand);color:var(--ink);justify-self:center;place-items:center;margin-top:-4px;box-shadow:var(--sh)}
+ .tabbar .dot{position:absolute;top:2px;right:30%;width:7px;height:7px;border-radius:50%;background:var(--cor)}
+ main{padding:16px 16px 112px}.savebar{bottom:84px}.toast{bottom:100px}
+ .hello h1{font-size:48px}.tiles{gap:10px}
 }
-.side-backdrop{position:fixed;inset:0;z-index:60;background:#3e312859;animation:sf .3s ease both}
-.side-menu{position:absolute;left:0;top:0;bottom:0;width:min(310px,84vw);background:var(--side);color:#f4eee4;border-radius:0 34px 34px 0;padding:calc(26px + env(safe-area-inset-top)) 22px 26px;display:flex;flex-direction:column;overflow-y:auto;animation:si .38s cubic-bezier(.2,.7,.2,1) both}
+@media(min-width:801px){main{max-width:980px}.widgets{grid-template-columns:repeat(4,minmax(0,1fr))}.herocard{min-height:280px}.phead,.sheet{margin-left:0;margin-right:0}}
+.side-backdrop{position:fixed;inset:0;z-index:60;background:#22261d4d;animation:sf .3s ease both}
+.side-menu{position:absolute;left:0;top:0;bottom:0;width:min(310px,84vw);background:var(--card);color:var(--ink);border-radius:0 30px 30px 0;padding:calc(26px + env(safe-area-inset-top)) 20px 26px;display:flex;flex-direction:column;overflow-y:auto;animation:si .35s cubic-bezier(.2,.7,.2,1) both}
 @keyframes si{from{transform:translateX(-100%)}to{transform:none}}@keyframes sf{from{opacity:0}to{opacity:1}}
-.side-head{display:flex;justify-content:space-between;align-items:center}.side-close{width:44px;height:44px;border:0;background:none;color:#f4eee4;font-size:18px}
-.side-title{margin:16px 0 0;font:400 32px/1.02 'Cormorant Garamond',serif;padding-bottom:18px;border-bottom:1px solid #ffffff22}
-.side-items{display:grid;gap:2px;margin-top:12px}
-.side-items a{display:flex;align-items:center;gap:14px;min-height:54px;color:#f4eee4;text-decoration:none;padding:6px 8px;border-radius:16px}.side-items a.on{background:#ffffff1c}
-.side-items b{display:block;font-weight:500;font-size:14.5px}.side-items small{display:block;font-size:11.5px;color:#cbbba9;margin-top:1px}
+.side-head{display:flex;justify-content:space-between;align-items:center}.side-head .home-brand{color:var(--mut)!important;font-size:12px}.side-close{width:44px;height:44px;border:0;background:none;color:var(--ink);font-size:18px}
+.side-title{margin:12px 0 0;font:400 34px/1 'Instrument Serif',serif;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.side-items{display:grid;gap:2px;margin-top:10px}
+.side-items a{display:flex;align-items:center;gap:14px;min-height:54px;color:var(--ink);text-decoration:none;padding:6px 8px;border-radius:18px}.side-items a.on{background:var(--bg)}
+.side-items b{display:block;font-weight:500;font-size:14.5px}.side-items small{display:block;font-size:11.5px;color:var(--mut);margin-top:1px}
 .side-items .sn{font-style:normal;background:var(--cor);color:#fff;border-radius:99px;font-size:10.5px;padding:1px 7px;margin-left:4px}
-.side-ic{width:38px;height:38px;flex:none;border-radius:50%;background:#ffffff1c;display:grid;place-items:center}.side-ic .ic{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.5}
-
-.plan{display:grid;gap:0;margin-top:6px}
-.sobj{padding:0;border-bottom:1px solid var(--line)}.sobj:last-child{border-bottom:0}.sobj.on{background:none;border-radius:0;margin:0;padding:0 0 12px}
-.srow{display:flex;align-items:center;gap:14px;width:100%;border:0;background:none;padding:14px 2px;text-align:left;min-height:64px;border-radius:0}
-.chk2{width:26px;height:26px;flex:none;border-radius:50%;border:1.5px solid var(--sand);display:grid;place-items:center;color:var(--card)}
-.sobj.on .chk2{background:var(--teal);border-color:var(--teal)}
-.stx{flex:1;min-width:0}.stx b{display:block;font-weight:500;font-size:15px}.stx small{display:block;font-size:12px;color:var(--mut);margin-top:2px}
-.ring{flex:none}.ring .rt{fill:none;stroke:var(--line);stroke-width:4}.ring .rv{fill:none;stroke:var(--teal);stroke-width:4;stroke-linecap:round;transition:stroke-dashoffset .7s cubic-bezier(.2,.7,.2,1)}
-.ring text{font:500 9.5px Inter,sans-serif;fill:var(--ink)}
-.sumring{display:grid;justify-items:center;gap:2px}.sumring .ring text{font:400 15px 'Cormorant Garamond',serif}.sumring small{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
-.sobj .lvl{margin:0 0 0 40px}
-@media (prefers-reduced-motion:reduce){.hand{animation:none}}
-@media(min-width:801px){.une-photo{aspect-ratio:16/9}.home{max-width:760px}}
+.side-ic{width:40px;height:40px;flex:none;border-radius:14px;background:var(--bg);display:grid;place-items:center}.side-ic .ic{width:19px;height:19px;stroke:var(--teal);fill:none;stroke-width:1.6}
 </style>
 <div id="pop"></div>
 <script>
@@ -352,8 +355,8 @@ function renderNav(){
   const c=counts();let r=(location.hash.slice(1)||'accueil').split('-')[0];if(r==='note')r='seances';if(r==='nouveau')r='patients';
   if(mode==='famille'){const p=P(famille);document.getElementById('nav').innerHTML=`<div class="brand">Espace famille</div><a href="#accueil" class="on"><span class="l">${ic('famille')}${esc(p.prenom)}</span></a><a href="#" id="toLea"><span class="l">${ic('accueil')}Vue de Léa</span></a>`;document.getElementById('toLea').onclick=e=>{e.preventDefault();mode='lea';go()};return}
   document.getElementById('nav').innerHTML=`<div class="brand"><b>Léa</b><small>Ergothérapie</small></div>`+NAV.map(([k,t])=>`<a href="#${k}" class="${r===k?'on':''} desk"><span class="l">${ic(k)}${t}</span>${c[k]?`<span class="n">${c[k]}</span>`:''}</a>`).join('')+`<div class="sep desk"></div><a href="#" id="toFam" class="desk"><span class="l">${ic('famille')}Vue famille</span></a>
-   <div class="tabbar">${['accueil','patients'].map(k=>`<a href="#${k}" class="${r===k?'on':''}" aria-label="${k}">${ic(k)}${c[k]?'<i class="dot"></i>':''}</a>`).join('')}<a href="#note" class="add" aria-label="Nouvelle séance">${ic('plus2')}</a><a href="#messages" class="${r==='messages'?'on':''}" aria-label="Messages">${ic('messages')}${c.messages?'<i class="dot"></i>':''}</a><a href="#" id="more" aria-label="Menu">${ic('menu')}${(c.alertes+c.dispo+c.seances)?'<i class="dot"></i>':''}</a></div>`;
-  document.getElementById('more').onclick=e=>{e.preventDefault();const p=document.getElementById('pop');p.innerHTML=`<div class="side-backdrop"><div class="side-menu"><div class="side-head"><span class="home-brand" style="color:var(--card)">Léa · Ergothérapie</span><button class="side-close" aria-label="Fermer">✕</button></div><p class="side-title">Cabinet<br>de Léa</p><div class="side-items">${NAV.map(([k,t])=>`<a href="#${k}" class="${r===k?'on':''}"><span class="side-ic">${ic(k)}</span><span><b>${t}${c[k]?` <i class="sn">${c[k]}</i>`:''}</b><small>${DESC[k]||''}</small></span></a>`).join('')}<a href="#" id="fam2"><span class="side-ic">${ic('famille')}</span><span><b>Aperçu famille</b><small>Ce que voient les parents</small></span></a></div></div></div>`;
+   <div class="tabbar">${[['accueil','Accueil'],['patients','Patients']].map(([k,t])=>`<a href="#${k}" class="${r===k?'on':''}">${ic(k)}<span>${t}</span></a>`).join('')}<a href="#note" class="add" aria-label="Nouvelle séance">${ic('plus2')}</a><a href="#messages" class="${r==='messages'?'on':''}">${ic('messages')}<span>Messages</span>${c.messages?'<i class="dot"></i>':''}</a><a href="#" id="more">${ic('menu')}<span>Plus</span>${(c.alertes+c.dispo+c.seances)?'<i class="dot"></i>':''}</a></div>`;
+  document.getElementById('more').onclick=e=>{e.preventDefault();const p=document.getElementById('pop');p.innerHTML=`<div class="side-backdrop"><div class="side-menu"><div class="side-head"><span class="home-brand" style="color:var(--card)">Léa · Ergothérapie</span><button class="side-close" aria-label="Fermer">✕</button></div><p class="side-title">Cabinet de Léa</p><div class="side-items">${NAV.map(([k,t])=>`<a href="#${k}" class="${r===k?'on':''}"><span class="side-ic">${ic(k)}</span><span><b>${t}${c[k]?` <i class="sn">${c[k]}</i>`:''}</b><small>${DESC[k]||''}</small></span></a>`).join('')}<a href="#" id="fam2"><span class="side-ic">${ic('famille')}</span><span><b>Aperçu famille</b><small>Ce que voient les parents</small></span></a></div></div></div>`;
     const close=()=>p.innerHTML='';p.querySelector('.side-close').onclick=close;p.querySelector('.side-backdrop').onclick=ev=>{if(ev.target.classList.contains('side-backdrop'))close()};p.querySelectorAll('.side-items a[href^="#"]:not(#fam2)').forEach(a=>a.addEventListener('click',close));p.querySelector('#fam2').onclick=ev=>{ev.preventDefault();close();famillePick()}};
   document.getElementById('toFam').onclick=e=>{e.preventDefault();famillePick()};
 }
@@ -369,28 +372,35 @@ let keepTab=false;window.addEventListener('hashchange',()=>{if(!keepTab)tab='inf
 document.addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(a){location.hash=a.dataset.go}});
 
 /* ---------- Accueil ---------- */
-function patCard(p,i){const pc=pcoInfo(p);return`<div class="carnet-row ${i%2?'alt':''}" data-go="patients-${p.id}">
-  <div class="carnet-photo"><span class="ini">${esc(p.prenom[0]+p.nom[0])}</span></div>
-  <div class="carnet-card"><span class="carnet-n">${String(i+1).padStart(2,'0')}</span><p class="eb">${age(p.naiss)} ans${p.classe?' · '+esc(p.classe):''}</p><span class="carnet-name">${esc(p.prenom)}<br>${esc(p.nom)}</span>${pc?`<span class="carnet-sub ${pc.alerte?'alert':''}">${esc(p.payeur)} · ${pc.used}/${pc.total}</span>`:p.occupation?`<span class="carnet-sub">${esc(p.occupation)}</span>`:''}</div></div>`}
+const SCENE=`<svg class="scene" viewBox="0 0 340 210" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1e6d6"/><stop offset="1" stop-color="#e8d2bf"/></linearGradient><linearGradient id="h1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9c3ae"/><stop offset="1" stop-color="#bdb69f"/></linearGradient><linearGradient id="h3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f7357"/><stop offset="1" stop-color="#585c45"/></linearGradient></defs><rect width="340" height="210" fill="url(#sky)"/><circle cx="262" cy="78" r="24" fill="#e7a688" opacity=".9"/><path d="M0 132 C40 110 70 96 110 104 S180 86 220 98 S300 92 340 104 V210 H0Z" fill="url(#h1)"/><path d="M0 152 C50 128 90 124 140 136 S230 118 280 130 S330 132 340 128 V210 H0Z" fill="#a3a58a"/><path d="M0 176 C60 152 120 160 170 168 S260 150 340 162 V210 H0Z" fill="url(#h3)"/><path d="M0 196 C70 182 150 190 220 186 S300 178 340 184 V210 H0Z" fill="#4a4e39"/></svg>`;
+const ringW=(v,sz=96,w=7)=>{const r=sz/2-w,c=2*Math.PI*r;return`<svg class="ring" width="${sz}" height="${sz}" viewBox="0 0 ${sz} ${sz}" aria-hidden="true"><circle cx="${sz/2}" cy="${sz/2}" r="${r}" class="rt" style="stroke-width:${w}"/><circle cx="${sz/2}" cy="${sz/2}" r="${r}" class="rv" style="stroke-width:${w}" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${(c*(1-(v||0)/100)).toFixed(1)}" transform="rotate(-90 ${sz/2} ${sz/2})"/></svg>`};
+const progPat=p=>{const vs=S.objs.filter(o=>o.pid===p.id&&o.type==='c').map(o=>lvVal(o.niv)).filter(v=>v!=null);return vs.length?Math.round(vs.reduce((a,b)=>a+b,0)/vs.length):null};
+function miniCal(){const y=TODAY.getFullYear(),m=TODAY.getMonth();const first=new Date(y,m,1);const off=(first.getDay()+6)%7;const n=new Date(y,m+1,0).getDate();
+  const busy=new Set(S.seances.filter(x=>x.date.slice(0,7)===iso(TODAY).slice(0,7)).map(x=>+x.date.slice(8)));
+  let c='';for(let i=0;i<off;i++)c+='<span></span>';for(let d=1;d<=n;d++)c+=`<span class="${d===TODAY.getDate()?'today':''} ${busy.has(d)?'busy':''}">${d}</span>`;
+  return`<div class="glass w cal"><div class="row" style="justify-content:space-between"><b>${TODAY.toLocaleDateString('fr-FR',{month:'long',year:'numeric'})}</b></div><div class="calg">${['L','M','M','J','V','S','D'].map(x=>`<i>${x}</i>`).join('')}${c}</div></div>`}
 function vAccueil(){
   const al=presAlert(),c=counts();const br=S.docs.filter(d=>d.statut==='brouillon');const h=new Date().getHours();
-  const todo=[[c.seances,'note de séance à terminer','notes de séance à terminer','seances'],[c.messages,'message non lu','messages non lus','messages'],[al.length,'ordonnance à vérifier','ordonnances à vérifier','alertes'],[pcoAlerts().length,'forfait PCO bientôt terminé','forfaits PCO bientôt terminés','alertes'],[br.length,'brouillon en cours','brouillons en cours','bilans'],[c.dispo,'demande de rendez-vous','demandes de rendez-vous','dispo']].filter(t=>t[0]);
-  const nb=todo.reduce((a,t)=>a+t[0],0);const suivis=S.patients.filter(p=>p.statut==='suivi');
+  const todo=[[c.seances,'Note de séance à terminer','Notes de séance à terminer','seances','Séances'],[c.messages,'Message non lu','Messages non lus','messages','Familles'],[al.length,'Ordonnance à vérifier','Ordonnances à vérifier','alertes','Prescriptions'],[pcoAlerts().length,'Forfait PCO bientôt terminé','Forfaits PCO bientôt terminés','alertes','PCO'],[br.length,'Brouillon en cours','Brouillons en cours','bilans','Bilans et courriers'],[c.dispo,'Demande de rendez-vous','Demandes de rendez-vous','dispo','Nouveaux patients']].filter(t=>t[0]);
+  const suivis=S.patients.filter(p=>p.statut==='suivi');const faits=S.rappels.filter(r=>r.fait).length;
+  const all=suivis.map(progPat).filter(v=>v!=null);const moy=all.length?Math.round(all.reduce((a,b)=>a+b,0)/all.length):0;
   const mois=S.seances.filter(x=>x.valide&&x.date.slice(0,7)===iso(TODAY).slice(0,7)).length;
-  V(`<div class="home">
-  <div class="home-hello"><p class="eb">${TODAY.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}</p><h1>${h<18?'Bonjour':'Bonsoir'},<br><span class="hand">Léa</span></h1></div>
-  <div class="home-une">
-   <div class="une-photo"><svg class="leafbig" viewBox="0 0 100 140" aria-hidden="true"><path d="M30 138C45 100 58 60 80 8"/><path d="M44 104c-14-2-23-12-25-26 14 2 23 12 25 26z"/><path d="M52 84c-3-15 3-28 16-35 3 15-3 28-16 35z"/><path d="M60 64c-14-1-24-10-27-23 14 1 24 10 27 23z"/><path d="M68 44c-1-13 6-24 18-29 1 13-6 24-18 29z"/></svg><div class="une-stat"><b>${mois}</b><span class="eb">séance${mois>1?'s':''} ce mois-ci</span></div></div>
-   <div class="une-card"><p class="eb">À faire</p><div class="une-title">${nb?`${nb} chose${nb>1?'s':''}<br>à regarder`:'Tout est<br>à jour'}</div><p class="une-sub">${todo.slice(0,2).map(t=>`${t[0]} ${t[0]>1?t[2]:t[1]}`).join(' · ')||'Bonne journée'}</p><button class="une-btn" data-go="note">+ Nouvelle séance</button></div>
+  V(`<div class="hello"><div><p class="hi">${h<18?'Bonjour,':'Bonsoir,'}</p><h1>Léa</h1><p class="mut sub">Un patient à la fois,<br>un petit pas après l’autre.</p></div><span class="me">L</span></div>
+  <div class="herocard">${SCENE}<div class="hc-in"><h2>Petits pas,<br>grands progrès.</h2><button class="dark" data-go="note">Nouvelle séance <span aria-hidden="true">→</span></button></div></div>
+  <div class="tiles">${[['note','seances','Séance'],['nouveau','patients','Patient'],['bilans','bilans','Bilan'],['courriers','courriers','Courrier']].map(([h,i,t])=>`<a class="tile" href="#${h}"><span>${ic(i)}</span>${t}</a>`).join('')}</div>
+  <div class="plan-card"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><div><h2>À faire aujourd’hui</h2><p class="mut" style="margin:2px 0 0">${todo.reduce((a,t)=>a+t[0],0)} éléments · ${faits} rappel${faits>1?'s':''} fait${faits>1?'s':''} sur ${S.rappels.length}</p></div><a class="plus" href="#seances" aria-label="Voir">${ic('plus2')}</a></div>
+   <div class="pbar"><i style="width:${S.rappels.length?Math.round(faits/S.rappels.length*100):0}%"></i></div>
+   <div class="tl">${todo.map(t=>`<a class="tli" href="#${t[3]}"><span class="dotc"></span><span class="tlt"><b>${t[0]>1?t[2]:t[1]}</b><small>${t[4]}</small></span><span class="cnt">${t[0]}</span></a>`).join('')}
+   ${S.rappels.map(r=>`<label class="tli rp"><input type="checkbox" data-rp="${r.id}" ${r.fait?'checked':''}><span class="dotc ${r.fait?'done':''}">${r.fait?'<svg viewBox="0 0 24 24" width="12" height="12"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>':''}</span><span class="tlt"><b style="${r.fait?'text-decoration:line-through;opacity:.5':''}">${esc(r.t)}</b><small>Rappel</small></span></label>`).join('')}</div>
+   <div class="row" style="margin-top:12px;flex-wrap:nowrap"><input id="nr" placeholder="Ajouter un rappel…"><button id="addr" class="dark sm">+</button></div></div>
+  <div class="widgets">
+   <div class="glass w"><b>Progression</b><div class="ringbox">${ringW(moy)}<span class="rbig">${moy}%</span></div><small>Moyenne des objectifs<br>de ${suivis.length} patients suivis</small></div>
+   <div class="glass w"><b>Séances</b><span class="num2">${mois}</span><small>validées ce mois-ci</small><div class="pbar thin"><i style="width:${Math.min(100,mois*10)}%"></i></div></div>
+   ${miniCal()}
+   <div class="quote"><span class="q">“</span>Chaque petit progrès<br>est une victoire.</div>
   </div>
-  ${todo.length?`<div class="home-section"><div><p class="eb">Aujourd’hui</p><h2>À faire</h2></div></div><div class="todo-list">${todo.map(t=>`<div class="todo" data-go="${t[3]}"><span class="num">${t[0]}</span><span>${t[0]>1?t[2]:t[1]}</span><span class="go">›</span></div>`).join('')}</div>`:''}
-  <div class="home-section"><div><p class="eb">Dossiers en cours</p><h2>Mes patients</h2></div><a href="#patients" class="eb lnk">Tout voir</a></div>
-  ${suivis.map(patCard).join('')}
-  <div class="home-section"><div><p class="eb">À ne pas oublier</p><h2>Rappels</h2></div></div>
-  <div class="rappels">${S.rappels.map(r=>`<label class="chk rp"><input type="checkbox" data-rp="${r.id}" ${r.fait?'checked':''}> <span style="${r.fait?'text-decoration:line-through;opacity:.5':''}">${esc(r.t)}</span></label>`).join('')}
-  <div class="row" style="margin-top:10px;flex-wrap:nowrap"><input id="nr" placeholder="Nouveau rappel…"><button id="addr">Ajouter</button></div></div>
-  <div class="row" style="margin-top:34px"><button data-go="bilans">+ Bilan</button><button data-go="courriers">+ Courrier</button><button data-go="nouveau">+ Patient</button></div>
-  </div>`);
+  <div class="row" style="justify-content:space-between;margin:26px 0 12px"><h2>Mes patients</h2><a href="#patients" class="mut lk">Tout voir</a></div>
+  <div class="pats">${suivis.map(p=>{const v=progPat(p);const pc=pcoInfo(p);return`<a class="glass pat" href="#patients-${p.id}"><span class="avr">${ringW(v,58,4)}<span class="av2">${esc(p.prenom[0]+p.nom[0])}</span></span><b>${esc(p.prenom)}</b><small>${age(p.naiss)} ans${p.classe?' · '+esc(p.classe):''}</small>${pc?`<span class="pill ${pc.alerte?'w':''}">${esc(p.payeur)} ${pc.used}/${pc.total}</span>`:''}</a>`}).join('')}</div>`);
   document.querySelectorAll('[data-rp]').forEach(i=>i.onchange=()=>{S.rappels.find(r=>r.id===i.dataset.rp).fait=i.checked;go()});
   document.getElementById('addr').onclick=()=>{const v=document.getElementById('nr').value.trim();if(v){S.rappels.push({id:uid(),t:v,fait:false});go()}};
 }
@@ -398,10 +408,10 @@ function vAccueil(){
 let qFilter='',sFilter='';
 const STAT={attente:['En attente','w'],suivi:['Suivi en cours','ok'],termine:['Terminé / archivé','g']};
 function vPatients(){
-  V(`<div class="row" style="justify-content:space-between;align-items:flex-end"><div><p class="eb">Dossiers</p><h1>Patients</h1></div><button class="p" id="np">+ Nouveau</button></div>
+  V(`<div class="row" style="justify-content:space-between;align-items:flex-end"><div><p class="mut" style="margin:0">Dossiers</p><h1>Patients</h1></div><button class="p" id="np">+ Nouveau</button></div>
   <div class="row" style="margin:14px 0"><input id="q" placeholder="Rechercher…" value="${esc(qFilter)}" style="max-width:300px"><select id="sf" style="max-width:220px"><option value="">Tous les statuts</option>${Object.entries(STAT).map(([k,v])=>`<option value="${k}" ${sFilter===k?'selected':''}>${v[0]}</option>`).join('')}</select></div>
   <div id="pl"></div>`);
-  const draw=()=>{const q=qFilter.toLowerCase();document.getElementById('pl').innerHTML=S.patients.filter(p=>(!sFilter||p.statut===sFilter)&&(nomP(p)+' '+p.nom).toLowerCase().includes(q)).map((p,i)=>`<div class="prow" data-go="patients-${p.id}"><span class="carnet-n">${String(i+1).padStart(2,'0')}</span><div><p class="eb">${age(p.naiss)} ans${p.classe?' · '+esc(p.classe):''} · ${STAT[p.statut][0]}</p><span class="pname">${esc(nomP(p))}</span></div><span class="go">›</span></div>`).join('')||'<p class="mut">Aucun patient ne correspond.</p>'};
+  const draw=()=>{const q=qFilter.toLowerCase();document.getElementById('pl').innerHTML=S.patients.filter(p=>(!sFilter||p.statut===sFilter)&&(nomP(p)+' '+p.nom).toLowerCase().includes(q)).map((p,i)=>{const v=progPat(p);return`<div class="prow glass" data-go="patients-${p.id}"><span class="avr">${ringW(v,52,4)}<span class="av2">${esc(p.prenom[0]+p.nom[0])}</span></span><div><b class="pname">${esc(nomP(p))}</b><small class="mut">${age(p.naiss)} ans${p.classe?' · '+esc(p.classe):''}</small></div><span class="tag ${STAT[p.statut][1]}">${STAT[p.statut][0]}</span></div>`}).join('')||'<p class="mut">Aucun patient ne correspond.</p>'};
   draw();document.getElementById('q').oninput=e=>{qFilter=e.target.value;draw()};document.getElementById('sf').onchange=e=>{sFilter=e.target.value;draw()};
   document.getElementById('np').onclick=()=>newPatient();
 }
@@ -486,8 +496,8 @@ function vNouveau(){const pre=prefill;prefill={};
     log(`Patient créé : ${nomP(p)}`);save();toast('Fiche créée');location.hash='patients-'+p.id}}
 const TABS=[['infos','Profil'],['objs','Objectifs'],['seances','Séances'],['exos','Exercices'],['bilans','Documents'],['presc','Ordonnances'],['msgs','Messages']];
 function vFiche(id){const p=P(id);if(!p)return V('<p>Patient introuvable.</p>');
-  V(`<a href="#patients" class="mut" style="text-decoration:none">‹ Patients</a><div class="dest-head"><div class="dest-cover"><span class="ini">${esc(p.prenom[0]+p.nom[0])}</span></div><div class="dest-title-card"><p class="eb">${age(p.naiss)} ans${p.classe?` · ${esc(p.classe)}`:''} · ${STAT[p.statut][0]}</p><h1>${esc(p.prenom)}<br>${esc(p.nom)}</h1></div></div>${pcoBox(p,true)}
-  <div class="tabs" role="tablist">${TABS.map(([k,t])=>`<button data-tab="${k}" class="${tab===k?'on':''}">${t}</button>`).join('')}</div><div id="tc"></div>`);
+  V(`<a href="#patients" class="mut" style="text-decoration:none">‹ Patients</a><div class="phead"><svg class="leaves" viewBox="0 0 120 120" aria-hidden="true"><path d="M70 10c22 6 36 24 34 46-20-4-36-22-34-46z"/><path d="M96 60c16 10 22 28 14 44-16-8-22-26-14-44z"/><path d="M40 30c18 2 30 16 30 34-18-2-30-16-30-34z"/></svg><p class="mut2">Dossier patient</p><h1>${esc(p.prenom)}<br>${esc(p.nom)}</h1><p class="mut2">${age(p.naiss)} ans${p.classe?` · ${esc(p.classe)}`:''}${p.ecole?` · ${esc(p.ecole)}`:''}</p><div class="pstats"><span class="pill2">${STAT[p.statut][0]}</span>${(()=>{const v=progPat(p);return v!=null?`<span class="pill2">${v}% objectifs</span>`:''})()}</div></div><div class="sheet">${pcoBox(p,true)}
+  <div class="tabs" role="tablist">${TABS.map(([k,t])=>`<button data-tab="${k}" class="${tab===k?'on':''}">${t}</button>`).join('')}</div><div id="tc"></div></div>`);
   document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;vFiche(id)});
   ({infos:tInfos,presc:tPresc,bilans:tDocs,objs:tObjs,seances:tSeances,exos:tExos,msgs:tMsgs}[tab])(p);
 }
