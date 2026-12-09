@@ -9,16 +9,16 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Suivi ergo">
-<meta name="theme-color" content="#f7f2ec">
+<meta name="theme-color" content="#f1e9de">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: calme, doux — identité de Léa : ivoire, cuivre des lettres LM, rose poudré
+/* VOICE: calme, naturel — olive, sable, taupe, ivoire ; rose réservé à ce qui doit se voir
    IDEA: le classeur de suivi du cabinet, onglets intercalaires par patient
    PICTURE: l'outil lui-même ; barres de progression pondérées des objectifs
    COLOUR and TYPE: sarcelle profond #134e4a, fond blanc cassé froid, corail #e0674a pour ce qui demande action ; Figtree
    LAYOUT: menu latéral + zone de travail ; sur mobile, menu en barre défilante */
-:root{color-scheme:light dark;--bg:light-dark(#f5ece3,#1d1916);--card:light-dark(#fffcf8,#27221e);--ink:light-dark(#3b2c24,#efe6dd);--mut:light-dark(#937d6f,#ab9a8d);--line:light-dark(#ecdfd2,#3a322c);--teal:light-dark(#8e5d3f,#d9a985);--tealbg:light-dark(#f3e6da,#3a2c22);--cor:light-dark(#c0614a,#ec9a85);--corbg:light-dark(#f9e2d9,#3d2622);--ok:light-dark(#6f8a5c,#b0c79b);--okbg:light-dark(#e6eedd,#283023);--side:light-dark(#8e5d3f,#3a2c22);--sand:light-dark(#dcc6b0,#4d4136);--rose:light-dark(#f4d9d4,#4a3330);--sage:light-dark(#7f9a6b,#a9c194);--sagebg:light-dark(#e7eedf,#263024);--blush:light-dark(#d98f8b,#e7aaa6);--blushbg:light-dark(#f9e3e0,#3e2a29);--terra:light-dark(#c0614a,#ec9a85);--terrabg:light-dark(#f9e2d9,#3d2622);--sh:0 4px 20px light-dark(#6b4a3014,#0008)}
+:root{color-scheme:light dark;--bg:light-dark(#f1e9de,#1c1a16);--card:light-dark(#faf6f0,#26231e);--ink:light-dark(#4a3a2e,#ede4d8);--mut:light-dark(#8d7e70,#a99c8e);--line:light-dark(#e5d9ca,#38332b);--teal:light-dark(#6c7055,#b3b896);--tealbg:light-dark(#e7e5d7,#2d2f24);--cor:light-dark(#a8716d,#dba5a1);--corbg:light-dark(#f2e2df,#3b2a28);--ok:light-dark(#6c7055,#b3b896);--okbg:light-dark(#e7e5d7,#2d2f24);--side:light-dark(#6c7055,#2d2f24);--sand:light-dark(#dccab5,#4a4134);--rose:light-dark(#f2e2df,#3b2a28);--sage:light-dark(#6c7055,#b3b896);--sagebg:light-dark(#e7e5d7,#2d2f24);--blush:light-dark(#a8716d,#dba5a1);--blushbg:light-dark(#f2e2df,#3b2a28);--terra:light-dark(#7b5b46,#c9a68c);--terrabg:light-dark(#ede2d6,#3a2f26);--sh:0 4px 18px light-dark(#5a46300f,#0007)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Jost,system-ui,sans-serif;overflow-x:clip}
@@ -37,7 +37,7 @@ label{display:block;font-size:14px;color:var(--mut);margin:10px 0 4px}
 .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
 .mut{color:var(--mut);font-size:14px}
 .tag{display:inline-block;font-size:12px;padding:3px 10px;border-radius:99px;background:var(--tealbg);color:var(--teal);font-weight:500;letter-spacing:.02em;white-space:nowrap}
-.tag.w{background:var(--corbg);color:var(--cor)}.tag.ok{background:var(--sagebg);color:var(--sage)}.tag.g{background:var(--bg);color:var(--mut)}
+.tag.w{background:var(--corbg);color:var(--cor)}.tag.ok{background:var(--tealbg);color:var(--teal)}.tag.g{background:var(--bg);color:var(--mut)}
 .sim{font-size:13px;color:var(--cor);font-weight:600}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -50,7 +50,7 @@ nav .brand{display:flex;flex-direction:column;align-items:center;gap:8px;padding
 nav a{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:14px;font-weight:500}
 nav a .ic{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 nav a span.l{display:flex;gap:10px;align-items:center}
-nav a:hover{background:var(--bg)}nav a.on{background:var(--blushbg);color:var(--teal)}nav a .n{background:var(--cor)}
+nav a:hover{background:var(--bg)}nav a.on{background:var(--tealbg);color:var(--teal)}nav a .n{background:var(--cor)}
 nav .n{background:var(--cor);color:#fff;border-radius:99px;font-size:11px;padding:1px 7px;font-weight:600}
 nav .sep{border-top:1px solid var(--line);margin:12px 6px}
 nav .more{display:none}
@@ -60,7 +60,7 @@ main{padding:clamp(18px,3vw,36px);max-width:1080px;width:100%}
 @media(max-width:800px){.topbar{display:flex;align-items:center;justify-content:space-between;margin:-4px 0 14px}.topbar .lg{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}.topbar img{width:44px;height:44px}.topbar b{font:600 17px/1 'Cormorant Garamond',serif;letter-spacing:.16em;text-transform:uppercase}.topbar small{display:block;font-size:9px;letter-spacing:.28em;text-transform:uppercase;color:var(--mut);margin-top:3px}}
 @media(max-width:800px){.app{grid-template-columns:1fr}main{padding:18px 16px 96px}
  nav{position:fixed;bottom:0;left:0;right:0;top:auto;height:auto;z-index:5;display:flex;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));border-radius:24px 24px 0 0;background:var(--side);border:0}
- nav{background:var(--card);border-top:1px solid var(--line);box-shadow:0 -4px 20px light-dark(#6b4a3012,#0006)}nav a,nav a:hover{color:var(--mut);background:none}nav a.on{background:var(--blushbg);color:var(--teal);border-radius:16px}
+ nav{background:var(--card);border-top:1px solid var(--line);box-shadow:0 -4px 20px light-dark(#6b4a3012,#0006)}nav a,nav a:hover{color:var(--mut);background:none}nav a.on{background:var(--tealbg);color:var(--teal);border-radius:16px}
  nav .brand,nav .sep,nav .desk{display:none}nav .more{display:flex}
  nav a{flex-direction:column;gap:2px;padding:6px 8px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;position:relative;flex:1;justify-content:center}nav a span.l{flex-direction:column;gap:2px}
  nav .n{position:absolute;top:0;right:18%;font-size:10px;padding:0 6px}}
@@ -68,7 +68,7 @@ main{padding:clamp(18px,3vw,36px);max-width:1080px;width:100%}
 <div class="app">
 <nav id="nav" aria-label="Navigation principale"></nav>
 <main>
-<div class="topbar"><a class="lg" href="#accueil"><img src="logo.png" alt=""><span><b>Léa</b><small>Ergothérapie</small></span></a><span class="demo">Démo</span></div>
+<div class="topbar"><a class="lg" href="#accueil"><span><b>Léa</b><small>Ergothérapie</small></span></a><span class="demo">Démo</span></div>
 <div id="view"><h1>Chargement…</h1></div>
 </main>
 </div>
@@ -81,28 +81,28 @@ main{padding:clamp(18px,3vw,36px);max-width:1080px;width:100%}
 .bar{height:12px;background:var(--bg);border-radius:99px;overflow:hidden;border:1px solid var(--line)}
 .bar i{display:block;height:100%;background:var(--teal);border-radius:99px;transition:width .4s}
 .obj{border-left:5px solid var(--teal);padding:14px 16px;margin:10px 0;background:var(--bg);border-radius:16px}
-.obj.c{border-left-color:var(--sage)}.obj.m{border-left-color:var(--terra)}.obj.l{border-left-color:var(--blush)}
-.obj.c .bar i{background:var(--sage)}.obj.m .bar i{background:var(--terra)}.obj.l .bar i{background:var(--blush)}
+.obj.c{border-left-color:var(--teal)}.obj.m{border-left-color:var(--terra)}.obj.l{border-left-color:var(--sand)}
+.obj.m .bar i{background:var(--terra)}.obj.l .bar i{background:var(--sand)}
 .comp{display:grid;grid-template-columns:minmax(0,1fr) 190px 90px;gap:8px;align-items:center;padding:6px 0;border-top:1px dashed var(--line)}
 @media(max-width:600px){.comp{grid-template-columns:1fr 1fr}.comp>span:first-child{grid-column:1/-1}}
 .big{font-size:30px;font-weight:800;color:var(--teal);line-height:1;margin-bottom:4px}
-.av{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--blushbg);color:var(--teal);border:1.5px solid var(--blush);font:600 18px/1 'Cormorant Garamond',serif;letter-spacing:.04em;flex:none}
+.av{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--terrabg);color:var(--terra);border:1px solid var(--sand);font:600 18px/1 'Cormorant Garamond',serif;letter-spacing:.04em;flex:none}
 .who-row{display:flex;gap:12px;align-items:center}
-.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--blushbg),var(--terrabg) 55%,var(--sagebg));color:var(--ink);border-radius:28px;padding:26px 24px;margin-bottom:20px;border:1px solid var(--line)}.hero h1{color:var(--teal)}.hero button:not(.p){background:var(--card)}.hero .leaf{position:absolute;right:-6px;bottom:-14px;width:150px;height:150px;pointer-events:none}.hero.sm .leaf{width:105px;height:105px;right:-4px;bottom:-10px;opacity:.85}.hero>*:not(.leaf){position:relative}
+.hero{position:relative;overflow:hidden;background:var(--terrabg);color:var(--ink);border-radius:28px;padding:26px 24px;margin-bottom:20px;border:1px solid var(--line)}.hero h1{color:var(--teal)}.hero button:not(.p){background:var(--card)}.hero .leaf{position:absolute;right:-14px;bottom:-20px;width:160px;height:160px;fill:none;stroke:var(--teal);stroke-width:1;opacity:.35;pointer-events:none}.hero.sm .leaf{width:120px;height:120px}.hero h1{color:var(--ink)}.hero>*:not(.leaf){position:relative}
 .pills{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none}
 .pills a{text-decoration:none;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;font-weight:500;min-width:64px}
 .pills .av{width:60px;height:60px;font-size:21px}
 .todo{display:flex;align-items:center;gap:14px;padding:14px 4px;border-bottom:1px solid var(--line);cursor:pointer}.todo:last-child{border-bottom:0}
-.todo .num{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:600 20px/1 'Cormorant Garamond',serif;background:var(--corbg);color:var(--cor);flex:none}.todo .num.sage{background:var(--sagebg);color:var(--sage)}.todo .num.blush{background:var(--blushbg);color:var(--blush)}.todo .num.terra{background:var(--terrabg);color:var(--terra)}.todo .num.cuivre{background:var(--tealbg);color:var(--teal)}
+.todo .num{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:600 20px/1 'Cormorant Garamond',serif;background:var(--corbg);color:var(--cor);flex:none}
 .todo .go{margin-left:auto;color:var(--mut)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{min-height:40px;padding:8px 14px;border-radius:99px;background:var(--bg);border:1px solid var(--line);font-weight:500;color:var(--ink)}
-.chip.on{background:var(--sage);border-color:var(--sage);color:#fff}.chip.add{border-style:dashed;color:var(--teal);background:none}
+.chip.on{background:var(--teal);border-color:var(--teal);color:light-dark(#faf6f0,#1c1a16)}.chip.add{border-style:dashed;color:var(--teal);background:none}
 .sobj{padding:6px 0}.sobj.on{background:var(--bg);border-radius:18px;padding:10px;margin:6px 0}
 .lvl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px}
 .lvl button{min-height:38px;padding:6px 4px;font-size:13px;border-radius:12px;background:var(--card)}
-.lvl button.on{background:var(--terra);border-color:var(--terra);color:#fff}
-.bar i{background:linear-gradient(90deg,var(--sage),var(--teal))}
+.lvl button.on{background:var(--teal);border-color:var(--teal);color:light-dark(#faf6f0,#1c1a16)}
+.bar i{background:var(--teal)}
 details.card>summary{cursor:pointer;list-style:none;min-height:28px}details.card>summary::-webkit-details-marker{display:none}
 .savebar{position:sticky;bottom:0;display:flex;gap:10px;align-items:center;justify-content:flex-end;background:var(--bg);padding:12px 0;margin-top:14px}.savebar .mut{margin-right:auto}
 @media(max-width:800px){.toast{bottom:96px}}
@@ -256,7 +256,7 @@ function counts(){return{messages:unread(),alertes:presAlert().length+pcoAlerts(
 function renderNav(){
   const c=counts();let r=(location.hash.slice(1)||'accueil').split('-')[0];if(r==='note')r='seances';if(r==='nouveau')r='patients';
   if(mode==='famille'){const p=P(famille);document.getElementById('nav').innerHTML=`<div class="brand">Espace famille</div><a href="#accueil" class="on"><span class="l">${ic('famille')}${esc(p.prenom)}</span></a><a href="#" id="toLea"><span class="l">${ic('accueil')}Vue de Léa</span></a>`;document.getElementById('toLea').onclick=e=>{e.preventDefault();mode='lea';go()};return}
-  document.getElementById('nav').innerHTML=`<div class="brand"><img src="logo.png" alt="Logo"><b>Léa</b><small>Ergothérapie</small></div>`+NAV.map(([k,t])=>`<a href="#${k}" class="${r===k?'on':''} ${MAIN.includes(k)?'':'desk'}"><span class="l">${ic(k)}${t}</span>${c[k]?`<span class="n">${c[k]}</span>`:''}</a>`).join('')+`<a href="#" class="more" id="more"><span class="l">${ic('plus')}Plus</span>${(c.alertes+c.dispo)?`<span class="n">${c.alertes+c.dispo}</span>`:''}</a><div class="sep"></div><a href="#" id="toFam" class="desk"><span class="l">${ic('famille')}Vue famille</span></a>`;
+  document.getElementById('nav').innerHTML=`<div class="brand"><b>Léa</b><small>Ergothérapie</small></div>`+NAV.map(([k,t])=>`<a href="#${k}" class="${r===k?'on':''} ${MAIN.includes(k)?'':'desk'}"><span class="l">${ic(k)}${t}</span>${c[k]?`<span class="n">${c[k]}</span>`:''}</a>`).join('')+`<a href="#" class="more" id="more"><span class="l">${ic('plus')}Plus</span>${(c.alertes+c.dispo)?`<span class="n">${c.alertes+c.dispo}</span>`:''}</a><div class="sep"></div><a href="#" id="toFam" class="desk"><span class="l">${ic('famille')}Vue famille</span></a>`;
   document.getElementById('more').onclick=e=>{e.preventDefault();modal(`<h2>Plus</h2><div class="list">${NAV.filter(([k])=>!MAIN.includes(k)).map(([k,t])=>`<div style="cursor:pointer" data-go="${k}" data-close><span class="who-row">${ic(k).replace('class="ic"','class="ic" style="width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8"')}<b>${t}</b></span>${c[k]?`<span class="tag w">${c[k]}</span>`:''}</div>`).join('')}<div style="cursor:pointer" id="fam2"><span class="who-row"><b>Aperçu côté famille</b></span></div></div>`,m=>{m.querySelector('#fam2').onclick=()=>famillePick()})};
   document.getElementById('toFam').onclick=e=>{e.preventDefault();famillePick()};
 }
@@ -276,11 +276,11 @@ function vAccueil(){
   const al=presAlert(),c=counts();const br=S.docs.filter(d=>d.statut==='brouillon');const h=new Date().getHours();
   const todo=[[c.seances,'note de séance à terminer','notes de séance à terminer','seances','sage'],[c.messages,'message non lu','messages non lus','messages','blush'],[al.length,'ordonnance à vérifier','ordonnances à vérifier','alertes','terra'],[pcoAlerts().length,'forfait PCO bientôt terminé','forfaits PCO bientôt terminés','alertes','terra'],[br.length,'brouillon en cours','brouillons en cours','bilans','cuivre'],[c.dispo,'demande de rendez-vous','demandes de rendez-vous','dispo','sage']].filter(t=>t[0]);
   const suivis=S.patients.filter(p=>p.statut==='suivi');
-  V(`<div class="hero"><p class="mut" style="margin:0 0 4px;font-size:12px;letter-spacing:.2em;text-transform:uppercase">${h<18?'Bonjour':'Bonsoir'}</p><h1>Léa</h1><p class="mut" style="margin:0">${TODAY.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})} · prenez soin de vous aussi.</p>
+  V(`<div class="hero"><svg class="leaf" viewBox="0 0 100 100" aria-hidden="true"><path d="M20 95C40 70 55 45 85 10"/><path d="M38 72c-12-2-20-10-22-22 12 2 20 10 22 22z"/><path d="M50 56c-2-13 3-24 14-30 2 13-3 24-14 30z"/><path d="M58 46c-12-1-21-8-24-19 12 1 21 8 24 19z"/><path d="M70 30c0-11 6-20 16-24 0 11-6 20-16 24z"/></svg><p class="mut" style="margin:0 0 4px;font-size:12px;letter-spacing:.2em;text-transform:uppercase">${h<18?'Bonjour':'Bonsoir'}</p><h1>Léa</h1><p class="mut" style="margin:0">${TODAY.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})} · prenez soin de vous aussi.</p>
   <div class="row" style="margin-top:16px"><button class="p" data-go="note">+ Séance</button><button data-go="bilans">+ Bilan</button><button data-go="courriers">+ Courrier</button></div></div>
   <h2>Mes patients</h2><div class="pills">${suivis.map(p=>`<a href="#patients-${p.id}">${av(p)}${esc(p.prenom)}</a>`).join('')}<a href="#patients"><span class="av" style="color:var(--mut);border-style:dashed">+${S.patients.length-suivis.length}</span>Tous</a></div>
   <div class="card" style="margin-top:10px"><h2>À faire</h2>${todo.length?todo.map(t=>`<div class="todo" data-go="${t[3]}"><span class="num ${t[4]}">${t[0]}</span><span>${t[0]>1?t[2]:t[1]}</span><span class="go">›</span></div>`).join(''):'<p class="mut">Tout est à jour.</p>'}</div>
-  <div class="card" style="margin-top:14px"><h2>Rappels</h2><div class="list">${S.rappels.map(r=>`<div><label class="chk" style="margin:0;color:var(--ink)"><input type="checkbox" data-rp="${r.id}" ${r.fait?'checked':''}> <span style="${r.fait?'text-decoration:line-through;opacity:.5':''}">${esc(r.t)}</span></label></div>`).join('')}</div>
+  <div class="card" style="margin-top:14px;border-left:4px solid var(--cor)"><h2>Rappels</h2><div class="list">${S.rappels.map(r=>`<div><label class="chk" style="margin:0;color:var(--ink)"><input type="checkbox" data-rp="${r.id}" ${r.fait?'checked':''}> <span style="${r.fait?'text-decoration:line-through;opacity:.5':''}">${esc(r.t)}</span></label></div>`).join('')}</div>
   <div class="row" style="margin-top:10px;flex-wrap:nowrap"><input id="nr" placeholder="Nouveau rappel…"><button id="addr">+</button></div></div>`);
   document.querySelectorAll('[data-rp]').forEach(i=>i.onchange=()=>{S.rappels.find(r=>r.id===i.dataset.rp).fait=i.checked;go()});
   document.getElementById('addr').onclick=()=>{const v=document.getElementById('nr').value.trim();if(v){S.rappels.push({id:uid(),t:v,fait:false});go()}};
@@ -377,7 +377,7 @@ function vNouveau(){const pre=prefill;prefill={};
     log(`Patient créé : ${nomP(p)}`);save();toast('Fiche créée');location.hash='patients-'+p.id}}
 const TABS=[['infos','Profil'],['objs','Objectifs'],['seances','Séances'],['exos','Exercices'],['bilans','Documents'],['presc','Ordonnances'],['msgs','Messages']];
 function vFiche(id){const p=P(id);if(!p)return V('<p>Patient introuvable.</p>');
-  V(`<a href="#patients" class="mut" style="text-decoration:none">‹ Patients</a><div class="hero sm" style="margin-top:8px;padding-right:90px"><div class="who-row">${av(p).replace('style="','style="width:64px;height:64px;font-size:22px;')}<div><h1>${esc(nomP(p))}</h1><span class="mut">${age(p.naiss)} ans${p.classe?` · ${esc(p.classe)}`:''}</span> <span class="tag ${STAT[p.statut][1]}">${STAT[p.statut][0]}</span></div></div></div>${pcoBox(p,true)}
+  V(`<a href="#patients" class="mut" style="text-decoration:none">‹ Patients</a><div class="hero sm" style="margin-top:8px"><svg class="leaf" viewBox="0 0 100 100" aria-hidden="true"><path d="M20 95C40 70 55 45 85 10"/><path d="M38 72c-12-2-20-10-22-22 12 2 20 10 22 22z"/><path d="M50 56c-2-13 3-24 14-30 2 13-3 24-14 30z"/><path d="M58 46c-12-1-21-8-24-19 12 1 21 8 24 19z"/><path d="M70 30c0-11 6-20 16-24 0 11-6 20-16 24z"/></svg><div class="who-row">${av(p).replace('style="','style="width:64px;height:64px;font-size:22px;')}<div><h1>${esc(nomP(p))}</h1><span class="mut">${age(p.naiss)} ans${p.classe?` · ${esc(p.classe)}`:''}</span> <span class="tag ${STAT[p.statut][1]}">${STAT[p.statut][0]}</span></div></div></div>${pcoBox(p,true)}
   <div class="tabs" role="tablist">${TABS.map(([k,t])=>`<button data-tab="${k}" class="${tab===k?'on':''}">${t}</button>`).join('')}</div><div id="tc"></div>`);
   document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;vFiche(id)});
   ({infos:tInfos,presc:tPresc,bilans:tDocs,objs:tObjs,seances:tSeances,exos:tExos,msgs:tMsgs}[tab])(p);
@@ -441,7 +441,7 @@ function tObjs(p){const O=S.objs.filter(o=>o.pid===p.id);const C=O.filter(o=>o.t
 function editLinks(p,o){const cand=S.objs.filter(x=>x.pid===p.id&&x.id!==o.id);
   modal(`<h2>${esc(o.titre)}</h2><p class="mut">Cocher les objectifs qui contribuent réellement à celui-ci. Les liens qui créeraient une boucle sont bloqués.</p>${cand.map(x=>{const l=(o.liens||[]).find(y=>y.id===x.id);const cyc=wouldCycle(o.id,x.id);return`<div class="row" style="padding:4px 0"><label class="chk" style="margin:0;color:var(--ink);flex:1"><input type="checkbox" data-l="${x.id}" ${l?'checked':''} ${cyc?'disabled':''}> ${esc(x.titre)} <span class="mut">(${{c:'court',m:'moyen',l:'long'}[x.type]})${cyc?' — boucle':''}</span></label><select data-p="${x.id}" style="width:90px" aria-label="Poids">${[1,2,3].map(n=>`<option ${l&&l.p===n?'selected':''}>${n}</option>`).join('')}</select></div>`}).join('')}<div class="row" style="margin-top:14px"><button class="p" id="ok">Enregistrer</button><button data-close>Annuler</button></div>`,m=>m.querySelector('#ok').onclick=()=>{const before=(o.liens||[]).map(l=>l.id+':'+l.p).join(',');o.liens=[...m.querySelectorAll('[data-l]:checked')].map(i=>({id:i.dataset.l,p:+m.querySelector(`[data-p="${i.dataset.l}"]`).value}));S.corrections.unshift({pid:p.id,d:new Date().toLocaleString('fr-FR'),t:`${o.titre} : liens modifiés (avant : ${before||'aucun'})`});closeM();save();tObjs(p)})}
 function drawEvo(C){const s=document.getElementById('evo');const pts=[];C.forEach(o=>(o.hist||[]).forEach(h=>pts.push(h.d)));const ds=[...new Set(pts)].sort();if(!ds.length){s.innerHTML='<text x="10" y="100" fill="currentColor" font-size="14">Pas encore d’évaluation datée.</text>';return}
-  const W=600,H=200,x=d=>40+(ds.length<2?260:(ds.indexOf(d)/(ds.length-1))*540),y=v=>H-24-v*1.5;const col=['#7f9a6b','#c0614a','#d98f8b','#8e5d3f','#c9a46a'];
+  const W=600,H=200,x=d=>40+(ds.length<2?260:(ds.indexOf(d)/(ds.length-1))*540),y=v=>H-24-v*1.5;const col=['#6c7055','#7b5b46','#a8716d','#b9a58c','#4a3a2e'];
   let h=[0,50,100].map(v=>`<line x1="40" x2="590" y1="${y(v)}" y2="${y(v)}" stroke="currentColor" opacity=".15"/><text x="4" y="${y(v)+4}" font-size="11" fill="currentColor" opacity=".6">${v}%</text>`).join('');
   C.forEach((o,i)=>{const hs=(o.hist||[]).slice().sort((a,b)=>a.d<b.d?-1:1);if(!hs.length)return;h+=`<polyline fill="none" stroke="${col[i%5]}" stroke-width="2.5" points="${hs.map(q=>`${x(q.d)},${y(lvVal(q.n)??0)}`).join(' ')}"/>`+hs.map(q=>`<circle cx="${x(q.d)}" cy="${y(lvVal(q.n)??0)}" r="4" fill="${col[i%5]}"><title>${esc(o.titre)} — ${fmt(q.d)}</title></circle>`).join('')});
   ds.forEach(d=>h+=`<text x="${x(d)}" y="${H-6}" font-size="11" text-anchor="middle" fill="currentColor" opacity=".6">${fmt(d).slice(0,5)}</text>`);s.innerHTML=h;
