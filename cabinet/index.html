@@ -646,7 +646,7 @@ window.__backupDirName=()=>BDIR?BDIR.name:'';
 window.__pickBackupDir=window.showDirectoryPicker?async()=>{try{BDIR=await showDirectoryPicker({mode:'readwrite'});await iset('bdir',BDIR);return true}catch(e){return false}}:null;
 window.__downloadBackup=async kind=>{const text=await seal(LAST);const name=`cabinet-${kind}-${new Date().toISOString().slice(0,19).replace(/[T:]/g,'-')}.json`;
   if(BDIR){try{let ok=(await BDIR.queryPermission({mode:'readwrite'}))==='granted';if(!ok)ok=(await BDIR.requestPermission({mode:'readwrite'}))==='granted';
-    if(ok){const fh=await BDIR.getFileHandle(name,{create:true});const w=await fh.createWritable();await w.write(text);await w.close();if(kind==='sauvegarde'){try{const L=[];for await(const [n,h] of BDIR.entries())if(h.kind==='file'&&/^cabinet-sauvegarde-.*\.json$/.test(n))L.push(n);L.sort().reverse().slice(10).forEach(n=>BDIR.removeEntry(n).catch(()=>{}))}catch(e){}}return}}catch(e){}}
+    if(ok){const fh=await BDIR.getFileHandle(name,{create:true});const w=await fh.createWritable();await w.write(text);await w.close();if(kind==='sauvegarde'){try{const L=[];for await(const [n,h] of BDIR.entries())if(h.kind==='file'&&/^cabinet-sauvegarde-.*\.json$/.test(n))L.push(n);L.sort().reverse().slice(5).forEach(n=>BDIR.removeEntry(n).catch(()=>{}))}catch(e){}}return}}catch(e){}}
 const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'application/json'}));
   a.download=`cabinet-${kind}-${new Date().toISOString().slice(0,10)}.json`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},800)};
 window.__importFile=(file,cb)=>{const r=new FileReader();r.onload=()=>{let w;try{w=JSON.parse(r.result)}catch(e){}
