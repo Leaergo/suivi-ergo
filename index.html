@@ -429,16 +429,23 @@ nav a.on{background:var(--yel)!important;color:var(--accink)!important}
 </style>
 <style>
 /* ——— Espace famille : couleurs fixes, sans photo (ne suit pas la palette de Léa) ——— */
-body.fam{--bg:#f7f2ea;--yel:#6e4a3a;--accink:#ffffff;--yelbg:#f1e4d3;--ink:#2e2420;--mut:#857568;--line:#eadfd2;background:#f7f2ea!important}
+body.fam{--bg:#f1ebdd;--yel:#344b3a;--accink:#f1ebdd;--yelbg:#e4e2d2;--ink:#17251f;--mut:#5c6656;--line:#ddd6c4;background:#f1ebdd!important}
 body.fam .bgart{display:none!important}
-body.fam .fb-ex{--fbbg:#fbefc4;--fbink:#3a2e12;--fbic:#f3dc8f;--fbacc:#3a2e12}
-body.fam .fb-cr{--fbbg:#efe2d2;--fbink:#3b2c22;--fbic:#e2cfb8;--fbacc:#3b2c22}
-body.fam .fb-ms{--fbbg:#f6dfdb;--fbink:#4a2522;--fbic:#ecc6bf;--fbacc:#4a2522}
-body.fam .fsec .dark,body.fam .fbtn{background:#6e4a3a!important;border-color:#6e4a3a!important;color:#fff!important}
-body.fam .fsec .msg.me{background:#6e4a3a!important;color:#fff!important}
-body.fam .meav{background:#efe2d2!important;color:#6e4a3a!important}
-body.fam nav a.on{background:#6e4a3a!important;color:#fff!important}
-@media(max-width:800px){body.fam .tabbar a{color:#857568!important}}
+body.fam .fb-ex{--fbbg:#344b3a;--fbink:#f1ebdd;--fbic:#4a6150;--fbacc:#f1ebdd}
+body.fam .fb-cr{--fbbg:#65745a;--fbink:#f1ebdd;--fbic:#7a8870;--fbacc:#f1ebdd}
+body.fam .fb-ms{--fbbg:#a6a078;--fbink:#17251f;--fbic:#bab58f;--fbacc:#17251f}
+body.fam .fitem{background:#f1ebdd!important;color:#17251f!important}body.fam .fitem .stx small,body.fam .fdone,body.fam .fdate{color:#5c6656!important;opacity:1!important}
+body.fam .fquote{color:#17251f}
+body.fam .fsec .dark,body.fam .fbtn{background:#344b3a!important;border-color:#344b3a!important;color:#f1ebdd!important}
+body.fam .fb-ex .fbtn{background:#a6a078!important;border-color:#a6a078!important;color:#17251f!important}
+body.fam .fsec .msg{background:#f1ebdd!important;color:#17251f!important}body.fam .fsec .msg .mut{color:#5c6656!important}
+body.fam .fsec .msg.me{background:#344b3a!important;color:#f1ebdd!important}body.fam .fsec .msg.me .mut{color:#d6dccf!important}
+body.fam .fsec textarea{background:#f1ebdd!important;color:#17251f!important;border-color:#8f8a66!important}
+body.fam .fic .ic{stroke:var(--fbink)!important}
+body.fam .tag{background:#e4e2d2;color:#344b3a;border:0}
+body.fam .meav{background:#65745a!important;color:#f1ebdd!important}
+body.fam nav a.on{background:#344b3a!important;color:#f1ebdd!important}
+@media(max-width:800px){body.fam .tabbar a{color:#65745a!important}}
 </style>
 <div id="pop"></div>
 <script>
@@ -601,7 +608,7 @@ function miniCal(){const y=TODAY.getFullYear(),m=TODAY.getMonth();const first=ne
   let c='';for(let i=0;i<off;i++)c+='<span></span>';for(let d=1;d<=n;d++)c+=`<span class="${d===TODAY.getDate()?'today':''} ${busy.has(d)?'busy':''}">${d}</span>`;
   return`<div class="glass w cal"><div class="row" style="justify-content:space-between"><b>${TODAY.toLocaleDateString('fr-FR',{month:'long',year:'numeric'})}</b></div><div class="calg">${['L','M','M','J','V','S','D'].map(x=>`<i>${x}</i>`).join('')}${c}</div></div>`}
 const PALETTES=[['Forêt',['#65745a','#a6a078','#344b3a','#d6c99a','#17251f'],'#f1ebdd'],['Soleil',['#fbbf2c','#f08a7e','#a99be6','#d9cfc4','#8aa53a']],['Lavande',['#a99be6','#f2a7b9','#7fb0de','#e3d3bd','#7cc7a9']],['Jardin',['#8fa382','#e39b7b','#d8b65e','#c9b8a6','#6f9fb6']],['Océan',['#6fa8dc','#f0b37e','#8fcfbf','#d8d2c8','#c39bd6']],['Terracotta',['#d07a55','#e7c27d','#8fa382','#e3d3c2','#b58db1']],['Rose poudré',['#e7a9ad','#9fc29a','#c7b5e3','#efd5a8','#8fb3cf']]];
-function curPal(){if(!S.reglages.palette&&!S.reglages.paletteAuto)return PALETTES[0];if(S.reglages.paletteAuto){const d=Math.floor(new Date(iso(TODAY)+'T12:00')/864e5);return PALETTES[d%PALETTES.length]}return PALETTES.find(p=>p[0]===S.reglages.palette)||PALETTES[0]}
+function curPal(){if(!S.reglages.palette&&!S.reglages.paletteAuto)return PALETTES[1];if(S.reglages.paletteAuto){const d=Math.floor(new Date(iso(TODAY)+'T12:00')/864e5);return PALETTES[d%PALETTES.length]}return PALETTES.find(p=>p[0]===S.reglages.palette)||PALETTES[1]}
 function inkFor(hex){const n=parseInt(hex.slice(1),16),r=n>>16&255,g=n>>8&255,b=n&255;const L=(0.299*r+0.587*g+0.114*b)/255;return L>0.62?'#1f1d1a':'#ffffff'}
 function applyTheme(){const [,c]=curPal();const R=document.documentElement.style;c.forEach((x,i)=>{R.setProperty(`--p${i+1}`,x);R.setProperty(`--p${i+1}t`,`color-mix(in srgb,${x} 38%,#fff)`);R.setProperty(`--p${i+1}d`,`color-mix(in srgb,${x} 45%,#1f1d1a)`)});
   R.setProperty('--yel',c[0]);R.setProperty('--accink',inkFor(c[0]));R.setProperty('--yelbg',`color-mix(in srgb,${c[0]} 22%,#fff)`);R.setProperty('--bg',curPal()[2]||`color-mix(in srgb,${c[0]} 6%,#f4f1ec)`)}
