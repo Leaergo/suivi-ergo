@@ -397,6 +397,36 @@ nav a.on{background:var(--yel)!important;color:var(--accink)!important}
 .rrow input:checked+.rbox{background:var(--yel);border-color:var(--yel);color:var(--accink)}
 .toast{background:var(--ink)}
 </style>
+<style>
+/* ——— Palette (p1…p5) ——— */
+.q-yel{background:var(--p1t)!important}.q-yel em{color:var(--p1d)!important}
+.q-pink{background:var(--p2t)!important}.q-pink em{color:var(--p2d)!important}
+.q-lav{background:var(--p3t)!important}.q-lav em{color:var(--p3d)!important}
+.q-beige{background:var(--p4t)!important}.q-beige em{color:var(--p4d)!important}
+.q-green{background:var(--p5t)!important}.q-green em{color:var(--p5d)!important}
+.sidecard{background:var(--p4t)!important}
+.fb-ex{--fbbg:var(--p1t);--fbink:#1f1d1a;--fbic:var(--p1);--fbacc:#1f1d1a}
+.fb-cr{--fbbg:var(--p3t);--fbink:#1f1d1a;--fbic:var(--p3);--fbacc:#1f1d1a}
+.fb-ms{--fbbg:var(--p2t);--fbink:#1f1d1a;--fbic:var(--p2);--fbacc:#1f1d1a}
+.obj{border-left-color:var(--p1)!important}.obj.m{border-left-color:var(--p2)!important}.obj.l{border-left-color:var(--p3)!important}
+/* Bibliothèque : carte blanche, seule l'étiquette est colorée */
+.tcard{background:#fff!important;color:var(--ink)!important;box-shadow:var(--sh)}
+.tcard h3{color:var(--ink)}.tcard p{color:#4a453f}.tcard .tvar{color:var(--mut)}
+.tcard button{background:var(--bg)!important;color:var(--ink)!important;border:0!important}
+.ctag{background:var(--cbg)!important;color:var(--cink)!important;border:0!important;font-weight:600}
+.ctag:before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--cacc);margin-right:6px;vertical-align:1px}
+.catchip{background:#fff!important;color:var(--ink)!important;border:1px solid var(--line)!important}.catchip i{background:var(--cacc)!important}.catchip.on{background:var(--cbg)!important;border-color:var(--cacc)!important;outline:0}
+/* Choix de palette */
+.pals{display:grid;gap:8px}
+.palrow{display:flex;align-items:center;gap:12px;width:100%;background:var(--bg)!important;border:2px solid transparent!important;border-radius:18px!important;padding:10px 14px;min-height:56px;color:var(--ink)!important;font-weight:500}
+.palrow.on{border-color:var(--ink)!important}.palrow b{font-weight:600}.palrow em{margin-left:auto;font-style:normal;font-weight:700}
+.pdots{display:flex}.pdots i{width:22px;height:22px;border-radius:50%;border:2px solid #fff;margin-left:-6px}.pdots i:first-child{margin-left:0}
+.tgl{display:flex;gap:12px;align-items:center;margin:14px 0 0;color:var(--ink);cursor:pointer}.tgl input{position:absolute;opacity:0;width:1px}
+.tsw{width:46px;height:28px;border-radius:99px;background:var(--line);position:relative;flex:none;transition:background .2s}.tsw:after{content:'';position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .2s}
+.tgl input:checked+.tsw{background:var(--yel)}.tgl input:checked+.tsw:after{transform:translateX(18px)}
+.tgl b{display:block;font-weight:600;font-size:14.5px}.tgl small{display:block;color:var(--mut);font-size:12.5px}
+.dotc2{background:conic-gradient(var(--p1) 0 20%,var(--p2) 0 40%,var(--p3) 0 60%,var(--p4) 0 80%,var(--p5) 0)!important}
+</style>
 <div id="pop"></div>
 <script>
 {
@@ -557,15 +587,17 @@ function miniCal(){const y=TODAY.getFullYear(),m=TODAY.getMonth();const first=ne
   const busy=new Set(S.seances.filter(x=>x.date.slice(0,7)===iso(TODAY).slice(0,7)).map(x=>+x.date.slice(8)));
   let c='';for(let i=0;i<off;i++)c+='<span></span>';for(let d=1;d<=n;d++)c+=`<span class="${d===TODAY.getDate()?'today':''} ${busy.has(d)?'busy':''}">${d}</span>`;
   return`<div class="glass w cal"><div class="row" style="justify-content:space-between"><b>${TODAY.toLocaleDateString('fr-FR',{month:'long',year:'numeric'})}</b></div><div class="calg">${['L','M','M','J','V','S','D'].map(x=>`<i>${x}</i>`).join('')}${c}</div></div>`}
-const THEMES=[['Soleil','#fbbf2c'],['Doré','#c9a55a'],['Sauge','#8fa382'],['Menthe','#7cc7a9'],['Ciel','#7fb0de'],['Lavande','#a99be6'],['Rose poudré','#e7a9ad'],['Terracotta','#d07a55']];
+const PALETTES=[['Soleil',['#fbbf2c','#f08a7e','#a99be6','#d9cfc4','#8aa53a']],['Lavande',['#a99be6','#f2a7b9','#7fb0de','#e3d3bd','#7cc7a9']],['Jardin',['#8fa382','#e39b7b','#d8b65e','#c9b8a6','#6f9fb6']],['Océan',['#6fa8dc','#f0b37e','#8fcfbf','#d8d2c8','#c39bd6']],['Terracotta',['#d07a55','#e7c27d','#8fa382','#e3d3c2','#b58db1']],['Rose poudré',['#e7a9ad','#9fc29a','#c7b5e3','#efd5a8','#8fb3cf']]];
+function curPal(){if(S.reglages.paletteAuto){const d=Math.floor(new Date(iso(TODAY)+'T12:00')/864e5);return PALETTES[d%PALETTES.length]}return PALETTES.find(p=>p[0]===S.reglages.palette)||PALETTES[0]}
 function inkFor(hex){const n=parseInt(hex.slice(1),16),r=n>>16&255,g=n>>8&255,b=n&255;const L=(0.299*r+0.587*g+0.114*b)/255;return L>0.62?'#1f1d1a':'#ffffff'}
-function applyTheme(){const a=S.reglages.accent||'#fbbf2c';const R=document.documentElement.style;R.setProperty('--yel',a);R.setProperty('--accink',inkFor(a));R.setProperty('--yelbg',`color-mix(in srgb,${a} 22%,#fff)`);R.setProperty('--bg',`color-mix(in srgb,${a} 6%,#f4f1ec)`);
-  document.querySelector('meta[name=theme-color]')?.setAttribute('content','#f4f1ec')}
-function themeModal(){const cur=S.reglages.accent||'#fbbf2c';
-  modal(`<h2>Couleur de l’appli</h2><p class="mut" style="margin-top:0">Choisissez une couleur : boutons, jour du calendrier, carte « Ma journée »… tout suit.</p><div class="swatches">${THEMES.map(([n,c])=>`<button type="button" class="sw ${c===cur?'on':''}" data-c="${c}" style="--c:${c}"><i></i><span>${n}</span></button>`).join('')}</div>
-  <label class="fpick" style="margin-top:12px"><input type="color" id="cc" value="${cur}"> Choisir une autre couleur</label><div class="row" style="margin-top:14px"><button class="p" data-close>Terminé</button></div>`,m=>{
-   const set=c=>{S.reglages.accent=c;save();applyTheme();m.querySelectorAll('.sw').forEach(b=>b.classList.toggle('on',b.dataset.c===c))};
-   m.querySelectorAll('.sw').forEach(b=>b.onclick=()=>set(b.dataset.c));m.querySelector('#cc').oninput=e=>set(e.target.value)})}
+function applyTheme(){const [,c]=curPal();const R=document.documentElement.style;c.forEach((x,i)=>{R.setProperty(`--p${i+1}`,x);R.setProperty(`--p${i+1}t`,`color-mix(in srgb,${x} 24%,#fff)`);R.setProperty(`--p${i+1}d`,`color-mix(in srgb,${x} 45%,#1f1d1a)`)});
+  R.setProperty('--yel',c[0]);R.setProperty('--accink',inkFor(c[0]));R.setProperty('--yelbg',`color-mix(in srgb,${c[0]} 22%,#fff)`);R.setProperty('--bg',`color-mix(in srgb,${c[0]} 6%,#f4f1ec)`)}
+const palRow=(n,c,on)=>`<button type="button" class="palrow ${on?'on':''}" data-pal="${n}"><span class="pdots">${c.map(x=>`<i style="background:${x}"></i>`).join('')}</span><b>${n}</b>${on?'<em>✓</em>':''}</button>`;
+function palHtml(){const cur=curPal()[0];return`<div class="pals">${PALETTES.map(([n,c])=>palRow(n,c,!S.reglages.paletteAuto&&n===cur)).join('')}</div>
+  <label class="tgl"><input type="checkbox" id="pauto" ${S.reglages.paletteAuto?'checked':''}><span class="tsw"></span><span><b>Changer de palette chaque jour</b><small>Aujourd’hui : ${curPal()[0]}. Demain, les couleurs changent toutes seules.</small></span></label>`}
+function bindPal(root,re){root.querySelectorAll('[data-pal]').forEach(b=>b.onclick=()=>{S.reglages.palette=b.dataset.pal;S.reglages.paletteAuto=false;save();applyTheme();re()});
+  root.querySelector('#pauto').onchange=e=>{S.reglages.paletteAuto=e.target.checked;save();applyTheme();re()}}
+function themeModal(){modal(`<h2>Palette de couleurs</h2><p class="mut" style="margin-top:0">Toute l’appli change : boutons, cartes, catégories, espace famille…</p><div id="palbox">${palHtml()}</div><div class="row" style="margin-top:14px"><button class="p" data-close>Terminé</button></div>`,m=>{const re=()=>{m.querySelector('#palbox').innerHTML=palHtml();bindPal(m,re)};bindPal(m,re)})}
 let ARTHTML=null;
 function applyFond(){const bg=document.querySelector('.bgart');if(!bg)return;if(ARTHTML==null)ARTHTML=bg.innerHTML;const f=S.reglages.fond;
   if(f){bg.innerHTML=`<img src="${f}" alt="">`;bg.style.opacity=S.reglages.fondOpacite??.45;bg.classList.add('photo')}else{bg.innerHTML='';bg.style.opacity='';bg.classList.remove('photo')}}
@@ -582,7 +614,7 @@ function fondModal(){const op=S.reglages.fondOpacite??.45;
 function weekStrip(){const d0=new Date(TODAY);const dow=(d0.getDay()+6)%7;d0.setDate(d0.getDate()-dow);const busy=new Set(S.seances.map(x=>x.date));
   return`<div class="week">${['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'].map((n,i)=>{const d=new Date(d0);d.setDate(d0.getDate()+i);const k=iso(d);const on=k===iso(TODAY);return`<div class="wd ${on?'on':''}"><small>${n}</small><span>${d.getDate()}${busy.has(k)?'<i></i>':''}</span></div>`}).join('')}</div>`}
 const capBars=list=>`<div class="caps">${list.map(([lab,v,c])=>`<div class="cap"><div class="capt"><div class="capf" style="height:${Math.max(v||0,26)}%;background:${c}"><b>${v==null?'–':v+'%'}</b></div></div><span>${esc(lab)}</span></div>`).join('')}</div>`;
-const CAPC=['#c9a55a','#7c8a72','#b0603f','#a59a8b'];
+const CAPC=['var(--p1)','var(--p2)','var(--p3)','var(--p5)'];
 function vAccueil(){
   const al=presAlert(),c=counts();const br=S.docs.filter(d=>d.statut==='brouillon');const h=new Date().getHours();
   const todo=[[c.seances,'Notes à terminer','Séances pas encore complétées','seances','Séances','pink'],[c.messages,'Messages non lus','Des familles vous ont écrit','messages','Familles','lav'],[al.length,'Ordonnances','À vérifier ou renouveler','alertes','Prescriptions','yel'],[pcoAlerts().length,'Forfait PCO','Bientôt terminé','alertes','PCO','beige'],[br.length,'Brouillons','Bilans et courriers en cours','bilans','Rédaction','green'],[c.dispo,'Premiers rendez-vous','Demandes à valider','dispo','Nouveaux','lav']].filter(t=>t[0]);
@@ -847,7 +879,7 @@ function outilForm(o,onDone,pid){const isNew=!o;o=o||{id:uid(),titre:'',consigne
       o.titre=t;o.cats=cp.get();o.cat=o.cats[0]||'Autre';o.consignes=m.querySelector('#k').value;o.variantes=m.querySelector('#v').value;if(pid&&isNew&&!m.querySelector('#b').checked)o.pid=pid;
       if(isNew)S.outils.push(o);save();closeM();onDone&&onDone(o)}})}
 const CATCOL=[['#efe4d0','#5a4523','#8a6a3f'],['#e5eadf','#3f4a39','#7c8a72'],['#f3e4d6','#7a3d24','#b0603f'],['#f3e9d2','#6b5420','#c9a55a'],['#e8e3dc','#45403a','#a59a8b'],['#dde4dc','#34402f','#5f6e57'],['#ead8bd','#5a4523','#8a6a3f'],['#f6efe3','#2b2a27','#2b2a27']];
-const catCol=c=>{const i=allCats().indexOf(c);return CATCOL[(i<0?0:i)%CATCOL.length]};
+const catCol=c=>{const i=allCats().indexOf(c);const k=((i<0?0:i)%5)+1;return[`var(--p${k}t)`,`var(--p${k}d)`,`var(--p${k})`]};
 const catStyle=c=>{const [bg,ink,acc]=catCol(c);return`--cbg:${bg};--cink:${ink};--cacc:${acc}`};
 function vBiblio(){let cat='';
   const draw=()=>{const cats=allCats().filter(c=>S.outils.some(o=>!o.archive&&!o.pid&&catsOf(o).includes(c)));const q=(document.getElementById('bq')?.value||'').toLowerCase();
@@ -887,11 +919,11 @@ function vDispo(){const L=S.slots.slice().sort((a,b)=>(a.d+a.h)<(b.d+b.h)?-1:1);
  document.querySelectorAll('[data-pr]').forEach(b=>b.onclick=()=>{const a=S.attente.find(x=>x.id===b.dataset.pr);const dispo=S.slots.filter(s=>s.statut==='dispo');modal(`<h2>Proposer à ${esc(a.nom)}</h2>${dispo.length?`<select id="s">${dispo.map(s=>`<option value="${s.id}">${fmt(s.d)} · ${s.h}</option>`).join('')}</select><p class="mut">Le créneau passe « en attente » jusqu’à la réponse de la famille. Aucune attribution automatique.</p><div class="row"><button class="p" id="ok">Proposer</button><button data-close>Annuler</button></div>`:'<p>Aucun créneau libre.</p><button data-close>Fermer</button>'}`,m=>{const ok=m.querySelector('#ok');if(ok)ok.onclick=()=>{const s=S.slots.find(x=>x.id===m.querySelector('#s').value);s.statut='attente';s.demande={enfant:a.nom,demandeur:a.nom,tel:a.contact,motif:'Proposé depuis la liste d’attente'};S.attente=S.attente.filter(x=>x!==a);closeM();save();vDispo();renderNav()}})});
  document.querySelectorAll('[data-bk]').forEach(b=>b.onclick=()=>{const s=S.slots.find(x=>x.id===b.dataset.bk);modal(`<h2>Demande de premier rendez-vous</h2><p class="mut">${fmt(s.d)} à ${s.h}</p><label>Nom du futur patient</label><input id="e"><label>Votre nom</label><input id="n"><label>Téléphone</label><input id="t"><label>Motif en quelques mots (pas d’informations médicales détaillées)</label><input id="m"><div class="row" style="margin-top:14px"><button class="p" id="ok">Envoyer la demande</button><button data-close>Annuler</button></div><p class="mut" id="er"></p>`,m=>m.querySelector('#ok').onclick=()=>{if(s.statut!=='dispo'){m.querySelector('#er').textContent='Ce créneau vient d’être pris. Choisissez-en un autre.';return}const e=m.querySelector('#e').value.trim(),n=m.querySelector('#n').value.trim();if(!e||!n){m.querySelector('#er').textContent='Nom du patient et du demandeur requis.';return}s.statut=S.reglages.reservation==='validation'?'attente':'confirme';s.demande={enfant:e,demandeur:n,tel:m.querySelector('#t').value,motif:m.querySelector('#m').value};closeM();save();vDispo();renderNav();toast('Demande envoyée (fictif)')})})}
 function vAlertes(){const al=presAlert();const pa=pcoAlerts();V(`<h1>Alertes</h1>${pa.length?`<h2 style="margin-top:14px">Forfaits PCO</h2><div class="card list">${pa.map(x=>`<div style="cursor:pointer" data-go="patients-${x.p.id}"><div class="who-row">${av(x.p)}<div><b>${esc(nomP(x.p))}</b><br><span class="mut">${esc(x.i.alerte)}</span></div></div><span class="tag w">${x.i.reste<=0||x.i.expire?'À renouveler':'Bientôt'}</span></div>`).join('')}</div>`:''}<h2 style="margin-top:18px">Ordonnances</h2><div class="card list">${al.map(a=>`<div style="cursor:pointer" data-ap="${a.r.pid}"><div><b>${esc(nomP(P(a.r.pid)))}</b> · ${esc(a.r.medecin)}<br><span class="mut">${esc(a.t)}</span></div><span class="tag w">${a.etat==='verifier'?'À vérifier':a.etat==='expiree'?'Expirée':'À renouveler'}</span></div>`).join('')||'<p class="mut">Aucune alerte.</p>'}</div><p class="mut" style="margin-top:10px">Une ordonnance renouvelée remplace l’ancienne : son rappel disparaît, sans doublon.</p>`);document.querySelectorAll('[data-ap]').forEach(d=>d.onclick=()=>{keepTab=true;tab='presc';location.hash='patients-'+d.dataset.ap})}
-function vReglages(){V(`<h1>Paramètres</h1><div class="card"><label>Nouveaux patients</label><select id="r1"><option value="validation" ${S.reglages.reservation==='validation'?'selected':''}>Demande soumise à validation (recommandé)</option><option value="immediat" ${S.reglages.reservation==='immediat'?'selected':''}>Réservation immédiate</option></select><label>Couleur de l’appli</label><button id="r6" type="button" class="row" style="gap:10px"><i class="dotc2"></i> Changer la couleur</button><label>Fond de l’accueil</label><button id="r5" type="button">Changer la photo de fond</button><label>Alerte PCO : prévenir quand il reste</label><select id="r4">${[3,5,8,10].map(n=>`<option value="${n}" ${(+S.reglages.pcoSeuil||5)===n?'selected':''}>${n} séances</option>`).join('')}</select><label>Horaires de messagerie</label><input id="r2" value="${esc(S.reglages.horaires)}"><label>Message automatique hors horaires</label><textarea id="r3" style="min-height:80px">${esc(S.reglages.horsHoraires)}</textarea></div>
+function vReglages(){V(`<h1>Paramètres</h1><div class="card" style="margin-bottom:14px"><h2>Palette de couleurs</h2><p class="mut" style="margin-top:2px">Choisissez une palette, ou laissez-la changer chaque jour.</p><div id="palbox">${palHtml()}</div></div><div class="card"><label>Nouveaux patients</label><select id="r1"><option value="validation" ${S.reglages.reservation==='validation'?'selected':''}>Demande soumise à validation (recommandé)</option><option value="immediat" ${S.reglages.reservation==='immediat'?'selected':''}>Réservation immédiate</option></select><label>Fond de l’accueil</label><button id="r5" type="button">Changer la photo de fond</button><label>Alerte PCO : prévenir quand il reste</label><select id="r4">${[3,5,8,10].map(n=>`<option value="${n}" ${(+S.reglages.pcoSeuil||5)===n?'selected':''}>${n} séances</option>`).join('')}</select><label>Horaires de messagerie</label><input id="r2" value="${esc(S.reglages.horaires)}"><label>Message automatique hors horaires</label><textarea id="r3" style="min-height:80px">${esc(S.reglages.horsHoraires)}</textarea></div>
  <div class="card" style="margin-top:14px"><h2>Journal des actions</h2><div class="mut" style="max-height:240px;overflow:auto">${S.journal.map(j=>`<div>${esc(j.d)} — ${esc(j.t)}</div>`).join('')||'Vide.'}</div></div>
  <div class="card" style="margin-top:14px"><h2>Données de démonstration</h2><p class="mut">Tout est fictif et reste dans ce navigateur.</p><button class="w" id="rs">Réinitialiser les données fictives</button></div>`);
  ['r1','r2','r3'].forEach((id,i)=>document.getElementById(id).onchange=e=>{S.reglages[['reservation','horaires','horsHoraires'][i]]=e.target.value;save();toast('Enregistré')});
- document.getElementById('r5').onclick=fondModal;document.getElementById('r6').onclick=themeModal;
+ document.getElementById('r5').onclick=fondModal;{const pb=document.getElementById('palbox');const re=()=>{pb.innerHTML=palHtml();bindPal(pb,re)};bindPal(pb,re)}
  document.getElementById('r4').onchange=e=>{S.reglages.pcoSeuil=+e.target.value;save();toast('Enregistré')};
  document.getElementById('rs').onclick=()=>modal('<h2>Réinitialiser ?</h2><p>Toutes les modifications faites dans le prototype seront perdues.</p><div class="row"><button class="w" id="ok">Réinitialiser</button><button data-close>Annuler</button></div>',m=>m.querySelector('#ok').onclick=()=>{S=seed();closeM();go()})}
 
