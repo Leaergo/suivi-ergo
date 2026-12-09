@@ -284,7 +284,7 @@ button.p,.btnp,button.dark{background:var(--yel);border-color:var(--yel);color:#
 .daycard h3{margin:0;font-size:22px;font-weight:600}.daycard p{margin:6px 0 0;font-size:14px;max-width:70%}
 .wbtn{margin-top:16px;background:#fff;border:0;min-height:44px;padding:0 18px;font-weight:600}
 .bigs{position:absolute;right:18px;bottom:16px;text-align:right}.bigs b{display:block;font-size:62px;font-weight:700;line-height:1}.bigs span{font-size:12px;line-height:1.2}
-.daycard:after{content:'';position:absolute;right:-40px;top:-40px;width:150px;height:150px;border-radius:50%;background:#fcd25f}
+.daycard:after{content:'';position:absolute;right:-40px;top:-40px;width:150px;height:150px;border-radius:50%;background:color-mix(in srgb,var(--yel) 55%,#fff)}
 .daycard>*{position:relative;z-index:1}
 .sidecard{border-radius:28px;background:var(--beige);display:grid;place-items:center;text-decoration:none;color:var(--ink)}.sidecard span{writing-mode:vertical-rl;transform:rotate(180deg);font-size:22px;font-weight:600}
 .qrow{display:flex;gap:12px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:none}
@@ -344,7 +344,7 @@ nav a,nav a:hover{color:var(--ink)}nav a.on{background:var(--yel);color:#1f1d1a}
 .fpick{display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;border-radius:99px;background:var(--beige);color:var(--ink);cursor:pointer;font-weight:500;margin:0}.fpick input{position:absolute;opacity:0;width:1px}.fpick .ic{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.6}
 input[type=range]{padding:0;border:0;background:none!important;accent-color:#2b2a27}
 
-.bgart{position:absolute;top:0;right:0;width:min(520px,100vw);height:470px;pointer-events:none;z-index:0;opacity:.95;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
+.bgart{position:absolute;top:0;right:0;width:min(520px,100vw);height:300px;pointer-events:none;z-index:0;opacity:.55;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
 .bgart .wcart{width:100%;height:100%}
 .wcart .pet{fill:#fffdf8;fill-opacity:.55;stroke:#2f2d29;stroke-width:1.1}
 .wcart .vein{fill:none;stroke:#2f2d29;stroke-width:.45;opacity:.75}
@@ -353,14 +353,14 @@ input[type=range]{padding:0;border:0;background:none!important;accent-color:#2b2
 .wcart .stem{fill:none;stroke:#2f2d29;stroke-width:1}
 .wcart .gold{fill:none;stroke:#c9a55a;stroke-width:1.2;opacity:.85}.wcart .goldd{fill:#c9a55a}
 .app{position:relative;z-index:1}
-@media(min-width:801px){.bgart{height:560px;width:520px}.homespace{height:150px}.week,.stats3{max-width:600px}}
+@media(min-width:801px){.bgart{height:320px;width:520px}}
 body:not(.home) .bgart{display:none}
 .homespace{height:250px}
-.hello2 h1{font-size:40px;line-height:1.05}
+.hello2 h1{font-size:32px;line-height:1.1}
 .stats3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
 .stats3>div{background:#ffffffd9;border-radius:22px;padding:14px 12px;box-shadow:var(--sh);display:grid;gap:2px}
 .stats3 b{font-size:30px;font-weight:600;line-height:1}.stats3 span{font-size:12.5px;color:var(--mut);line-height:1.2}
-.week .wd span{background:#ffffffd9}.week .wd.on span{background:#2b2a27;color:#faf7f1}
+.week .wd span{background:#fff}.week .wd.on span{background:var(--yel);color:#1f1d1a}
 .qcard{box-shadow:var(--sh)}.q-pink{background:#f3e4d6}.q-lav{background:#e5eadf}.q-yel{background:#f3e9d2}.q-beige{background:#efe4d0}.q-green{background:#dde4dc}
 .q-pink em{color:#9a4f30}.q-lav em{color:#4f5e48}.q-yel em{color:#7a5f22}.q-beige em{color:#6e5430}.q-green em{color:#3f4a39}
 .capf b{color:#fff}
@@ -536,13 +536,13 @@ function miniCal(){const y=TODAY.getFullYear(),m=TODAY.getMonth();const first=ne
   return`<div class="glass w cal"><div class="row" style="justify-content:space-between"><b>${TODAY.toLocaleDateString('fr-FR',{month:'long',year:'numeric'})}</b></div><div class="calg">${['L','M','M','J','V','S','D'].map(x=>`<i>${x}</i>`).join('')}${c}</div></div>`}
 let ARTHTML=null;
 function applyFond(){const bg=document.querySelector('.bgart');if(!bg)return;if(ARTHTML==null)ARTHTML=bg.innerHTML;const f=S.reglages.fond;
-  if(f){bg.innerHTML=`<img src="${f}" alt="">`;bg.style.opacity=S.reglages.fondOpacite??.45;bg.classList.add('photo')}else{bg.innerHTML=ARTHTML;bg.style.opacity='';bg.classList.remove('photo')}}
+  if(f){bg.innerHTML=`<img src="${f}" alt="">`;bg.style.opacity=S.reglages.fondOpacite??.45;bg.classList.add('photo')}else{bg.innerHTML='';bg.style.opacity='';bg.classList.remove('photo')}}
 function fondModal(){const op=S.reglages.fondOpacite??.45;
   modal(`<h2>Fond de l’accueil</h2><p class="mut" style="margin-top:0">Choisissez une photo : elle s’affiche en transparence derrière « Bonjour, Léa ». Elle reste sur ce téléphone.</p>
-  <div class="fprev">${S.reglages.fond?`<img src="${S.reglages.fond}" alt="" style="opacity:${op}">`:'<span class="mut">Aquarelle (par défaut)</span>'}</div>
+  <div class="fprev">${S.reglages.fond?`<img src="${S.reglages.fond}" alt="" style="opacity:${op}">`:'<span class="mut">Aucun fond pour l’instant</span>'}</div>
   <label class="fpick"><input type="file" accept="image/*" id="fimg">${ic('image')} Choisir une photo</label>
   ${S.reglages.fond?`<label>Transparence</label><input type="range" id="fop" min="0.15" max="0.9" step="0.05" value="${op}">`:''}
-  <div class="row" style="margin-top:14px">${S.reglages.fond?'<button id="fdef">Revenir à l’aquarelle</button>':''}<button class="p" data-close>Terminé</button></div><p class="mut" id="fer"></p>`,m=>{
+  <div class="row" style="margin-top:14px">${S.reglages.fond?'<button id="fdef">Retirer la photo</button>':''}<button class="p" data-close>Terminé</button></div><p class="mut" id="fer"></p>`,m=>{
    m.querySelector('#fimg').onchange=e=>{const file=e.target.files[0];if(!file)return;const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1400/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
      try{S.reglages.fond=c.toDataURL('image/jpeg',.82);save();applyFond();fondModal();toast('Fond mis à jour')}catch(err){m.querySelector('#fer').textContent='Photo trop lourde, essayez-en une autre.'}};im.src=rd.result};rd.readAsDataURL(file)};
    const r=m.querySelector('#fop');if(r)r.oninput=()=>{S.reglages.fondOpacite=+r.value;m.querySelector('.fprev img').style.opacity=r.value;applyFond()};if(r)r.onchange=save;
@@ -555,13 +555,12 @@ function vAccueil(){
   const al=presAlert(),c=counts();const br=S.docs.filter(d=>d.statut==='brouillon');const h=new Date().getHours();
   const todo=[[c.seances,'Notes à terminer','Séances pas encore complétées','seances','Séances','pink'],[c.messages,'Messages non lus','Des familles vous ont écrit','messages','Familles','lav'],[al.length,'Ordonnances','À vérifier ou renouveler','alertes','Prescriptions','yel'],[pcoAlerts().length,'Forfait PCO','Bientôt terminé','alertes','PCO','beige'],[br.length,'Brouillons','Bilans et courriers en cours','bilans','Rédaction','green'],[c.dispo,'Premiers rendez-vous','Demandes à valider','dispo','Nouveaux','lav']].filter(t=>t[0]);
   const suivis=S.patients.filter(p=>p.statut==='suivi');const nb=todo.reduce((a,t)=>a+t[0],0);
-  V(`<div class="hello2"><div><p class="mut" style="margin:0 0 2px;font-size:15px">${TODAY.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}</p><h1>${h<18?'Bonjour':'Bonsoir'},<br>Léa</h1></div><button class="fondbtn" id="fondbtn" aria-label="Changer le fond">${ic('image')}</button></div><div class="homespace"></div>
+  V(`<div class="hello2"><div><h1>${h<18?'Bonjour':'Bonsoir'}, Léa</h1></div><button class="fondbtn" id="fondbtn" aria-label="Changer le fond">${ic('image')}</button></div>
   ${weekStrip()}
-  <div class="stats3"><div><b>${suivis.length}</b><span>patients suivis</span></div><div><b>${S.seances.filter(x=>x.valide&&x.date.slice(0,7)===iso(TODAY).slice(0,7)).length}</b><span>séances ce mois-ci</span></div><div><b>${nb}</b><span>choses à voir</span></div></div>
+  <div class="sec"><h2>Ma journée</h2><a href="#seances">Tout voir</a></div>
+  <div class="dayrow"><div class="daycard"><h3>Prête pour la journée ?</h3><p>${suivis.length} patients suivis · ${nb} choses à regarder</p><button class="wbtn" data-go="note">+ Nouvelle séance</button><div class="bigs"><b>${S.seances.filter(x=>x.valide&&x.date.slice(0,7)===iso(TODAY).slice(0,7)).length}</b><span>séances validées<br>ce mois-ci</span></div></div><a class="sidecard" href="#patients"><span>Patients</span></a></div>
   <div class="sec"><h2>À faire</h2><a href="#alertes">Tout voir</a></div>
   <div class="qrow">${todo.map(t=>`<a class="qcard q-${t[5]}" href="#${t[3]}"><b>${t[1]}</b><p>${t[2]}</p><div class="qfoot"><span>${t[0]} en attente</span><em>${t[4]}</em></div></a>`).join('')||'<p class="mut">Tout est à jour.</p>'}</div>
-  <div class="sec"><h2>Progression</h2><a href="#patients">Tout voir</a></div>
-  <div class="wcard"><p class="mut" style="margin:0 0 10px">Moyenne des objectifs de chaque patient</p>${capBars(suivis.slice(0,4).map((p,i)=>[p.prenom,progPat(p),CAPC[i%4]]))}</div>
   <div class="sec"><h2>Rappels</h2></div>
   <div class="wcard">${S.rappels.map(r=>`<label class="rrow"><input type="checkbox" data-rp="${r.id}" ${r.fait?'checked':''}><span class="rbox">${r.fait?'✓':''}</span><span style="${r.fait?'text-decoration:line-through;opacity:.5':''}">${esc(r.t)}</span></label>`).join('')}
   <div class="row" style="margin-top:12px;flex-wrap:nowrap"><input id="nr" placeholder="Ajouter un rappel…"><button id="addr" class="ybtn" style="flex:none">+</button></div></div>`);
