@@ -1,0 +1,117 @@
+<style>
+#lock{position:fixed;inset:0;z-index:9999;background:#f6f1e8;display:grid;place-items:center;padding:20px;overflow:auto;font-family:Outfit,system-ui,sans-serif;color:#1f1d1a}
+body:not(.locked) #lock{display:none}
+.lk{width:100%;max-width:420px;background:#fff;border:1px solid #e9e1d4;border-radius:28px;padding:30px 26px;box-shadow:0 20px 50px rgba(63,17,22,.10)}
+.lk .lg{width:52px;height:52px;border-radius:16px;background:#fbbf2c;display:grid;place-items:center;font-weight:700;font-size:24px;margin-bottom:18px}
+.lk h1{font-size:28px;letter-spacing:-.02em;margin:0 0 6px;line-height:1.1}.lk p{margin:0 0 14px;color:#6f6a62;font-size:15px;line-height:1.5}
+.lk label{display:block;font-size:14px;color:#6f6a62;margin:14px 0 6px;font-weight:500}
+.lk input[type=password]{width:100%;font:inherit;font-size:17px;min-height:50px;padding:10px 14px;border-radius:14px;border:1px solid #e9e1d4;background:#f6f1e8;color:#1f1d1a}
+.lk input:focus{outline:2px solid #fbbf2c;border-color:#fbbf2c}
+.lk .ck{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#1f1d1a;margin-top:14px}.lk .ck input{width:20px;height:20px;margin-top:1px;accent-color:#1f1d1a}
+.lk .go{width:100%;min-height:52px;margin-top:18px;border:0;border-radius:16px;background:#fbbf2c;color:#1f1d1a;font:inherit;font-weight:600;font-size:17px;cursor:pointer}
+.lk .go:disabled{opacity:.5;cursor:default}
+.lk .alt{display:block;width:100%;margin-top:10px;background:none;border:0;color:#6f6a62;font:inherit;font-size:14px;text-decoration:underline;cursor:pointer;min-height:40px}
+.lk .err{color:#a33;font-size:14px;margin-top:10px;min-height:1px}
+.lk .warn{background:#fff3d1;color:#6b4c00;border-radius:14px;padding:10px 14px;font-size:14px;margin-top:14px;line-height:1.45}
+.lk .info{font-size:13px;color:#8a8378;margin-top:18px;line-height:1.45}
+#vstat{position:fixed;left:14px;bottom:14px;z-index:60;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.9);backdrop-filter:blur(12px);border:1px solid #e9e1d4;border-radius:99px;padding:6px 8px 6px 14px;font:13px Outfit,system-ui,sans-serif;color:#4a463f;box-shadow:0 6px 18px rgba(63,17,22,.08)}
+#vstat.bad{background:#fde7e4;color:#8a2a1f;cursor:pointer}
+#vstat button{border:0;background:#1f1d1a;color:#f6f1e8;border-radius:99px;font:inherit;font-weight:500;padding:5px 12px;min-height:30px;cursor:pointer}
+body.locked #vstat{display:none}
+@media(max-width:820px){#vstat{bottom:auto;top:10px;left:auto;right:10px}}
+@media print{#vstat,#lock{display:none!important}}
+#toFam,#fam2,#nav .sep{display:none!important}
+</style>
+<div id="lock" role="dialog" aria-modal="true"><div class="lk" id="lkc"><div class="lg">L</div><h1>Chargement…</h1></div></div>
+<div id="vstat" hidden><span id="vtx">Enregistré</span><button type="button" id="vlock">Verrouiller</button></div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const enc=new TextEncoder(),dec=new TextDecoder();
+const b64=u=>{let s='';u=new Uint8Array(u);for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)};
+const ub64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+/* --- petit stockage interne du navigateur (copie chiffrée + accès au fichier) --- */
+const idb=()=>new Promise((ok,ko)=>{const r=indexedDB.open('suivi-ergo-cabinet',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>ok(r.result);r.onerror=()=>ko(r.error)});
+const iget=async k=>{const d=await idb();return new Promise(ok=>{const q=d.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>ok(q.result);q.onerror=()=>ok(undefined)})};
+const iset=async(k,v)=>{const d=await idb();return new Promise((ok,ko)=>{const t=d.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=ok;t.onerror=()=>ko(t.error)})};
+/* --- chiffrement AES-GCM, clé dérivée du mot de passe --- */
+const derive=async(pw,salt)=>crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:310000,hash:'SHA-256'},await crypto.subtle.importKey('raw',enc.encode(pw),'PBKDF2',false,['deriveKey']),{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+let KEY=null,SALT=null,HANDLE=null,LAST=null,pending=null,timer=null,busy=false,fileOk=true;
+async function seal(obj){const pt=enc.encode(JSON.stringify(obj));const iv=crypto.getRandomValues(new Uint8Array(12));const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},KEY,pt);
+  return JSON.stringify({app:'suivi-ergo-cabinet',v:1,saved:new Date().toISOString(),salt:b64(SALT),iv:b64(iv),ct:b64(ct)})}
+async function unseal(text,pw){let w;try{w=JSON.parse(text)}catch(e){throw new Error('format')}if(!w||w.app!=='suivi-ergo-cabinet')throw new Error('format');
+  const salt=ub64(w.salt);const key=await derive(pw,salt);let pt;try{pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:ub64(w.iv)},key,ub64(w.ct))}catch(e){throw new Error('pw')}
+  return{data:JSON.parse(dec.decode(pt)),key,salt,saved:w.saved||''}}
+const FS=!!window.showSaveFilePicker;
+const fname=()=>HANDLE?HANDLE.name:'ce navigateur';
+/* --- enregistrement automatique --- */
+function stat(t,bad){const v=$('vstat');v.hidden=false;v.classList.toggle('bad',!!bad);$('vtx').textContent=t}
+async function writeFile(text){if(!HANDLE)return;try{if((await HANDLE.queryPermission({mode:'readwrite'}))!=='granted')throw 0;const w=await HANDLE.createWritable();await w.write(text);await w.close();fileOk=true}catch(e){fileOk=false}}
+async function flush(){if(busy||!pending||!KEY)return;busy=true;const obj=pending;pending=null;
+  try{const text=await seal(obj);await iset('copy',text);await writeFile(text);
+    const h=new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+    if(HANDLE&&!fileOk)stat('Fichier non accessible · cliquer pour réautoriser',true);else stat(`Enregistré à ${h} · ${fname()}`)}
+  catch(e){stat('Erreur d’enregistrement · faites une sauvegarde',true)}
+  busy=false;if(pending)flush()}
+window.__persist=(S,now)=>{LAST=S;pending=S;clearTimeout(timer);timer=setTimeout(flush,now?0:500)};
+$('vstat').addEventListener('click',async e=>{if(e.target.id==='vlock'||!$('vstat').classList.contains('bad')||!HANDLE)return;
+  if((await HANDLE.requestPermission({mode:'readwrite'}))==='granted'){pending=LAST;flush()}});
+$('vlock').onclick=async()=>{pending=pending||LAST;await flush();location.reload()};
+window.addEventListener('beforeunload',e=>{if(pending||busy){e.preventDefault();e.returnValue=''}});
+/* verrouillage automatique après 20 minutes sans activité */
+let idle=Date.now();['pointerdown','keydown','scroll'].forEach(ev=>addEventListener(ev,()=>idle=Date.now(),{passive:true}));
+setInterval(async()=>{if(KEY&&Date.now()-idle>20*60e3){pending=pending||LAST;await flush();location.reload()}},30e3);
+/* --- sauvegardes et import --- */
+window.__downloadBackup=async kind=>{const text=await seal(LAST);const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'application/json'}));
+  a.download=`cabinet-${kind}-${new Date().toISOString().slice(0,10)}.json`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},800)};
+window.__importFile=(file,cb)=>{const r=new FileReader();r.onload=()=>{let w;try{w=JSON.parse(r.result)}catch(e){}
+  if(w&&w.app==='suivi-ergo'&&w.data&&w.data.patients)return cb(w.data);
+  if(!w||w.app!=='suivi-ergo-cabinet'){alertBox('Ce fichier n’est pas une sauvegarde du cabinet.');return}
+  askPw('Mot de passe de cette sauvegarde',async pw=>{const o=await unseal(r.result,pw);cb(o.data)})};r.readAsText(file)};
+function alertBox(t){const p=$('pop');p.innerHTML=`<div class="modal"><div class="card"><p>${t}</p><button data-x>OK</button></div></div>`;p.querySelector('[data-x]').onclick=()=>p.innerHTML=''}
+function askPw(title,fn){const p=$('pop');p.innerHTML=`<div class="modal"><div class="card"><h2>${title}</h2><input type="password" id="apw" autocomplete="current-password"><p class="mut" id="aer"></p><div class="row" style="margin-top:12px"><button class="p" id="aok">Ouvrir</button><button id="ax">Annuler</button></div></div></div>`;
+  p.querySelector('#ax').onclick=()=>p.innerHTML='';p.querySelector('#aok').onclick=async()=>{try{await fn(p.querySelector('#apw').value);}catch(e){p.querySelector('#aer').textContent=e.message==='pw'?'Mot de passe incorrect.':'Fichier illisible.'}}}
+/* --- écrans --- */
+const card=h=>{$('lkc').innerHTML='<div class="lg">L</div>'+h};
+function start(data){document.body.classList.remove('locked');window.__startApp(data);
+  try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}stat(`Ouvert · ${fname()}`)}
+function busyBtn(b,t){b.disabled=true;b.dataset.t=b.textContent;b.textContent=t}
+function freeBtn(b){b.disabled=false;b.textContent=b.dataset.t}
+function scrSetup(){card(`<h1>Bienvenue dans votre cabinet</h1><p>Vos dossiers patients restent sur cet ordinateur, dans un fichier chiffré. Choisissez un mot de passe : il sera demandé à chaque ouverture.</p>
+  <label for="p1">Mot de passe (8 caractères minimum)</label><input type="password" id="p1" autocomplete="new-password">
+  <label for="p2">Le retaper</label><input type="password" id="p2" autocomplete="new-password">
+  <div class="warn">Sans ce mot de passe, <b>personne ne pourra récupérer les données</b>, pas même nous. Notez-le en lieu sûr.</div>
+  <label class="ck"><input type="checkbox" id="pk"> J’ai noté mon mot de passe en lieu sûr</label>
+  <div class="err" id="er"></div><button class="go" id="gk">${FS?'Choisir où enregistrer le fichier':'Créer mon cabinet'}</button>
+  <button class="alt" id="gh">J’ai déjà un fichier du cabinet</button>
+  <p class="info">${FS?'Conseil : enregistrez-le dans Documents. Pensez aussi à faire une sauvegarde sur une clé USB de temps en temps (Paramètres).':'Ce navigateur ne permet pas de choisir un fichier : les données restent dans le navigateur. Utilisez de préférence Google Chrome ou Microsoft Edge.'}</p>`);
+  $('gk').onclick=async()=>{const a=$('p1').value,b=$('p2').value,er=$('er');
+    if(a.length<8){er.textContent='8 caractères minimum.';return}if(a!==b){er.textContent='Les deux mots de passe ne sont pas identiques.';return}if(!$('pk').checked){er.textContent='Cochez la case une fois le mot de passe noté.';return}
+    if(FS){try{HANDLE=await showSaveFilePicker({suggestedName:'cabinet-suivi-ergo.json',types:[{description:'Données du cabinet (chiffrées)',accept:{'application/json':['.json']}}]})}catch(e){er.textContent='Choisissez un emplacement pour le fichier.';return}}
+    busyBtn($('gk'),'Préparation…');SALT=crypto.getRandomValues(new Uint8Array(16));KEY=await derive(a,SALT);if(HANDLE)await iset('handle',HANDLE);start(null)};
+  $('gh').onclick=openExisting}
+async function openExisting(){let text,h=null;
+  if(window.showOpenFilePicker){try{[h]=await showOpenFilePicker({types:[{description:'Données du cabinet',accept:{'application/json':['.json']}}]});text=await (await h.getFile()).text()}catch(e){return}}
+  else{text=await new Promise(ok=>{const i=document.createElement('input');i.type='file';i.accept='.json';i.onchange=()=>{const r=new FileReader();r.onload=()=>ok(r.result);r.readAsText(i.files[0])};i.click()})}
+  scrUnlock({text,h})}
+function scrUnlock(fromFile){card(`<h1>Cabinet de Léa</h1><p>${fromFile?'Fichier choisi. ':''}Entrez votre mot de passe pour ouvrir vos dossiers.</p>
+  <label for="pw">Mot de passe</label><input type="password" id="pw" autocomplete="current-password" autofocus>
+  <div class="err" id="er"></div><button class="go" id="gu">Ouvrir</button>${fromFile?'':'<button class="alt" id="gh">Ouvrir un autre fichier</button>'}
+  <p class="info">Fichier : ${fromFile?(fromFile.h?fromFile.h.name:'importé'):HANDLE?HANDLE.name:'enregistré dans ce navigateur'}</p>`);
+  const go=async()=>{const pw=$('pw').value,er=$('er'),b=$('gu');if(!pw)return;er.textContent='';
+    let fileText=null;const h=fromFile?fromFile.h:HANDLE;
+    if(h){try{const perm=await h.requestPermission({mode:'readwrite'});if(perm==='granted'&&!fromFile)fileText=await (await h.getFile()).text()}catch(e){}}
+    if(fromFile)fileText=fromFile.text;
+    busyBtn(b,'Ouverture…');const cands=[];
+    for(const t of [fileText,fromFile?null:await iget('copy')])if(t){try{cands.push(await unseal(t,pw))}catch(e){if(e.message==='pw'){er.textContent='Mot de passe incorrect.';freeBtn(b);return}}}
+    if(!cands.length){er.textContent='Fichier introuvable ou illisible.';freeBtn(b);return}
+    cands.sort((x,y)=>x.saved<y.saved?1:-1);const o=cands[0];KEY=o.key;SALT=o.salt;
+    if(fromFile){HANDLE=fromFile.h;if(HANDLE)await iset('handle',HANDLE)}
+    start(o.data);if(fromFile||cands.length>1)window.__persist(o.data,true)};
+  $('gu').onclick=go;$('pw').onkeydown=e=>{if(e.key==='Enter')go()};const gh=$('gh');if(gh)gh.onclick=openExisting;setTimeout(()=>$('pw').focus(),50)}
+const boot=async()=>{if(!window.crypto||!crypto.subtle){card('<h1>Navigateur non compatible</h1><p>Ouvrez cette page avec Google Chrome ou Microsoft Edge, à l’adresse https.</p>');return}
+  let copy=null;try{HANDLE=(await iget('handle'))||null;copy=await iget('copy')}catch(e){}
+  if(!copy&&!HANDLE)scrSetup();else scrUnlock(null)};
+if(document.readyState==='loading')addEventListener('DOMContentLoaded',boot);else boot();
+})();
+</script>
