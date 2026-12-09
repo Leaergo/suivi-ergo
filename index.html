@@ -375,6 +375,28 @@ nav a.on{background:#2b2a27;color:#faf7f1}
 @media(max-width:800px){.tabbar a.add,.tabbar a.add:hover{background:#2b2a27!important;color:#faf7f1!important;box-shadow:0 6px 16px #2b2a2740}}
 .side-items a.on{background:#efe4d0}
 </style>
+<style>
+/* ——— Couleur choisie par Léa (--yel) ——— */
+:root{--accink:#1f1d1a}
+.hbtns{position:absolute;right:0;top:4px;display:flex;gap:8px}.hbtns .fondbtn{position:static}
+.dotc2{display:inline-block;width:20px;height:20px;border-radius:50%;background:var(--yel);border:2px solid #fff;box-shadow:0 0 0 1px var(--line)}
+.swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.sw{display:grid;justify-items:center;gap:6px;background:none!important;border:0!important;padding:4px;min-height:0;font-size:12px;color:var(--ink)!important}
+.sw i{width:48px;height:48px;border-radius:50%;background:var(--c);border:3px solid #fff;box-shadow:0 0 0 1px var(--line)}.sw.on i{box-shadow:0 0 0 3px var(--ink)}
+input[type=color]{position:absolute;opacity:0;width:1px;height:1px}
+.daycard{background:var(--yel)!important;color:var(--accink)}.daycard p,.daycard .bigs span{color:var(--accink)}.daycard:after{background:color-mix(in srgb,var(--yel) 55%,#fff)!important}
+.week .wd.on span{background:var(--yel)!important;color:var(--accink)!important}.wd span i{background:var(--yel)}
+button.p,.btnp,button.dark,.ybtn,.fsec .dark,.fbtn{background:var(--yel)!important;border-color:var(--yel)!important;color:var(--accink)!important}
+.tabs button.on,.chip.on,.lvl button.on{background:var(--yel)!important;border-color:var(--yel)!important;color:var(--accink)!important}
+nav a.on{background:var(--yel)!important;color:var(--accink)!important}
+.side-items a.on{background:var(--yelbg)!important}
+@media(max-width:800px){.tabbar a.on{background:none!important;color:var(--ink)!important}.tabbar a.add,.tabbar a.add:hover{background:var(--yel)!important;color:var(--accink)!important;box-shadow:0 6px 16px color-mix(in srgb,var(--yel) 45%,transparent)!important}}
+.pav,.av2,.meav2{background:var(--yelbg)!important}
+.sobj.on .chk2{background:var(--yel)!important;border-color:var(--yel)!important}
+.ring .rv{stroke:var(--yel)!important}.bar i{background:var(--yel)!important}
+.rrow input:checked+.rbox{background:var(--yel);border-color:var(--yel);color:var(--accink)}
+.toast{background:var(--ink)}
+</style>
 <div id="pop"></div>
 <script>
 {
@@ -521,7 +543,7 @@ function modal(html,bind){const p=document.getElementById('pop');p.innerHTML=`<d
 const closeM=()=>document.getElementById('pop').innerHTML='';
 const V=h=>document.getElementById('view').innerHTML=h;
 
-function go(){save();renderNav();document.body.classList.toggle('home',mode==='famille'||!location.hash||location.hash==='#accueil');document.body.classList.toggle('fiche',mode!=='famille'&&/^#patients-/.test(location.hash));applyFond();if(mode==='famille'){vFamille();const el=location.hash.startsWith('#f-')&&document.getElementById(location.hash.slice(1));if(el)setTimeout(()=>el.scrollIntoView({behavior:'smooth'}),30);else window.scrollTo(0,0);return}
+function go(){save();applyTheme();renderNav();document.body.classList.toggle('home',mode==='famille'||!location.hash||location.hash==='#accueil');document.body.classList.toggle('fiche',mode!=='famille'&&/^#patients-/.test(location.hash));applyFond();if(mode==='famille'){vFamille();const el=location.hash.startsWith('#f-')&&document.getElementById(location.hash.slice(1));if(el)setTimeout(()=>el.scrollIntoView({behavior:'smooth'}),30);else window.scrollTo(0,0);return}
   const [r,arg,...rest]=(location.hash.slice(1)||'accueil').split('-');
   ({accueil:vAccueil,nouveau:vNouveau,note:()=>vNote(arg,rest[0]),patients:()=>arg?vFiche(arg):vPatients(),seances:vSeances,bilans:vBilans,biblio:vBiblio,courriers:vCourriers,messages:vMessages,dispo:vDispo,alertes:vAlertes,reglages:vReglages}[r]||vAccueil)();window.scrollTo(0,0)}
 let keepTab=false;window.addEventListener('hashchange',()=>{if(!keepTab)tab='infos';keepTab=false;go()});
@@ -535,6 +557,15 @@ function miniCal(){const y=TODAY.getFullYear(),m=TODAY.getMonth();const first=ne
   const busy=new Set(S.seances.filter(x=>x.date.slice(0,7)===iso(TODAY).slice(0,7)).map(x=>+x.date.slice(8)));
   let c='';for(let i=0;i<off;i++)c+='<span></span>';for(let d=1;d<=n;d++)c+=`<span class="${d===TODAY.getDate()?'today':''} ${busy.has(d)?'busy':''}">${d}</span>`;
   return`<div class="glass w cal"><div class="row" style="justify-content:space-between"><b>${TODAY.toLocaleDateString('fr-FR',{month:'long',year:'numeric'})}</b></div><div class="calg">${['L','M','M','J','V','S','D'].map(x=>`<i>${x}</i>`).join('')}${c}</div></div>`}
+const THEMES=[['Soleil','#fbbf2c'],['Doré','#c9a55a'],['Sauge','#8fa382'],['Menthe','#7cc7a9'],['Ciel','#7fb0de'],['Lavande','#a99be6'],['Rose poudré','#e7a9ad'],['Terracotta','#d07a55']];
+function inkFor(hex){const n=parseInt(hex.slice(1),16),r=n>>16&255,g=n>>8&255,b=n&255;const L=(0.299*r+0.587*g+0.114*b)/255;return L>0.62?'#1f1d1a':'#ffffff'}
+function applyTheme(){const a=S.reglages.accent||'#fbbf2c';const R=document.documentElement.style;R.setProperty('--yel',a);R.setProperty('--accink',inkFor(a));R.setProperty('--yelbg',`color-mix(in srgb,${a} 22%,#fff)`);R.setProperty('--bg',`color-mix(in srgb,${a} 6%,#f4f1ec)`);
+  document.querySelector('meta[name=theme-color]')?.setAttribute('content','#f4f1ec')}
+function themeModal(){const cur=S.reglages.accent||'#fbbf2c';
+  modal(`<h2>Couleur de l’appli</h2><p class="mut" style="margin-top:0">Choisissez une couleur : boutons, jour du calendrier, carte « Ma journée »… tout suit.</p><div class="swatches">${THEMES.map(([n,c])=>`<button type="button" class="sw ${c===cur?'on':''}" data-c="${c}" style="--c:${c}"><i></i><span>${n}</span></button>`).join('')}</div>
+  <label class="fpick" style="margin-top:12px"><input type="color" id="cc" value="${cur}"> Choisir une autre couleur</label><div class="row" style="margin-top:14px"><button class="p" data-close>Terminé</button></div>`,m=>{
+   const set=c=>{S.reglages.accent=c;save();applyTheme();m.querySelectorAll('.sw').forEach(b=>b.classList.toggle('on',b.dataset.c===c))};
+   m.querySelectorAll('.sw').forEach(b=>b.onclick=()=>set(b.dataset.c));m.querySelector('#cc').oninput=e=>set(e.target.value)})}
 let ARTHTML=null;
 function applyFond(){const bg=document.querySelector('.bgart');if(!bg)return;if(ARTHTML==null)ARTHTML=bg.innerHTML;const f=S.reglages.fond;
   if(f){bg.innerHTML=`<img src="${f}" alt="">`;bg.style.opacity=S.reglages.fondOpacite??.45;bg.classList.add('photo')}else{bg.innerHTML='';bg.style.opacity='';bg.classList.remove('photo')}}
@@ -556,7 +587,7 @@ function vAccueil(){
   const al=presAlert(),c=counts();const br=S.docs.filter(d=>d.statut==='brouillon');const h=new Date().getHours();
   const todo=[[c.seances,'Notes à terminer','Séances pas encore complétées','seances','Séances','pink'],[c.messages,'Messages non lus','Des familles vous ont écrit','messages','Familles','lav'],[al.length,'Ordonnances','À vérifier ou renouveler','alertes','Prescriptions','yel'],[pcoAlerts().length,'Forfait PCO','Bientôt terminé','alertes','PCO','beige'],[br.length,'Brouillons','Bilans et courriers en cours','bilans','Rédaction','green'],[c.dispo,'Premiers rendez-vous','Demandes à valider','dispo','Nouveaux','lav']].filter(t=>t[0]);
   const suivis=S.patients.filter(p=>p.statut==='suivi');const nb=todo.reduce((a,t)=>a+t[0],0);
-  V(`<div class="hello2"><div><h1>${h<18?'Bonjour':'Bonsoir'}, Léa</h1></div><button class="fondbtn" id="fondbtn" aria-label="Changer le fond">${ic('image')}</button></div>
+  V(`<div class="hello2"><div><h1>${h<18?'Bonjour':'Bonsoir'}, Léa</h1></div><span class="hbtns"><button class="fondbtn" id="themebtn" aria-label="Changer la couleur"><i class="dotc2"></i></button><button class="fondbtn" id="fondbtn" aria-label="Changer le fond">${ic('image')}</button></span></div>
   ${weekStrip()}
   <div class="sec"><h2>Ma journée</h2><a href="#seances">Tout voir</a></div>
   <div class="dayrow"><div class="daycard"><h3>Prête pour la journée ?</h3><p>${suivis.length} patients suivis · ${nb} choses à regarder</p><button class="wbtn" data-go="note">+ Nouvelle séance</button><div class="bigs"><b>${S.seances.filter(x=>x.valide&&x.date.slice(0,7)===iso(TODAY).slice(0,7)).length}</b><span>séances validées<br>ce mois-ci</span></div></div><a class="sidecard" href="#patients"><span>Patients</span></a></div>
@@ -567,7 +598,7 @@ function vAccueil(){
   <div class="row" style="margin-top:12px;flex-wrap:nowrap"><input id="nr" placeholder="Ajouter un rappel…"><button id="addr" class="ybtn" style="flex:none">+</button></div></div>`);
   document.querySelectorAll('[data-rp]').forEach(i=>i.onchange=()=>{S.rappels.find(r=>r.id===i.dataset.rp).fait=i.checked;go()});
   document.getElementById('addr').onclick=()=>{const v=document.getElementById('nr').value.trim();if(v){S.rappels.push({id:uid(),t:v,fait:false});go()}};
-  document.getElementById('fondbtn').onclick=fondModal;applyFond();
+  document.getElementById('fondbtn').onclick=fondModal;document.getElementById('themebtn').onclick=themeModal;applyFond();
 }
 /* ---------- Patients ---------- */
 let qFilter='',sFilter='';
@@ -856,11 +887,11 @@ function vDispo(){const L=S.slots.slice().sort((a,b)=>(a.d+a.h)<(b.d+b.h)?-1:1);
  document.querySelectorAll('[data-pr]').forEach(b=>b.onclick=()=>{const a=S.attente.find(x=>x.id===b.dataset.pr);const dispo=S.slots.filter(s=>s.statut==='dispo');modal(`<h2>Proposer à ${esc(a.nom)}</h2>${dispo.length?`<select id="s">${dispo.map(s=>`<option value="${s.id}">${fmt(s.d)} · ${s.h}</option>`).join('')}</select><p class="mut">Le créneau passe « en attente » jusqu’à la réponse de la famille. Aucune attribution automatique.</p><div class="row"><button class="p" id="ok">Proposer</button><button data-close>Annuler</button></div>`:'<p>Aucun créneau libre.</p><button data-close>Fermer</button>'}`,m=>{const ok=m.querySelector('#ok');if(ok)ok.onclick=()=>{const s=S.slots.find(x=>x.id===m.querySelector('#s').value);s.statut='attente';s.demande={enfant:a.nom,demandeur:a.nom,tel:a.contact,motif:'Proposé depuis la liste d’attente'};S.attente=S.attente.filter(x=>x!==a);closeM();save();vDispo();renderNav()}})});
  document.querySelectorAll('[data-bk]').forEach(b=>b.onclick=()=>{const s=S.slots.find(x=>x.id===b.dataset.bk);modal(`<h2>Demande de premier rendez-vous</h2><p class="mut">${fmt(s.d)} à ${s.h}</p><label>Nom du futur patient</label><input id="e"><label>Votre nom</label><input id="n"><label>Téléphone</label><input id="t"><label>Motif en quelques mots (pas d’informations médicales détaillées)</label><input id="m"><div class="row" style="margin-top:14px"><button class="p" id="ok">Envoyer la demande</button><button data-close>Annuler</button></div><p class="mut" id="er"></p>`,m=>m.querySelector('#ok').onclick=()=>{if(s.statut!=='dispo'){m.querySelector('#er').textContent='Ce créneau vient d’être pris. Choisissez-en un autre.';return}const e=m.querySelector('#e').value.trim(),n=m.querySelector('#n').value.trim();if(!e||!n){m.querySelector('#er').textContent='Nom du patient et du demandeur requis.';return}s.statut=S.reglages.reservation==='validation'?'attente':'confirme';s.demande={enfant:e,demandeur:n,tel:m.querySelector('#t').value,motif:m.querySelector('#m').value};closeM();save();vDispo();renderNav();toast('Demande envoyée (fictif)')})})}
 function vAlertes(){const al=presAlert();const pa=pcoAlerts();V(`<h1>Alertes</h1>${pa.length?`<h2 style="margin-top:14px">Forfaits PCO</h2><div class="card list">${pa.map(x=>`<div style="cursor:pointer" data-go="patients-${x.p.id}"><div class="who-row">${av(x.p)}<div><b>${esc(nomP(x.p))}</b><br><span class="mut">${esc(x.i.alerte)}</span></div></div><span class="tag w">${x.i.reste<=0||x.i.expire?'À renouveler':'Bientôt'}</span></div>`).join('')}</div>`:''}<h2 style="margin-top:18px">Ordonnances</h2><div class="card list">${al.map(a=>`<div style="cursor:pointer" data-ap="${a.r.pid}"><div><b>${esc(nomP(P(a.r.pid)))}</b> · ${esc(a.r.medecin)}<br><span class="mut">${esc(a.t)}</span></div><span class="tag w">${a.etat==='verifier'?'À vérifier':a.etat==='expiree'?'Expirée':'À renouveler'}</span></div>`).join('')||'<p class="mut">Aucune alerte.</p>'}</div><p class="mut" style="margin-top:10px">Une ordonnance renouvelée remplace l’ancienne : son rappel disparaît, sans doublon.</p>`);document.querySelectorAll('[data-ap]').forEach(d=>d.onclick=()=>{keepTab=true;tab='presc';location.hash='patients-'+d.dataset.ap})}
-function vReglages(){V(`<h1>Paramètres</h1><div class="card"><label>Nouveaux patients</label><select id="r1"><option value="validation" ${S.reglages.reservation==='validation'?'selected':''}>Demande soumise à validation (recommandé)</option><option value="immediat" ${S.reglages.reservation==='immediat'?'selected':''}>Réservation immédiate</option></select><label>Fond de l’accueil</label><button id="r5" type="button">Changer la photo de fond</button><label>Alerte PCO : prévenir quand il reste</label><select id="r4">${[3,5,8,10].map(n=>`<option value="${n}" ${(+S.reglages.pcoSeuil||5)===n?'selected':''}>${n} séances</option>`).join('')}</select><label>Horaires de messagerie</label><input id="r2" value="${esc(S.reglages.horaires)}"><label>Message automatique hors horaires</label><textarea id="r3" style="min-height:80px">${esc(S.reglages.horsHoraires)}</textarea></div>
+function vReglages(){V(`<h1>Paramètres</h1><div class="card"><label>Nouveaux patients</label><select id="r1"><option value="validation" ${S.reglages.reservation==='validation'?'selected':''}>Demande soumise à validation (recommandé)</option><option value="immediat" ${S.reglages.reservation==='immediat'?'selected':''}>Réservation immédiate</option></select><label>Couleur de l’appli</label><button id="r6" type="button" class="row" style="gap:10px"><i class="dotc2"></i> Changer la couleur</button><label>Fond de l’accueil</label><button id="r5" type="button">Changer la photo de fond</button><label>Alerte PCO : prévenir quand il reste</label><select id="r4">${[3,5,8,10].map(n=>`<option value="${n}" ${(+S.reglages.pcoSeuil||5)===n?'selected':''}>${n} séances</option>`).join('')}</select><label>Horaires de messagerie</label><input id="r2" value="${esc(S.reglages.horaires)}"><label>Message automatique hors horaires</label><textarea id="r3" style="min-height:80px">${esc(S.reglages.horsHoraires)}</textarea></div>
  <div class="card" style="margin-top:14px"><h2>Journal des actions</h2><div class="mut" style="max-height:240px;overflow:auto">${S.journal.map(j=>`<div>${esc(j.d)} — ${esc(j.t)}</div>`).join('')||'Vide.'}</div></div>
  <div class="card" style="margin-top:14px"><h2>Données de démonstration</h2><p class="mut">Tout est fictif et reste dans ce navigateur.</p><button class="w" id="rs">Réinitialiser les données fictives</button></div>`);
  ['r1','r2','r3'].forEach((id,i)=>document.getElementById(id).onchange=e=>{S.reglages[['reservation','horaires','horsHoraires'][i]]=e.target.value;save();toast('Enregistré')});
- document.getElementById('r5').onclick=fondModal;
+ document.getElementById('r5').onclick=fondModal;document.getElementById('r6').onclick=themeModal;
  document.getElementById('r4').onchange=e=>{S.reglages.pcoSeuil=+e.target.value;save();toast('Enregistré')};
  document.getElementById('rs').onclick=()=>modal('<h2>Réinitialiser ?</h2><p>Toutes les modifications faites dans le prototype seront perdues.</p><div class="row"><button class="w" id="ok">Réinitialiser</button><button data-close>Annuler</button></div>',m=>m.querySelector('#ok').onclick=()=>{S=seed();closeM();go()})}
 
