@@ -450,7 +450,7 @@ body.fam nav a.on{background:#344b3a!important;color:#f1ebdd!important}
 </style>
 <style>
 /* À faire : liste à cocher */
-.todo2{background:rgba(160,196,164,.26);border:1px solid rgba(255,255,255,.6);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);border-radius:26px;padding:6px 16px 14px;box-shadow:0 8px 24px rgba(60,90,64,.10)}
+.todo2{background:color-mix(in srgb,var(--bg) 55%,transparent);border:1px solid rgba(255,255,255,.7);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);border-radius:26px;padding:6px 16px 14px;box-shadow:0 8px 24px rgba(40,30,20,.06)}
 .todo2 .trow{border-bottom-color:rgba(255,255,255,.55)}.todo2 .tcount{background:rgba(255,255,255,.7)}.todo2 .tck{background:rgba(255,255,255,.55)}.todo2 input#nr{background:rgba(255,255,255,.7)}
 .trow{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);margin:0;cursor:pointer;position:relative}
 .trow input{position:absolute;opacity:0;width:1px;height:1px}
@@ -459,7 +459,7 @@ body.fam nav a.on{background:#344b3a!important;color:#f1ebdd!important}
 .ttx{flex:1;min-width:0}.ttx b{display:block;font-weight:600;font-size:15.5px}.ttx small{display:block;color:var(--mut);font-size:13px;margin-top:1px}
 .tcount{min-width:30px;height:30px;padding:0 9px;border-radius:99px;background:var(--yelbg);display:grid;place-items:center;font-weight:700;font-size:14px}
 .tgo{color:var(--mut);font-size:22px;line-height:1}
-.tadd{margin-top:12px}
+.tadd{margin-top:12px}.todo2 .trow:last-of-type{border-bottom:0}
 </style>
 <style>
 .pec{background:#fff;border-radius:24px;padding:16px 18px;box-shadow:var(--sh);margin-bottom:14px}.pec.warn{border:2px solid var(--cor)}
@@ -728,8 +728,11 @@ function vAccueil(){
   <div class="dayrow"><div class="daycard"><h3>Prête pour la journée ?</h3><p>${suivis.length} patients suivis · ${nb} choses à regarder</p><button class="wbtn" data-go="note">+ Nouvelle séance</button><div class="bigs"><b>${S.seances.filter(x=>x.valide&&x.date.slice(0,7)===iso(TODAY).slice(0,7)).length}</b><span>séances validées<br>ce mois-ci</span></div></div><a class="sidecard" href="#patients"><span>Patients</span></a></div>
   <div class="sec"><h2>À faire</h2><a href="#alertes">Tout voir</a></div>
   <div class="todo2">${todo.map((t,k)=>`<a class="trow" href="#${t[3]}"><span class="tck" style="--c:var(--p${k%5+1})"></span><span class="ttx"><b>${t[1]}</b><small>${t[2]}</small></span><span class="tcount">${t[0]}</span><span class="tgo">›</span></a>`).join('')}
-  ${S.rappels.map(r=>`<label class="trow rp2 ${r.fait?'done':''}"><input type="checkbox" data-rp="${r.id}" ${r.fait?'checked':''}><span class="tck sq">${r.fait?'✓':''}</span><span class="ttx"><b>${esc(r.t)}</b><small>Rappel</small></span></label>`).join('')}
-  ${todo.length||S.rappels.length?'':'<p class="mut" style="padding:14px">Tout est à jour.</p>'}
+
+  ${todo.length?'':'<p class="mut" style="padding:14px">Tout est à jour.</p>'}</div>
+  <div class="sec"><h2>Rappels</h2></div>
+  <div class="todo2">${S.rappels.map(r=>`<label class="trow rp2 ${r.fait?'done':''}"><input type="checkbox" data-rp="${r.id}" ${r.fait?'checked':''}><span class="tck sq">${r.fait?'✓':''}</span><span class="ttx"><b>${esc(r.t)}</b></span></label>`).join('')}
+  ${S.rappels.length?'':'<p class="mut" style="padding:14px 0 0">Aucun rappel.</p>'}
   <div class="row tadd" style="flex-wrap:nowrap"><input id="nr" placeholder="Ajouter un rappel…"><button id="addr" class="ybtn" style="flex:none">+</button></div></div>`);
   document.querySelectorAll('[data-rp]').forEach(i=>i.onchange=()=>{S.rappels.find(r=>r.id===i.dataset.rp).fait=i.checked;go()});
   document.getElementById('addr').onclick=()=>{const v=document.getElementById('nr').value.trim();if(v){S.rappels.push({id:uid(),t:v,fait:false});go()}};
