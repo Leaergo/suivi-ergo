@@ -354,7 +354,8 @@ input[type=range]{padding:0;border:0;background:none!important;accent-color:#2b2
 .wcart .gold{fill:none;stroke:#c9a55a;stroke-width:1.2;opacity:.85}.wcart .goldd{fill:#c9a55a}
 .app{position:relative;z-index:1}
 @media(min-width:801px){.bgart{height:320px;width:520px}}
-body:not(.home) .bgart{display:none}
+body:not(.home):not(.fiche) .bgart{display:none}
+body.fiche .bgart.photo{width:100%;height:340px}
 .homespace{height:250px}
 .hello2 h1{font-size:32px;line-height:1.1}
 .stats3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
@@ -520,7 +521,7 @@ function modal(html,bind){const p=document.getElementById('pop');p.innerHTML=`<d
 const closeM=()=>document.getElementById('pop').innerHTML='';
 const V=h=>document.getElementById('view').innerHTML=h;
 
-function go(){save();renderNav();document.body.classList.toggle('home',mode==='famille'||!location.hash||location.hash==='#accueil');if(mode==='famille'){vFamille();const el=location.hash.startsWith('#f-')&&document.getElementById(location.hash.slice(1));if(el)setTimeout(()=>el.scrollIntoView({behavior:'smooth'}),30);else window.scrollTo(0,0);return}
+function go(){save();renderNav();document.body.classList.toggle('home',mode==='famille'||!location.hash||location.hash==='#accueil');document.body.classList.toggle('fiche',mode!=='famille'&&/^#patients-/.test(location.hash));applyFond();if(mode==='famille'){vFamille();const el=location.hash.startsWith('#f-')&&document.getElementById(location.hash.slice(1));if(el)setTimeout(()=>el.scrollIntoView({behavior:'smooth'}),30);else window.scrollTo(0,0);return}
   const [r,arg,...rest]=(location.hash.slice(1)||'accueil').split('-');
   ({accueil:vAccueil,nouveau:vNouveau,note:()=>vNote(arg,rest[0]),patients:()=>arg?vFiche(arg):vPatients(),seances:vSeances,bilans:vBilans,biblio:vBiblio,courriers:vCourriers,messages:vMessages,dispo:vDispo,alertes:vAlertes,reglages:vReglages}[r]||vAccueil)();window.scrollTo(0,0)}
 let keepTab=false;window.addEventListener('hashchange',()=>{if(!keepTab)tab='infos';keepTab=false;go()});
