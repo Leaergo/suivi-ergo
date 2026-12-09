@@ -136,7 +136,7 @@ input,select,textarea{border-radius:14px;background:var(--glass);border-color:li
 /* Accueil */
 .hello{display:flex;justify-content:space-between;align-items:flex-start;padding:6px 2px 0}
 .hello .hi{font:400 26px/1.1 'Instrument Serif',serif;margin:0}.hello h1{font-size:54px;margin:0}.hello .sub{margin:8px 0 0;font-size:15px;line-height:1.35}
-.me{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--tealbg);color:var(--teal);font:400 26px 'Instrument Serif',serif;border:2px solid #fff;box-shadow:var(--sh)}
+.meav{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--tealbg);color:var(--teal);font:400 26px 'Instrument Serif',serif;border:2px solid #fff;box-shadow:var(--sh)}
 .herocard{position:relative;margin-top:22px;border-radius:30px;overflow:hidden;min-height:230px;box-shadow:var(--sh);border-top-left-radius:60px}
 .herocard .scene{position:absolute;inset:0;width:100%;height:100%}
 .hc-in{position:relative;padding:28px 24px}.hc-in h2{font-size:38px;line-height:1;color:#2a2c20;max-width:60%}
@@ -189,6 +189,16 @@ input,select,textarea{border-radius:14px;background:var(--glass);border-color:li
 .sobj{position:relative;border-bottom:0}.chk2{background:var(--card);z-index:1;position:relative}.sobj.on .chk2{background:var(--ink);border-color:var(--ink)}
 .lvl button{border-radius:12px;background:var(--glass)}.lvl button.on{background:var(--ink);border-color:var(--ink)}
 .ring text{font:500 9.5px Inter,sans-serif;fill:var(--ink)}.sumring .ring text{font:400 16px 'Instrument Serif',serif}
+
+.plan{display:grid;gap:0;margin-top:6px}
+.sobj{padding:0}.sobj.on{background:none;border-radius:0;margin:0;padding:0 0 12px}
+.srow{display:flex;align-items:center;gap:14px;width:100%;border:0;background:none;padding:14px 2px;text-align:left;min-height:64px;border-radius:0}
+.chk2{width:26px;height:26px;flex:none;border-radius:50%;border:1.5px solid var(--sand);display:grid;place-items:center;color:var(--card)}
+.stx{flex:1;min-width:0}.stx b{display:block;font-weight:500;font-size:15px}.stx small{display:block;font-size:12px;color:var(--mut);margin-top:2px}
+.ring{flex:none}.ring .rt{fill:none;stroke-width:4}.ring .rv{fill:none;stroke-width:4}
+.sumring{display:grid;justify-items:center;gap:2px}.sumring small{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.sobj .lvl{margin:0 0 0 40px}
+.herocard.fam .hc-in h2{max-width:none}
 /* Navigation */
 nav{background:light-dark(#fbf9f5d9,#20211bd9);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-right:1px solid var(--line);color:var(--ink)}
 nav .brand b{font-family:'Instrument Serif',serif;font-weight:400;font-size:30px;letter-spacing:0;text-transform:none;color:var(--ink)}nav .brand small{letter-spacing:.2em}
@@ -197,7 +207,7 @@ nav a,nav a:hover{color:var(--ink)}nav a:hover{background:var(--bg)}nav a.on{bac
 @media(max-width:800px){
  nav{position:fixed;left:0;right:0;bottom:0;top:auto;height:auto;padding:8px 6px calc(8px + env(safe-area-inset-bottom));border-radius:28px 28px 0 0;background:light-dark(#fbf9f5f0,#20211bf0);box-shadow:0 -8px 30px light-dark(#2a2a1a14,#0008);border:0;display:block}
  nav .desk,nav .brand,nav .sep{display:none!important}
- .tabbar{display:grid;grid-template-columns:repeat(5,1fr);align-items:center}
+ .tabbar{display:grid;grid-template-columns:repeat(5,1fr);align-items:center}.tabbar.fam{grid-template-columns:repeat(4,1fr)}
  .tabbar a{position:relative;display:grid;justify-items:center;gap:3px;color:var(--mut);text-decoration:none;font-size:11px;padding:4px 0}
  .tabbar a .ic{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.6}
  .tabbar a,.tabbar a:hover{background:none!important;text-transform:none;letter-spacing:0;border-radius:0}
@@ -353,7 +363,7 @@ const pcoBox=(p,big)=>{const i=pcoInfo(p);if(!i)return'';const pc=Math.min(100,M
 function counts(){return{messages:unread(),alertes:presAlert().length+pcoAlerts().length,dispo:S.slots.filter(s=>s.statut==='attente').length,seances:S.seances.filter(s=>!s.valide).length}}
 function renderNav(){
   const c=counts();let r=(location.hash.slice(1)||'accueil').split('-')[0];if(r==='note')r='seances';if(r==='nouveau')r='patients';
-  if(mode==='famille'){const p=P(famille);document.getElementById('nav').innerHTML=`<div class="brand">Espace famille</div><a href="#accueil" class="on"><span class="l">${ic('famille')}${esc(p.prenom)}</span></a><a href="#" id="toLea"><span class="l">${ic('accueil')}Vue de Léa</span></a>`;document.getElementById('toLea').onclick=e=>{e.preventDefault();mode='lea';go()};return}
+  if(mode==='famille'){const p=P(famille);document.getElementById('nav').innerHTML=`<div class="brand"><b>${esc(p.prenom)}</b><small>Espace famille</small></div><a href="#accueil" class="on desk"><span class="l">${ic('famille')}Suivi de ${esc(p.prenom)}</span></a><a href="#" class="desk toLea"><span class="l">${ic('accueil')}Revenir à la vue de Léa</span></a><div class="tabbar fam"><a href="#f-ex">${ic('biblio')}<span>Exercices</span></a><a href="#f-cr">${ic('bilans')}<span>Comptes rendus</span></a><a href="#f-ms">${ic('messages')}<span>Messages</span></a><a href="#" class="toLea">${ic('accueil')}<span>Vue Léa</span></a></div>`;document.querySelectorAll('.toLea').forEach(a=>a.onclick=e=>{e.preventDefault();mode='lea';location.hash='accueil';go()});return}
   document.getElementById('nav').innerHTML=`<div class="brand"><b>Léa</b><small>Ergothérapie</small></div>`+NAV.map(([k,t])=>`<a href="#${k}" class="${r===k?'on':''} desk"><span class="l">${ic(k)}${t}</span>${c[k]?`<span class="n">${c[k]}</span>`:''}</a>`).join('')+`<div class="sep desk"></div><a href="#" id="toFam" class="desk"><span class="l">${ic('famille')}Vue famille</span></a>
    <div class="tabbar">${[['accueil','Accueil'],['patients','Patients']].map(([k,t])=>`<a href="#${k}" class="${r===k?'on':''}">${ic(k)}<span>${t}</span></a>`).join('')}<a href="#note" class="add" aria-label="Nouvelle séance">${ic('plus2')}</a><a href="#messages" class="${r==='messages'?'on':''}">${ic('messages')}<span>Messages</span>${c.messages?'<i class="dot"></i>':''}</a><a href="#" id="more">${ic('menu')}<span>Plus</span>${(c.alertes+c.dispo+c.seances)?'<i class="dot"></i>':''}</a></div>`;
   document.getElementById('more').onclick=e=>{e.preventDefault();const p=document.getElementById('pop');p.innerHTML=`<div class="side-backdrop"><div class="side-menu"><div class="side-head"><span class="home-brand" style="color:var(--card)">Léa · Ergothérapie</span><button class="side-close" aria-label="Fermer">✕</button></div><p class="side-title">Cabinet de Léa</p><div class="side-items">${NAV.map(([k,t])=>`<a href="#${k}" class="${r===k?'on':''}"><span class="side-ic">${ic(k)}</span><span><b>${t}${c[k]?` <i class="sn">${c[k]}</i>`:''}</b><small>${DESC[k]||''}</small></span></a>`).join('')}<a href="#" id="fam2"><span class="side-ic">${ic('famille')}</span><span><b>Aperçu famille</b><small>Ce que voient les parents</small></span></a></div></div></div>`;
@@ -365,7 +375,7 @@ function modal(html,bind){const p=document.getElementById('pop');p.innerHTML=`<d
 const closeM=()=>document.getElementById('pop').innerHTML='';
 const V=h=>document.getElementById('view').innerHTML=h;
 
-function go(){save();renderNav();if(mode==='famille')return vFamille();
+function go(){save();renderNav();if(mode==='famille'){vFamille();const el=location.hash.startsWith('#f-')&&document.getElementById(location.hash.slice(1));if(el)setTimeout(()=>el.scrollIntoView({behavior:'smooth'}),30);else window.scrollTo(0,0);return}
   const [r,arg,...rest]=(location.hash.slice(1)||'accueil').split('-');
   ({accueil:vAccueil,nouveau:vNouveau,note:()=>vNote(arg,rest[0]),patients:()=>arg?vFiche(arg):vPatients(),seances:vSeances,bilans:vBilans,biblio:vBiblio,courriers:vCourriers,messages:vMessages,dispo:vDispo,alertes:vAlertes,reglages:vReglages}[r]||vAccueil)();window.scrollTo(0,0)}
 let keepTab=false;window.addEventListener('hashchange',()=>{if(!keepTab)tab='infos';keepTab=false;go()});
@@ -385,7 +395,7 @@ function vAccueil(){
   const suivis=S.patients.filter(p=>p.statut==='suivi');const faits=S.rappels.filter(r=>r.fait).length;
   const all=suivis.map(progPat).filter(v=>v!=null);const moy=all.length?Math.round(all.reduce((a,b)=>a+b,0)/all.length):0;
   const mois=S.seances.filter(x=>x.valide&&x.date.slice(0,7)===iso(TODAY).slice(0,7)).length;
-  V(`<div class="hello"><div><p class="hi">${h<18?'Bonjour,':'Bonsoir,'}</p><h1>Léa</h1><p class="mut sub">Un patient à la fois,<br>un petit pas après l’autre.</p></div><span class="me">L</span></div>
+  V(`<div class="hello"><div><p class="hi">${h<18?'Bonjour,':'Bonsoir,'}</p><h1>Léa</h1><p class="mut sub">Un patient à la fois,<br>un petit pas après l’autre.</p></div><span class="meav">L</span></div>
   <div class="herocard">${SCENE}<div class="hc-in"><h2>Petits pas,<br>grands progrès.</h2><button class="dark" data-go="note">Nouvelle séance <span aria-hidden="true">→</span></button></div></div>
   <div class="tiles">${[['note','seances','Séance'],['nouveau','patients','Patient'],['bilans','bilans','Bilan'],['courriers','courriers','Courrier']].map(([h,i,t])=>`<a class="tile" href="#${h}"><span>${ic(i)}</span>${t}</a>`).join('')}</div>
   <div class="plan-card"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><div><h2>À faire aujourd’hui</h2><p class="mut" style="margin:2px 0 0">${todo.reduce((a,t)=>a+t[0],0)} éléments · ${faits} rappel${faits>1?'s':''} fait${faits>1?'s':''} sur ${S.rappels.length}</p></div><a class="plus" href="#seances" aria-label="Voir">${ic('plus2')}</a></div>
@@ -695,11 +705,40 @@ function vReglages(){V(`<h1>Paramètres</h1><div class="card"><label>Nouveaux pa
  document.getElementById('rs').onclick=()=>modal('<h2>Réinitialiser ?</h2><p>Toutes les modifications faites dans le prototype seront perdues.</p><div class="row"><button class="w" id="ok">Réinitialiser</button><button data-close>Annuler</button></div>',m=>m.querySelector('#ok').onclick=()=>{S=seed();closeM();go()})}
 
 /* ---------- Espace famille ---------- */
-function vFamille(){const p=P(famille);const docs=S.docs.filter(d=>d.pid===p.id&&d.partage&&!d.toujoursPrive&&d.statut==='valide');const se=S.seances.filter(s=>s.pid===p.id&&s.partage&&s.valide);const ex=S.exos.filter(e=>e.pid===p.id);
- V(`<h1>Suivi de ${esc(p.prenom)}</h1><p class="mut">Vous voyez uniquement les éléments que Léa a choisi de partager.</p>
- <div class="card" style="margin-top:14px"><h2>Exercices à faire</h2><div class="list">${ex.map(e=>`<div><div><b>${esc(e.titre)}</b> · <span class="mut">${esc(e.freq)}, ${esc(e.duree)}</span><br>${esc(e.consignes)}<div class="mut">${e.faits.length} fois réalisé</div></div><button class="p" data-fx="${e.id}">C’est fait</button></div>`).join('')||'<p class="mut">Aucun exercice.</p>'}</div></div>
- <div class="card" style="margin-top:14px"><h2>Comptes rendus partagés</h2>${se.map(s=>`<div style="margin:8px 0"><b>Séance du ${fmt(s.date)}</b><br>${esc(s.resume)}</div>`).join('')||'<p class="mut">Rien de partagé pour l’instant.</p>'}${docs.map(d=>`<div style="margin:8px 0"><b>${esc(d.titre)}</b> <span class="tag">Lecture seule</span></div>`).join('')}</div>
- <div class="card" style="margin-top:14px"><h2>Messages</h2><p class="flag">Messagerie non urgente : pas de réponse immédiate garantie. En cas d’urgence, appelez le 15.</p>${thread(p.id,'famille')}<textarea id="fm" style="min-height:70px;margin-top:8px" placeholder="Une question, une observation…"></textarea><button class="p" id="fs" style="margin-top:8px">Envoyer</button></div>`);
+function vFamille(){const p=P(famille);const docs=S.docs.filter(d=>d.pid===p.id&&d.partage&&!d.toujoursPrive&&d.statut==='valide');const se=S.seances.filter(s=>s.pid===p.id&&s.partage&&s.valide).sort((a,b)=>a.date<b.date?1:-1);const ex=S.exos.filter(e=>e.pid===p.id);
+ const parent=(p.resp&&p.resp[0]?.nom)||(p.refs||'').split('—')[0].replace(/\(.*\)/,'').trim()||'Bonjour';const pre=parent.split(' ')[0];
+ const semaine=ex.reduce((a,e)=>a+e.faits.filter(f=>(TODAY-new Date(f.d+'T12:00'))/864e5<7).length,0);const nonlus=S.msgs.filter(m=>m.pid===p.id&&m.de==='lea').length;
+ V(`<div class="hello"><div><p class="hi">Bonjour,</p><h1>${esc(pre)}</h1><p class="mut sub">Le suivi de ${esc(p.prenom)},<br>partagé par Léa.</p></div><span class="meav">${esc(p.prenom[0])}</span></div>
+ <div class="herocard fam">${SCENE}<div class="hc-in"><h2>Bravo ${esc(p.prenom)} !</h2><p class="hc-sub">${semaine} exercice${semaine>1?'s':''} fait${semaine>1?'s':''} cette semaine</p></div></div>
+ <div class="fblocks">
+  <a class="fb fb-ex" href="#f-ex"><span class="fic">${ic('biblio')}</span><b>${ex.length}</b><span>Exercice${ex.length>1?'s':''} à faire</span></a>
+  <a class="fb fb-cr" href="#f-cr"><span class="fic">${ic('bilans')}</span><b>${se.length+docs.length}</b><span>Compte${se.length+docs.length>1?'s':''} rendu${se.length+docs.length>1?'s':''}</span></a>
+  <a class="fb fb-ms" href="#f-ms"><span class="fic">${ic('messages')}</span><b>${nonlus}</b><span>Message${nonlus>1?'s':''} de Léa</span></a>
+ </div>
+ <section class="fsec fb-ex" id="f-ex"><div class="fhead"><span class="fic">${ic('biblio')}</span><div><p class="feb">À la maison</p><h2>Exercices à faire</h2></div></div>
+  ${ex.map(e=>{const w=e.faits.filter(f=>(TODAY-new Date(f.d+'T12:00'))/864e5<7).length;return`<div class="fitem"><div class="stx"><b>${esc(e.titre)}</b><small>${esc(e.freq)} · ${esc(e.duree)}</small><p>${esc(e.consignes)}</p><span class="fdone">${e.faits.length?`✓ ${e.faits.length} fois réalisé${w?` · ${w} cette semaine`:''}`:'Pas encore commencé'}</span></div><button class="fbtn" data-fx="${e.id}">C’est fait</button></div>`}).join('')||'<p class="mut">Aucun exercice pour le moment.</p>'}</section>
+ <section class="fsec fb-cr" id="f-cr"><div class="fhead"><span class="fic">${ic('bilans')}</span><div><p class="feb">Partagés par Léa</p><h2>Comptes rendus</h2></div></div>
+  ${se.map(s=>`<div class="fitem col"><small class="fdate">Séance du ${fmt(s.date)}</small><p class="fquote">${esc(s.resume)}</p></div>`).join('')}${docs.map(d=>`<div class="fitem"><div class="stx"><b>${esc(d.titre)}</b><small>${esc(d.type)} · ${fmt(d.date)}</small></div><span class="tag">Lecture seule</span></div>`).join('')}${se.length+docs.length?'':'<p class="mut">Rien de partagé pour l’instant.</p>'}</section>
+ <section class="fsec fb-ms" id="f-ms"><div class="fhead"><span class="fic">${ic('messages')}</span><div><p class="feb">Avec Léa</p><h2>Messages</h2></div></div>
+  <p class="fnote">Messagerie non urgente : pas de réponse immédiate. En cas d’urgence, appelez le 15.</p>${thread(p.id,'famille')}<textarea id="fm" style="min-height:70px;margin-top:10px" placeholder="Une question, une observation…"></textarea><button class="dark" id="fs" style="margin-top:10px">Envoyer</button></section>
+ <style>
+ .herocard.fam{min-height:170px}.hc-sub{margin:8px 0 0;color:#3c3f2e;font-size:14px}
+ .fblocks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
+ .fb{border-radius:24px;padding:14px 12px;display:grid;gap:2px;text-decoration:none;color:var(--fbink);background:var(--fbbg);box-shadow:var(--sh)}
+ .fb b{font:400 36px/1 'Instrument Serif',serif;margin-top:8px}.fb span:last-child{font-size:12px;line-height:1.25}
+ .fic{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:var(--fbic)}.fic .ic{width:19px;height:19px;stroke:var(--fbink);fill:none;stroke-width:1.6}
+ .fb-ex{--fbbg:light-dark(#dfe3d3,#2c3124);--fbink:light-dark(#3e4430,#d4dabd);--fbic:light-dark(#c9cfb7,#3a412f);--fbacc:light-dark(#5d6447,#b9c19a)}
+ .fb-cr{--fbbg:light-dark(#efe2d1,#3a3024);--fbink:light-dark(#5e4533,#e6cdb5);--fbic:light-dark(#e2cdb4,#4a3c2d);--fbacc:light-dark(#8a6347,#d7b493)}
+ .fb-ms{--fbbg:light-dark(#f2dfdc,#3c2a28);--fbink:light-dark(#7a4a46,#ebc2be);--fbic:light-dark(#e6c7c2,#4d3533);--fbacc:light-dark(#a8716d,#dca6a2)}
+ .fsec{margin-top:18px;border-radius:28px;padding:20px 18px;background:var(--fbbg);color:var(--fbink);scroll-margin-top:16px}
+ .fhead{display:flex;gap:12px;align-items:center;margin-bottom:10px}.feb{margin:0;font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.75}.fsec h2{color:var(--fbink)}
+ .fitem{display:flex;gap:12px;align-items:center;justify-content:space-between;background:light-dark(#ffffff8c,#00000026);border-radius:20px;padding:14px;margin-top:10px}
+ .fitem.col{display:block}.fitem p{margin:6px 0 0;font-size:14px}.fitem .stx small{color:inherit;opacity:.7}
+ .fdone{display:inline-block;margin-top:8px;font-size:12px;font-weight:500;color:var(--fbacc)}
+ .fbtn{flex:none;border:0;background:var(--fbacc);color:#fff;border-radius:99px;min-height:42px;padding:0 16px}
+ .fdate{font-size:11px;letter-spacing:.1em;text-transform:uppercase;opacity:.7}.fquote{font:400 19px/1.3 'Instrument Serif',serif!important;margin-top:6px!important}
+ .fnote{font-size:12.5px;margin:0 0 6px;opacity:.85}.fsec .msg{background:light-dark(#ffffff99,#0000002a)}.fsec .msg.me{background:var(--fbacc);color:#fff}.fsec .msg.me .mut{color:#ffffffcc}
+ </style>`);
  document.querySelectorAll('[data-fx]').forEach(b=>b.onclick=()=>modal(`<h2>Exercice réalisé</h2><label>Petite note (facultatif)</label><textarea id="n" style="min-height:70px"></textarea><div class="row" style="margin-top:12px"><button class="p" id="ok">Enregistrer</button><button data-close>Annuler</button></div>`,m=>m.querySelector('#ok').onclick=()=>{S.exos.find(e=>e.id===b.dataset.fx).faits.push({d:iso(TODAY),note:m.querySelector('#n').value});closeM();save();vFamille();toast('Merci ! Léa le verra dans le dossier')}));
  document.getElementById('fs').onclick=()=>{const t=document.getElementById('fm').value.trim();if(!t)return;S.msgs.push({id:uid(),pid:p.id,de:'famille',auteur:p.refs.split('—')[0].trim(),d:new Date().toLocaleString('fr-FR').slice(0,16),t,lu:false});save();vFamille();toast('Message envoyé (fictif)')}}
 
