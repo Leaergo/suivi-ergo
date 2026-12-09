@@ -208,6 +208,15 @@ h1,h2,.serif{font-weight:700;letter-spacing:-.025em}h1{font-size:36px;line-heigh
 .av2,.meav{font-weight:700;font-size:16px}.prow .pname{font-weight:700;font-size:17px}.side-title{font-weight:700;font-size:26px}
 .phead h1{font-size:38px}.sumring .ring text{font-weight:700;font-size:14px}
 .fb b{font-weight:800;font-size:30px}.fquote{font-weight:500!important;font-size:15.5px!important;line-height:1.5!important}
+
+.tgrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+.tcard{background:var(--cbg);color:var(--cink);border-radius:26px;padding:18px;display:grid;gap:8px;align-content:start;box-shadow:var(--sh)}
+.tcard h3{font-size:18px;font-weight:700;margin:4px 0 0;letter-spacing:-.01em}.tcard p{margin:0;font-size:14px;opacity:.9}.tvar{font-size:12.5px;opacity:.8}
+.tcard button{background:#ffffffa6;border-color:transparent;color:var(--cink);min-height:38px;font-size:13px}
+.ctag{font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--cacc);color:#fff}
+.catchip i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--cacc);margin-right:8px;vertical-align:1px}
+.catchip{background:var(--cbg)!important;color:var(--cink)!important;border-color:transparent!important;font-weight:600}
+.catchip.on{background:var(--cacc)!important;color:#fff!important}.catchip.on i{background:#fff}
 /* Navigation */
 nav{background:light-dark(#fbf9f5d9,#20211bd9);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-right:1px solid var(--line);color:var(--ink)}
 nav .brand b{font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:400;font-size:30px;letter-spacing:0;text-transform:none;color:var(--ink)}nav .brand small{letter-spacing:.2em}
@@ -601,7 +610,7 @@ function vNote(pid,sid){
   V(`<a href="#patients-${pid}" class="mut" style="text-decoration:none" id="back">‹ ${esc(nomP(p))}</a>
   <div class="row" style="justify-content:space-between;margin:8px 0 14px"><div class="who-row">${av(p)}<div><h1 style="font-size:24px">Séance · ${esc(p.prenom)}</h1>${(()=>{const i=pcoInfo(p);return i?`<div class="mut">${esc(p.payeur)} : séance ${se.valide?i.used:i.used+1} sur ${i.total}</div>`:''})()}<input type="date" id="sd" value="${se.date}" style="width:auto;padding:4px 10px;font-size:14px"></div></div>${se.valide?'<span class="tag ok">Validée</span>':''}</div>
   <div class="card"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><div><p class="eb">Aujourd’hui</p><h2>Objectifs travaillés</h2></div><span id="objsum"></span></div><div id="objs">${objHtml()}</div></div>
-  <div class="card" style="margin-top:14px"><h2>Outils utilisés</h2><div class="chips">${outils.map(o=>`<button class="chip ${se.outils.includes(o.id)?'on':''}" data-st="${o.id}">${esc(o.titre)}</button>`).join('')}<button class="chip add" id="qo">+ Nouvel outil</button></div></div>
+  <div class="card" style="margin-top:14px"><h2>Outils utilisés</h2><div class="chips">${outils.map(o=>`<button class="chip catchip ${se.outils.includes(o.id)?'on':''}" style="${catStyle(catsOf(o)[0]||'')}" data-st="${o.id}"><i></i>${esc(o.titre)}</button>`).join('')}<button class="chip add" id="qo">+ Nouvel outil</button></div></div>
   <div class="card" style="margin-top:14px"><h2>Notes de séance</h2><textarea id="sb" placeholder="Tout ce que vous avez observé, en vrac…" style="min-height:140px">${esc(se.brut)}</textarea>
    <div class="grid" style="margin-top:4px"><div><label>Progrès</label><textarea id="pg" style="min-height:70px" placeholder="Ce qui avance">${esc(se.progres)}</textarea></div><div><label>Difficultés</label><textarea id="df" style="min-height:70px" placeholder="Ce qui bloque">${esc(se.diff)}</textarea></div><div><label>Pour la prochaine fois</label><textarea id="su" style="min-height:70px" placeholder="À prévoir">${esc(se.suite)}</textarea></div></div></div>
   <details class="card" style="margin-top:14px" ${se.resume?'open':''}><summary><b>Résumé pour la famille</b> <span class="mut">(facultatif)</span></summary>
@@ -668,9 +677,12 @@ function outilForm(o,onDone,pid){const isNew=!o;o=o||{id:uid(),titre:'',consigne
     m.querySelector('#ok').onclick=()=>{const t=m.querySelector('#t').value.trim();if(!t){m.querySelector('#er').textContent='Donnez un nom à l’outil.';return}
       o.titre=t;o.cats=cp.get();o.cat=o.cats[0]||'Autre';o.consignes=m.querySelector('#k').value;o.variantes=m.querySelector('#v').value;if(pid&&isNew&&!m.querySelector('#b').checked)o.pid=pid;
       if(isNew)S.outils.push(o);save();closeM();onDone&&onDone(o)}})}
+const CATCOL=[['#d9e8df','#1f4a3c','#2f6b56'],['#e6e1f7','#3d3280','#5b4bc4'],['#fde4d4','#8a3a1c','#d4693a'],['#f8edc4','#6b5210','#b58a12'],['#dbe9f6','#1f4f7a','#3b7cbf'],['#f6dde4','#8a2f4b','#c25478'],['#e4e6d4','#4b5139','#6f7752'],['#f1e0d2','#6e3f24','#a8643e']];
+const catCol=c=>{const i=allCats().indexOf(c);return CATCOL[(i<0?0:i)%CATCOL.length]};
+const catStyle=c=>{const [bg,ink,acc]=catCol(c);return`--cbg:${bg};--cink:${ink};--cacc:${acc}`};
 function vBiblio(){let cat='';
   const draw=()=>{const cats=allCats().filter(c=>S.outils.some(o=>!o.archive&&!o.pid&&catsOf(o).includes(c)));const q=(document.getElementById('bq')?.value||'').toLowerCase();
-  document.getElementById('bl').innerHTML=`<div class="chips" style="margin-bottom:12px"><button class="chip ${!cat?'on':''}" data-c="">Toutes</button>${cats.map(c=>`<button class="chip ${cat===c?'on':''}" data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div><div class="grid">${S.outils.filter(o=>!o.archive&&!o.pid&&(!cat||catsOf(o).includes(cat))&&o.titre.toLowerCase().includes(q)).map(o=>`<div class="card"><div class="row" style="gap:6px">${catsOf(o).map(c=>`<span class="tag">${esc(c)}</span>`).join('')}</div><h3 style="margin-top:8px">${esc(o.titre)}</h3><p class="mut">${esc(o.consignes)}${o.variantes?'<br>Variantes : '+esc(o.variantes):''}</p><div class="row"><button data-ed="${o.id}">Modifier</button><button data-ar="${o.id}">Archiver</button></div></div>`).join('')||'<p class="mut">Aucun outil.</p>'}</div>`;
+  document.getElementById('bl').innerHTML=`<div class="chips" style="margin-bottom:14px"><button class="chip ${!cat?'on':''}" data-c="">Toutes</button>${cats.map(c=>`<button class="chip catchip ${cat===c?'on':''}" style="${catStyle(c)}" data-c="${esc(c)}"><i></i>${esc(c)}</button>`).join('')}</div><div class="tgrid">${S.outils.filter(o=>!o.archive&&!o.pid&&(!cat||catsOf(o).includes(cat))&&o.titre.toLowerCase().includes(q)).map(o=>{const cs=catsOf(o);const c0=cs[0]||'Autre';return`<div class="tcard" style="${catStyle(c0)}"><div class="row" style="gap:6px">${cs.map(c=>`<span class="ctag" style="${catStyle(c)}">${esc(c)}</span>`).join('')}</div><h3>${esc(o.titre)}</h3><p>${esc(o.consignes)}${o.variantes?'<br><span class="tvar">Variantes : '+esc(o.variantes)+'</span>':''}</p><div class="row"><button data-ed="${o.id}">Modifier</button><button data-ar="${o.id}">Archiver</button></div></div>`}).join('')||'<p class="mut">Aucun outil.</p>'}</div>`;
   document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{cat=b.dataset.c;draw()});
   document.querySelectorAll('[data-ar]').forEach(b=>b.onclick=()=>{S.outils.find(o=>o.id===b.dataset.ar).archive=true;save();draw();toast('Outil archivé')});
   document.querySelectorAll('[data-ed]').forEach(b=>b.onclick=()=>outilForm(S.outils.find(o=>o.id===b.dataset.ed),draw))};
